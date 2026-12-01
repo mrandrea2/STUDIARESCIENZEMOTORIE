@@ -99,7 +99,7 @@ Ogni argomento ha la scheda **Laboratorio** (`data/laboratori.js`). Si possono a
 ```js
 { t: "esperienza", titolo: "…", dove: "in palestra", tempo: "20 minuti", obiettivo: "…", materiale: ["…"], passi: ["…"], osserva: ["…"] },
 { t: "tool", tool: "battito" },        // strumenti: battito, karvonen, cooper, imc, watson, reazione, respiro, attivita, met, rpe, sonno, idratazione, profondita, quota, supercomp, arousal, smart
-// «cooper» = «Mettiti alla prova: stima il tuo VO₂max» (test di Cooper oppure beep test/navetta 20 m con livello, navetta ed età)
+// «cooper» = «Mettiti alla prova: stima il tuo VO₂max» (test di Cooper oppure beep test/navetta 20 m: metri totali ed età)
 { t: "3d", uid: "codice-sketchfab", titolo: "…", autore: "…" },   // il codice è l'ultima parte dell'indirizzo del modello su Sketchfab
 { t: "link", url: "https://…", titolo: "…", testo: "…" }
 ```

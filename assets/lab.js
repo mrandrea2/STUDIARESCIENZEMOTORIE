@@ -126,10 +126,10 @@
     },
     cooper: {
       titolo: "Mettiti alla prova: stima il tuo VO₂max",
-      testo: "Scegli il test che hai fatto. Con il Cooper scrivi i metri corsi in 12 minuti; con il beep test (navetta 20 m) scrivi il livello e la navetta raggiunti.",
+      testo: "Scegli il test che hai fatto. Con il Cooper scrivi i metri corsi in 12 minuti; con il beep test (navetta 20 m) scrivi i metri totali percorsi.",
       html: () => `<div class="seg2 vo-m"><button type="button" class="on" data-m="c">Test di Cooper</button><button type="button" data-m="b">Beep test · navetta 20 m</button></div>
         <div class="vo-c"><div class="tgrid">${field("cpM", "Metri percorsi in 12 minuti", "es. 2400", 'min="0" max="5000"')}</div></div>
-        <div class="vo-b" hidden><div class="tgrid">${field("btL", "Livello raggiunto", "es. 8", 'min="1" max="21"')}${field("btS", "Navetta del livello", "es. 5", 'min="0" max="16"')}${field("btE", "Età (anni)", "es. 16", 'min="10" max="70"')}</div></div>
+        <div class="vo-b" hidden><div class="tgrid">${field("btM", "Metri percorsi (navette × 20)", "es. 1320", 'min="20" max="4000" step="20"')}${field("btE", "Età (anni)", "es. 16", 'min="10" max="70"')}</div></div>
         <div class="tgrid">${out("cpV", "VO₂max stimato (mL/kg/min)")}${out("cpX", "")}</div><p class="tnote vo-n"></p>`,
       bind: box => {
         let mode = "c";
@@ -142,21 +142,22 @@
             xl = "Velocità media";
             note = "Formula di Cooper (1968): VO₂max ≈ (metri − 504,9) ÷ 44,73.";
           } else {
-            const L = Math.round(num($("#btL", box).value)), sh = Math.round(num($("#btS", box).value)) || 0, age = num($("#btE", box).value);
-            if (L >= 1 && L <= 21 && sh >= 0 && sh <= nav(L)) {
+            const m = num($("#btM", box).value), age = num($("#btE", box).value);
+            xl = "Livello raggiunto";
+            if (m >= 20 && m <= 4000) {
+              let left = Math.floor(m / 20), L = 1; while (left > nav(L)) { left -= nav(L); L++; }
               const S = 8 + 0.5 * L; /* livello 1 = 8,5 km/h, poi +0,5 km/h per livello */
-              let tot = 0; for (let k = 1; k < L; k++) tot += nav(k); tot += sh;
-              x = tot * 20 + " m"; xl = "Distanza totale (" + tot + " navette)";
+              x = String(L); xl = "Livello raggiunto · navetta " + left + " · " + f1(S) + " km/h";
               if (age >= 18 && age <= 70) { v = -24.4 + 6 * S; note = "Formula di Léger e Lambert (1982) per adulti: VO₂max = 6 × velocità − 24,4."; }
               else if (age >= 10 && age < 18) { v = 31.025 + 3.238 * S - 3.248 * age + 0.1536 * S * age; note = "Formula di Léger e colleghi (1988) per ragazzi fino a 18 anni: usa la velocità dell'ultimo livello e l'età."; }
               else note = "Scrivi anche l'età: la formula dei ragazzi è diversa da quella degli adulti.";
-            } else { xl = "Distanza totale"; note = "Livello da 1 a 21; la navetta non può superare quelle del livello."; }
+            } else note = "Scrivi i metri totali: ogni navetta vale 20 m.";
           }
           setOut(box, "cpV", isNaN(v) ? "—" : f1(v)); setOut(box, "cpX", x); $("#cpX span", box).textContent = xl;
           $(".vo-n", box).textContent = note + " È una stima: confrontati con te stesso e ripeti il test fra 2–3 mesi.";
         };
         $$(".vo-m button", box).forEach(b => b.addEventListener("click", () => { mode = b.dataset.m; $$(".vo-m button", box).forEach(y => y.classList.toggle("on", y === b)); $(".vo-c", box).hidden = mode !== "c"; $(".vo-b", box).hidden = mode !== "b"; calc(); }));
-        live(box, ["cpM", "btL", "btS", "btE"], calc);
+        live(box, ["cpM", "btM", "btE"], calc);
       }
     },
     imc: {

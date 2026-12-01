@@ -25,7 +25,7 @@
 
   window.voBanner = () => `<a class="fitban vo small" href="#/fitness/vo2">
       <span class="fb-ic">${ICO}</span>
-      <span class="fb-tx"><small>Mettiti alla prova</small><b>Calcola il tuo VO₂max</b><span>Inserisci i metri del test di Cooper oppure livello e navetta del beep test.</span></span>
+      <span class="fb-tx"><small>Mettiti alla prova</small><b>Calcola il tuo VO₂max</b><span>Inserisci i metri del test di Cooper o del beep test.</span></span>
       <span class="fb-go">Calcola →</span>${ECG}
     </a>`;
 
@@ -93,7 +93,7 @@
           <p class="muted">La massima quantità di ossigeno che usi in un minuto per ogni kg di peso: misura la tua resistenza aerobica. Scegli il test che hai fatto.</p>
           <div class="seg2 vo2-m"><button type="button" class="on" data-m="c">Test di Cooper</button><button type="button" data-m="b">Beep test · navetta 20 m</button></div>
           <div class="vo2-c tgrid"><label class="tf"><span>Metri percorsi in 12 minuti</span><input type="number" inputmode="decimal" id="voM" placeholder="es. 2400"></label></div>
-          <div class="vo2-b tgrid" hidden><label class="tf"><span>Livello raggiunto</span><input type="number" inputmode="numeric" id="voL" placeholder="es. 8"></label><label class="tf"><span>Navetta del livello</span><input type="number" inputmode="numeric" id="voS" placeholder="es. 5"></label><label class="tf"><span>Età (anni)</span><input type="number" inputmode="numeric" id="voE" placeholder="es. 16"></label></div>
+          <div class="vo2-b tgrid" hidden><label class="tf"><span>Metri percorsi (navette × 20)</span><input type="number" inputmode="numeric" id="voB" placeholder="es. 1320"></label><label class="tf"><span>Età (anni)</span><input type="number" inputmode="numeric" id="voE" placeholder="es. 16"></label></div>
           <div class="tgrid"><div class="tout" id="voV"><b>—</b><span>VO₂max stimato (mL/kg/min)</span></div><div class="tout" id="voX"><b>—</b><span>Velocità media</span></div></div>
           <p class="tnote" id="voN"></p>
         </div>
@@ -129,21 +129,22 @@
           if (m > 800 && m < 5000) { v = (m - 504.9) / 44.73; x = f1(m * 5 / 1000) + " km/h"; }
           note = "Formula di Cooper: VO₂max ≈ (metri − 504,9) ÷ 44,73.";
         } else {
-          const L = Math.round(num($("#voL", app).value)), sh = Math.round(num($("#voS", app).value)) || 0, age = num($("#voE", app).value);
-          xl = "Distanza totale";
-          if (L >= 1 && L <= 21 && sh >= 0 && sh <= nav(L)) {
-            const S = 8 + 0.5 * L; let tot = sh; for (let k = 1; k < L; k++) tot += nav(k);
-            x = tot * 20 + " m"; xl = "Distanza totale (" + tot + " navette)";
+          const m = num($("#voB", app).value), age = num($("#voE", app).value);
+          xl = "Livello raggiunto";
+          if (m >= 20 && m <= 4000) {
+            let left = Math.floor(m / 20), L = 1; while (left > nav(L)) { left -= nav(L); L++; }
+            const S = 8 + 0.5 * L;
+            x = String(L); xl = "Livello raggiunto · navetta " + left + " · " + f1(S) + " km/h";
             if (age >= 18 && age <= 70) { v = -24.4 + 6 * S; note = "Formula di Léger e Lambert per adulti: 6 × velocità dell'ultimo livello − 24,4."; }
             else if (age >= 10 && age < 18) { v = 31.025 + 3.238 * S - 3.248 * age + 0.1536 * S * age; note = "Formula di Léger per ragazzi fino a 18 anni (velocità dell'ultimo livello ed età)."; }
             else note = "Scrivi anche l'età: per ragazzi e adulti la formula è diversa.";
-          } else note = "Livello da 1 a 21; la navetta non può superare quelle del livello.";
+          } else note = "Scrivi i metri totali: ogni navetta vale 20 m.";
         }
         put("voV", isNaN(v) ? "—" : f1(v)); put("voX", x, xl);
         $("#voN", app).textContent = note + " È una stima: ripeti il test fra 2–3 mesi e confrontati con te stesso.";
       };
       $$(".vo2-m button", app).forEach(b => b.addEventListener("click", () => { mode = b.dataset.m; $$(".vo2-m button", app).forEach(y => y.classList.toggle("on", y === b)); $(".vo2-c", app).hidden = mode !== "c"; $(".vo2-b", app).hidden = mode !== "b"; calc(); }));
-      ["voM", "voL", "voS", "voE"].forEach(id => $("#" + id, app).addEventListener("input", calc));
+      ["voM", "voB", "voE"].forEach(id => $("#" + id, app).addEventListener("input", calc));
       if (vals.cooper > 800) $("#voM", app).value = vals.cooper;
       const ci = $('.ftest[data-k="cooper"] input', app); if (ci) ci.addEventListener("input", () => { $("#voM", app).value = ci.value; if (mode === "c") calc(); });
       calc();
