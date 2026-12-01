@@ -1968,3 +1968,7 @@ html.dsa .apf-tx > em { font-style: normal; }
 .fit-vo2 .seg2 { margin: 12px 0; }
 .fit-vo2 .tgrid { margin-top: 10px; }
 .fit-vo2 .tout b { color: #fff; -webkit-text-fill-color: #fff; background: none; }
+/* banner VO₂max in home: colori diversi dal profilo fisico */
+.hero .fitban.vo { margin-top: 12px; max-width: min(640px, 100%); background: #0F6E72; }
+.hero .fitban.vo::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 200%; z-index: -2; background: linear-gradient(90deg, #12C2B0, #1F5FC8, #4A35B8, #12C2B0, #1F5FC8, #4A35B8, #12C2B0); animation: slideX 14s linear infinite; }
+.fit-vo2 { scroll-margin-top: 90px; }

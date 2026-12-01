@@ -23,6 +23,12 @@
       <span class="fb-go">Inizia →</span>${ECG}
     </a>`;
 
+  window.voBanner = () => `<a class="fitban vo small" href="#/fitness/vo2">
+      <span class="fb-ic">${ICO}</span>
+      <span class="fb-tx"><small>Mettiti alla prova</small><b>Calcola il tuo VO₂max</b><span>Inserisci i metri del test di Cooper oppure livello e navetta del beep test.</span></span>
+      <span class="fb-go">Calcola →</span>${ECG}
+    </a>`;
+
   const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || "[]") || []; } catch (e) { return []; } };
   const store = h => { try { localStorage.setItem(KEY, JSON.stringify(h)); return true; } catch (e) { return false; } };
   const parse = (t, raw) => {

@@ -371,6 +371,7 @@
           </h1>
           <p class="lead">Lezioni, <b>schemi riassuntivi</b> e attività di ripasso di Scienze motorie e sportive, divisi per classe.</p>
           ${window.fitBanner ? window.fitBanner() : ""}
+          ${window.voBanner ? window.voBanner() : ""}
         </div>
       </section>
 
@@ -2111,7 +2112,7 @@
     else if (a === "trofei") { pageTrofei(); navKey = "trofei"; }
     else if (a === "cerca") { pageCerca(b); navKey = "cerca"; }
     else if (a === "orale") { pageOrale(b); navKey = "classi"; }
-    else if (a === "fitness" && window.pageFitness) { setK(0); window.pageFitness(app); navKey = ""; }
+    else if (a === "fitness" && window.pageFitness) { setK(0); window.pageFitness(app); navKey = ""; if (b === "vo2") setTimeout(() => { const v = $(".fit-vo2"); if (v) { v.classList.add("in"); v.scrollIntoView({ behavior: "smooth", block: "start" }); } }, 150); }
     else if (a === "privacy") { pagePrivacy(); navKey = ""; }
     else if (a === "stampa") { pageStampa(b); navKey = "classi"; }
     else if (a === "ripasso") { pageRipasso(); navKey = ""; }
