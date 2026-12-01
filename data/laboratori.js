@@ -37,6 +37,7 @@ window.LAB = {
 
   /* ---------------- CLASSE SECONDA E TERZA ---------------- */
   "apparato-cardio-circolatorio": [
+    { t: "tool", tool: "cooper" },
     { t: "tool", tool: "battito" },
     { t: "tool", tool: "karvonen" },
     { t: "3d", uid: "1a5f637d2b8147d3ad29470c89e27c27", titolo: "Il cuore umano", testo: "Una scansione di un cuore reale. Riconosci ventricoli, aorta e arterie coronarie.", autore: "CU Modern Human Anatomy Program", licenza: "CC BY-NC-SA 4.0" },
@@ -44,6 +45,7 @@ window.LAB = {
     { t: "esperienza", titolo: "Il battito nello sforzo e nel recupero", dove: "in palestra", tempo: "25 minuti", obiettivo: "Costruire la curva della frequenza cardiaca durante uno sforzo e il recupero.", materiale: ["Cronometro", "Scheda", "Cardiofrequenzimetro (se c'è)"], passi: ["Misura il battito a riposo (15″ × 4).", "Corri 3 minuti lentamente e misura subito.", "Corri 2 minuti forte e misura subito.", "Misura dopo 1, 2 e 3 minuti di recupero.", "Disegna il grafico tempo/battito."], osserva: ["Di quanto è salito il battito? Quanto è sceso nel primo minuto?", "Chi recupera più in fretta? Che cosa può significare?"] }
   ],
   "apparato-respiratorio": [
+    { t: "tool", tool: "cooper" },
     { t: "link", url: "https://polmonifumo.vercel.app/#top", titolo: "Polmoni e fumo", testo: "Che cosa fa il fumo ai polmoni e alla prestazione sportiva: un sito interattivo da esplorare.", tag: "Sito interattivo" },
     { t: "tool", tool: "respiro" },
     { t: "3d", uid: "1cd55d26c1254ab7a5d0845fb9a207fe", titolo: "Le vie aeree", testo: "Segui il viaggio dell'aria: trachea, bronchi e ramificazioni fino ai bronchioli.", autore: "E-learning UMCG", licenza: "CC BY-NC-SA 4.0" },
@@ -58,6 +60,7 @@ window.LAB = {
     { t: "esperienza", titolo: "Il recupero della fosfocreatina", dove: "in palestra", tempo: "25 minuti", obiettivo: "Verificare quanto tempo serve per recuperare dopo uno sprint.", materiale: ["Cronometro", "Coni a 20 m"], passi: ["Corri 4 sprint da 20 m con 30″ di recupero e annota i tempi.", "Recupera 5 minuti.", "Corri altri 4 sprint con 3 minuti di recupero tra uno e l'altro.", "Confronta i tempi."], osserva: ["In quale serie i tempi peggiorano? Perché?", "Quanto recupera la fosfocreatina in 30 secondi? E in 3 minuti?"] }
   ],
   "teoria-dellallenamento": [
+    { t: "tool", tool: "cooper" },
     { t: "link", url: "https://maratona-galilei.vercel.app/#/", titolo: "Un piano per la maratona", testo: "Un esempio reale di programmazione: settimane, carichi, recuperi e progressione verso la gara.", tag: "Esempio di allenamento" },
     { t: "tool", tool: "supercomp" },
     { t: "tool", tool: "rpe" },
@@ -143,6 +146,7 @@ window.LAB = {
     { t: "esperienza", titolo: "Visualizzazione", dove: "in classe", tempo: "10 minuti", obiettivo: "Allenare l'immaginazione mentale del gesto.", materiale: ["Sedia", "Silenzio"], passi: ["Chiudi gli occhi e fai tre respiri lenti.", "Immagina un tuo gesto sportivo: dove sei, che cosa vedi, senti, provi.", "Rivivilo al rallentatore, poi a velocità reale, riuscito perfettamente.", "Annota quanto è stato vivido (1–10)."], osserva: ["Quali sensi hai usato?", "In quali momenti della gara potresti usare la visualizzazione?"] }
   ],
   "adattamenti-fisiologici-allallenamento": [
+    { t: "tool", tool: "cooper" },
     { t: "link", url: "https://maratona-galilei.vercel.app/#/", titolo: "Un piano per la maratona", testo: "Come si costruiscono gli adattamenti dell'endurance settimana dopo settimana.", tag: "Esempio di allenamento" },
     { t: "tool", tool: "supercomp" },
     { t: "tool", tool: "karvonen" },
