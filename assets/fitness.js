@@ -82,6 +82,16 @@
             <details class="ft-how"><summary>Come si fa</summary><ol>${t.come.map(c => `<li>${esc(c)}</li>`).join("")}</ol></details>
           </article>`).join("")}</div>
 
+        <div class="card fit-vo2 rv">
+          <h2 class="fit-h"><span>♥</span> Mettiti alla prova: il tuo VO₂max</h2>
+          <p class="muted">La massima quantità di ossigeno che usi in un minuto per ogni kg di peso: misura la tua resistenza aerobica. Scegli il test che hai fatto.</p>
+          <div class="seg2 vo2-m"><button type="button" class="on" data-m="c">Test di Cooper</button><button type="button" data-m="b">Beep test · navetta 20 m</button></div>
+          <div class="vo2-c tgrid"><label class="tf"><span>Metri percorsi in 12 minuti</span><input type="number" inputmode="decimal" id="voM" placeholder="es. 2400"></label></div>
+          <div class="vo2-b tgrid" hidden><label class="tf"><span>Livello raggiunto</span><input type="number" inputmode="numeric" id="voL" placeholder="es. 8"></label><label class="tf"><span>Navetta del livello</span><input type="number" inputmode="numeric" id="voS" placeholder="es. 5"></label><label class="tf"><span>Età (anni)</span><input type="number" inputmode="numeric" id="voE" placeholder="es. 16"></label></div>
+          <div class="tgrid"><div class="tout" id="voV"><b>—</b><span>VO₂max stimato (mL/kg/min)</span></div><div class="tout" id="voX"><b>—</b><span>Velocità media</span></div></div>
+          <p class="tnote" id="voN"></p>
+        </div>
+
         <h2 class="fit-h rv"><span>3</span> Il tuo profilo</h2>
         <div class="fit-out" id="fitOut"></div>
 
@@ -95,12 +105,43 @@
         <div class="card fit-note rv">
           <p><b>Un test è una misura, non un voto.</b> Il giudizio riguarda la prova di quel giorno, non la persona: sonno, stanchezza, caldo o freddo cambiano il risultato. Ripeti i test nelle stesse condizioni e confrontati soprattutto con te stesso.</p>
           <p><b>I tuoi dati restano qui.</b> Risultati e profili salvati restano solo nel browser di questo dispositivo: non vengono inviati a nessuno, nemmeno al prof.</p>
-          <p class="tnote">Fasce: media ± deviazioni standard di studenti delle superiori, 2017–2021. Fonte: N. Lovecchio, <i>Physical fitness</i>, guida per l'insegnante, Marietti Scuola. Stima del VO₂max dal test di Cooper: K. H. Cooper, JAMA 1968.</p>
+          <p class="tnote">Fasce: media ± deviazioni standard di studenti delle superiori, 2017–2021. Fonte: N. Lovecchio, <i>Physical fitness</i>, guida per l'insegnante, Marietti Scuola. Stima del VO₂max: K. H. Cooper, JAMA 1968 (test di 12 minuti); L. Léger e colleghi, 1982 e 1988 (navetta 20 m).</p>
         </div>
       </section>`;
 
     const vals = {};
     if (last && last.v) Object.assign(vals, last.v);
+
+    /* VO₂max: Cooper oppure beep test (navetta 20 m) */
+    {
+      let mode = "c"; const nav = L => 7 + Math.floor(L / 2);
+      const put = (id, v, lab) => { $("#" + id + " b", app).textContent = v; if (lab) $("#" + id + " span", app).textContent = lab; };
+      const calc = () => {
+        let v = NaN, x = "—", xl = "Velocità media", note = "";
+        if (mode === "c") {
+          const m = num($("#voM", app).value);
+          if (m > 800 && m < 5000) { v = (m - 504.9) / 44.73; x = f1(m * 5 / 1000) + " km/h"; }
+          note = "Formula di Cooper: VO₂max ≈ (metri − 504,9) ÷ 44,73.";
+        } else {
+          const L = Math.round(num($("#voL", app).value)), sh = Math.round(num($("#voS", app).value)) || 0, age = num($("#voE", app).value);
+          xl = "Distanza totale";
+          if (L >= 1 && L <= 21 && sh >= 0 && sh <= nav(L)) {
+            const S = 8 + 0.5 * L; let tot = sh; for (let k = 1; k < L; k++) tot += nav(k);
+            x = tot * 20 + " m"; xl = "Distanza totale (" + tot + " navette)";
+            if (age >= 18 && age <= 70) { v = -24.4 + 6 * S; note = "Formula di Léger e Lambert per adulti: 6 × velocità dell'ultimo livello − 24,4."; }
+            else if (age >= 10 && age < 18) { v = 31.025 + 3.238 * S - 3.248 * age + 0.1536 * S * age; note = "Formula di Léger per ragazzi fino a 18 anni (velocità dell'ultimo livello ed età)."; }
+            else note = "Scrivi anche l'età: per ragazzi e adulti la formula è diversa.";
+          } else note = "Livello da 1 a 21; la navetta non può superare quelle del livello.";
+        }
+        put("voV", isNaN(v) ? "—" : f1(v)); put("voX", x, xl);
+        $("#voN", app).textContent = note + " È una stima: ripeti il test fra 2–3 mesi e confrontati con te stesso.";
+      };
+      $$(".vo2-m button", app).forEach(b => b.addEventListener("click", () => { mode = b.dataset.m; $$(".vo2-m button", app).forEach(y => y.classList.toggle("on", y === b)); $(".vo2-c", app).hidden = mode !== "c"; $(".vo2-b", app).hidden = mode !== "b"; calc(); }));
+      ["voM", "voL", "voS", "voE"].forEach(id => $("#" + id, app).addEventListener("input", calc));
+      if (vals.cooper > 800) $("#voM", app).value = vals.cooper;
+      const ci = $('.ftest[data-k="cooper"] input', app); if (ci) ci.addEventListener("input", () => { $("#voM", app).value = ci.value; if (mode === "c") calc(); });
+      calc();
+    }
 
     const setSex = s => { sex = s; $$(".fit-sex button", app).forEach(b => b.classList.toggle("on", b.dataset.s === s)); draw(); };
     const results = () => F.test.map(t => ({ t, v: vals[t.k], b: band(t, sex, vals[t.k]) })).filter(r => r.b >= 0);
