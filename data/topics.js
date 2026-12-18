@@ -567,12 +567,12 @@ window.TOPICS = [
     ]
   }
   ,
-  /* ---------------- CLASSE QUINTA: dai manuali del prof. (dicembre 2026) ---------------- */
+  /* ---------------- SECONDA E TERZA: dai manuali del prof. (dicembre 2026) ---------------- */
   {
     id: "metodologia-dell-allenamento",
     titolo: "Metodologia dell'allenamento",
     sottotitolo: "dal problema alla decisione",
-    classi: [5],
+    classi: [2, 3],
     obiettivi: [
       "Costruire un modello di prestazione e distinguere obiettivo, mezzo, metodo e dose",
       "Spiegare risposta acuta, adattamento e modello fitness-fatica",
@@ -590,14 +590,14 @@ window.TOPICS = [
       ["Valutare", "Validità, affidabilità, sensibilità; MDC₉₅ = 1,96 × √2 × SEM; altezza = g × t² ÷ 8."]
     ],
     materiali: [
-      { tipo: "pdf", url: "docs/manuale-metodologia-allenamento-quinta.pdf", titolo: "Manuale di studio: Metodologia dell'allenamento e sport del quinto anno" }
+      { tipo: "pdf", url: "docs/manuale-metodologia-allenamento.pdf", titolo: "Manuale di studio: Metodologia dell'allenamento" }
     ]
   },
   {
     id: "apparato-digerente-e-sport",
     titolo: "L'apparato digerente e lo sport",
     sottotitolo: "dal primo boccone al lavoro muscolare",
-    classi: [5],
+    classi: [3],
     obiettivi: [
       "Distinguere ingestione, digestione, assorbimento e utilizzo di un nutriente",
       "Descrivere motilità, secrezioni e regolazione nervosa e ormonale",
@@ -615,7 +615,7 @@ window.TOPICS = [
       ["Rifornimento", "500 mL al 6% = 30 g. Sudore = massa persa + bevuto − urina. Troppa acqua: iponatriemia."]
     ],
     materiali: [
-      { tipo: "pdf", url: "docs/manuale-apparato-digerente-e-sport-quinta.pdf", titolo: "Manuale di studio: L'apparato digerente e lo sport" }
+      { tipo: "pdf", url: "docs/manuale-apparato-digerente-e-sport.pdf", titolo: "Manuale di studio: L'apparato digerente e lo sport" }
     ]
   }
 ];
@@ -623,8 +623,8 @@ window.TOPICS = [
 /* Ordine degli argomenti nell'indice di ogni classe */
 window.CLASSI = {
   1: { nome: "Classe prima", temi: ["la-salute-dinamica", "sistema-scheletrico", "le-articolazioni", "sistema-muscolare"] },
-  2: { nome: "Classe seconda", temi: ["apparato-cardio-circolatorio", "apparato-respiratorio", "il-primo-soccorso", "i-metabolismi-energetici", "teoria-dellallenamento", "le-capacita-condizionali"] },
-  3: { nome: "Classe terza", temi: ["i-metabolismi-energetici", "teoria-dellallenamento", "dal-gioco-allo-sport", "le-capacita-condizionali", "le-capacita-coordinative", "apparato-digerente", "principi-per-una-sana-alimentazione", "alimentazione-e-sport-integratori-e-doping", "test-motori"] },
+  2: { nome: "Classe seconda", temi: ["apparato-cardio-circolatorio", "apparato-respiratorio", "il-primo-soccorso", "i-metabolismi-energetici", "teoria-dellallenamento", "metodologia-dell-allenamento", "le-capacita-condizionali"] },
+  3: { nome: "Classe terza", temi: ["i-metabolismi-energetici", "teoria-dellallenamento", "metodologia-dell-allenamento", "dal-gioco-allo-sport", "le-capacita-condizionali", "le-capacita-coordinative", "apparato-digerente", "apparato-digerente-e-sport", "principi-per-una-sana-alimentazione", "alimentazione-e-sport-integratori-e-doping", "test-motori"] },
   4: { nome: "Classe quarta", temi: ["il-sistema-nervoso", "l-apprendimento-motorio", "il-sistema-endocrino", "il-sistema-immunitario", "pnei-lifestyle-e-salute", "teoria-dellallenamento", "adattamenti-in-quota-e-in-profondita"] },
-  5: { nome: "Classe quinta", temi: ["metodologia-dell-allenamento", "apparato-digerente-e-sport", "psicologia-dello-sport", "adattamenti-fisiologici-allallenamento", "alimentazione-e-sport-integratori-e-doping", "disabilita-e-sport-le-paralimpiadi"] }
+  5: { nome: "Classe quinta", temi: ["psicologia-dello-sport", "adattamenti-fisiologici-allallenamento", "alimentazione-e-sport-integratori-e-doping", "disabilita-e-sport-le-paralimpiadi"] }
 };

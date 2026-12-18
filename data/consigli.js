@@ -40,7 +40,7 @@ window.CONSIGLI = {
     ["Usa il manuale", "Ogni capitolo ha domande e casi svolti: leggi prima la domanda, poi prova a rispondere senza guardare."]
   ],
   "apparato-digerente-e-sport": [
-    ["Ripassa la terza", "Rileggi la sintesi de «L'apparato digerente» di terza: qui si parte da quelle basi."],
+    ["Parti dalle basi", "Prima studia «L'apparato digerente»: questa lezione parte da quelle basi."],
     ["Segui una molecola", "Disegna il viaggio del glucosio e quello di un grasso, con organi, membrane e trasportatori."],
     ["Fai i conti", "Usa la borraccia e il bilancio del sudore del Laboratorio con i tuoi dati di allenamento."]
   ],

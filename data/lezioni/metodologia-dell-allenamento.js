@@ -1,12 +1,12 @@
-/* LEZIONE UNICA — Metodologia dell'allenamento (classe quinta)
-   Dal manuale e dalle lezioni del prof. Andrea Bertelli «Metodologia dell'allenamento e sport del quinto anno»
+/* LEZIONE UNICA — Metodologia dell'allenamento
+   Dal manuale e dalle lezioni del prof. Andrea Bertelli «Metodologia dell'allenamento»
    (Liceo Galilei, dicembre 2026). Gli esempi numerici sono costruzioni a scopo di studio. */
 window.LEZIONI = window.LEZIONI || {};
 LEZIONI["metodologia-dell-allenamento"] = {
   titolo: "Dal problema alla decisione",
-  sottotitolo: "Metodologia dell'allenamento e sport del quinto anno",
+  sottotitolo: "Metodologia dell'allenamento",
   slides: [
-    { t: "cover", kicker: "Scienze motorie · Classe quinta", title: "Dal problema alla decisione", sub: "Metodologia dell'allenamento e sport del quinto anno" },
+    { t: "cover", kicker: "Scienze motorie · Classi seconda e terza", title: "Dal problema alla decisione", sub: "Metodologia dell'allenamento" },
 
     { t: "cards", kicker: "Un caso per cominciare", title: "Più salto non significa muro in tempo", cards: [
       { n: "1", h: "Il dato", p: "Settembre: Sara salta 32 cm. Novembre: 36 cm. La preparatrice è soddisfatta." },
@@ -130,7 +130,7 @@ LEZIONI["metodologia-dell-allenamento"] = {
     ] },
 
     { t: "fonti", kicker: "Fonti", title: "Per approfondire", items: [
-      "A. Bertelli, Metodologia dell'allenamento e sport del quinto anno, manuale per la classe quinta, Liceo Galilei, 2026 (scaricabile da questa pagina, con tutti i riferimenti numerati).",
+      "A. Bertelli, Metodologia dell'allenamento, manuale di studio, Liceo Galilei, 2026 (scaricabile da questa pagina, con tutti i riferimenti numerati).",
       "American College of Sports Medicine, documento di posizione sull'allenamento contro resistenza, 2026.",
       "D. Bosquet e colleghi, meta-analisi sul tapering; M. Buchheit e P. Laursen sull'allenamento intervallato.",
       "I numeri indicati come esempi sono costruzioni a scopo di studio, non protocolli."

@@ -1,13 +1,13 @@
-/* LEZIONE UNICA — L'apparato digerente e lo sport (classe quinta)
+/* LEZIONE UNICA — L'apparato digerente e lo sport
    Dal manuale e dalle otto lezioni del prof. Andrea Bertelli «L'apparato digerente e lo sport.
    Anatomia, fisiologia della digestione e metabolismo dell'esercizio» (Liceo Galilei, 2026).
-   Approfondisce l'argomento di terza «L'apparato digerente». I dati simulati sono indicati come tali. */
+   Approfondisce, sempre in terza, «L'apparato digerente». I dati simulati sono indicati come tali. */
 window.LEZIONI = window.LEZIONI || {};
 LEZIONI["apparato-digerente-e-sport"] = {
   titolo: "Dal primo boccone al lavoro muscolare",
   sottotitolo: "L'apparato digerente e lo sport",
   slides: [
-    { t: "cover", kicker: "Scienze motorie · Classe quinta", title: "L'apparato digerente e lo sport", sub: "Dal primo boccone al lavoro muscolare" },
+    { t: "cover", kicker: "Scienze motorie · Classe terza", title: "L'apparato digerente e lo sport", sub: "Dal primo boccone al lavoro muscolare" },
 
     { t: "cards", kicker: "Una domanda da portare in campo", title: "La bevanda è già arrivata ai muscoli?", cards: [
       { n: "1", h: "Ingerire", p: "Due giocatori bevono la stessa bevanda all'intervallo. La borraccia dice solo quanto hanno bevuto." },
@@ -133,8 +133,8 @@ LEZIONI["apparato-digerente-e-sport"] = {
     ] },
 
     { t: "fonti", kicker: "Fonti", title: "Per approfondire", items: [
-      "A. Bertelli, L'apparato digerente e lo sport. Anatomia, fisiologia della digestione e metabolismo dell'esercizio, manuale per la classe quinta, Liceo Galilei, 2026 (scaricabile da questa pagina, con bibliografia completa).",
-      "In terza: l'argomento «L'apparato digerente» per le basi di anatomia.",
+      "A. Bertelli, L'apparato digerente e lo sport. Anatomia, fisiologia della digestione e metabolismo dell'esercizio, manuale di studio, Liceo Galilei, 2026 (scaricabile da questa pagina, con bibliografia completa).",
+      "Prima: l'argomento «L'apparato digerente» per le basi di anatomia.",
       "I dati indicati come simulati servono a esercitarsi con i calcoli."
     ] }
   ]

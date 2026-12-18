@@ -1,7 +1,7 @@
 /* =========================================================
-   ARGOMENTI DI QUINTA dai manuali del prof. Andrea Bertelli (dicembre 2026):
-   «Metodologia dell'allenamento e sport del quinto anno» e
-   «L'apparato digerente e lo sport». Giochi, schemi e laboratorio.
+   ARGOMENTI DI SECONDA E TERZA dai manuali del prof. Andrea Bertelli (dicembre 2026):
+   «Metodologia dell'allenamento» (seconda e terza) e
+   «L'apparato digerente e lo sport» (terza). Giochi, schemi e laboratorio.
    ========================================================= */
 
 /* ---------------- METODOLOGIA DELL'ALLENAMENTO ---------------- */
