@@ -160,6 +160,59 @@
         live(box, ["cpM", "btM", "btE"], calc);
       }
     },
+    srpe: {
+      titolo: "Session-RPE: quanto ti è costata la seduta?",
+      testo: "Dai un voto da 0 a 10 a tutta la seduta (circa mezz'ora dopo) e scrivi i minuti. Se vuoi, aggiungi il totale della settimana e la media delle quattro precedenti.",
+      html: () => `<div class="tgrid">${field("srR", "Voto della seduta (0–10)", "es. 5", 'min="0" max="10" step="0.5"')}${field("srM", "Durata (minuti)", "es. 60", 'min="1" max="400"')}</div>
+        <div class="tgrid">${field("srW", "UA di questa settimana (facoltativo)", "es. 1240", 'min="0"')}${field("srC", "Media UA delle 4 settimane prima", "es. 1000", 'min="0"')}</div>
+        <div class="tgrid">${out("srU", "Carico della seduta (UA)")}${out("srA", "Rapporto acuto:cronico")}</div><p class="tnote sr-n"></p>`,
+      bind: box => live(box, ["srR", "srM", "srW", "srC"], () => {
+        const r = num($("#srR", box).value), m = num($("#srM", box).value), w = num($("#srW", box).value), c = num($("#srC", box).value);
+        setOut(box, "srU", r >= 0 && r <= 10 && m > 0 ? f0(r * m) : "—");
+        const ok = w > 0 && c > 0;
+        setOut(box, "srA", ok ? (w / c).toFixed(2).replace(".", ",") : "—");
+        $(".sr-n", box).textContent = "UA = voto × minuti. " + (ok ? "Il rapporto cambia con il metodo di calcolo e non prevede chi si farà male: usalo per accorgerti dei salti bruschi di carico, insieme a come ti senti." : "Conserva sempre il voto e i minuti originali.");
+      })
+    },
+    volo: {
+      titolo: "Dal tempo di volo all'altezza del salto",
+      testo: "Scrivi il tempo di volo misurato con un'app o un tappeto a contatto. Con due misure dello stesso salto puoi anche vedere se la differenza supera l'errore.",
+      html: () => `<div class="tgrid">${field("voT", "Tempo di volo (secondi)", "es. 0,50", 'min="0.1" max="1.2" step="0.01"')}${field("voS", "Errore standard di misura SEM (cm, facoltativo)", "es. 1,2", 'min="0" step="0.1"')}</div>
+        <div class="tgrid">${out("voH", "Altezza stimata (cm)")}${out("voD", "Cambiamento minimo rilevabile MDC₉₅ (cm)")}</div>
+        <p class="tnote">h = g × t² ÷ 8, con g = 9,81 m/s². Se atterri con le ginocchia più piegate che allo stacco, la formula sovrastima il salto. MDC₉₅ = 1,96 × √2 × SEM.</p>`,
+      bind: box => live(box, ["voT", "voS"], () => {
+        const t = num($("#voT", box).value), e = num($("#voS", box).value);
+        setOut(box, "voH", t > 0.1 && t < 1.2 ? f1(9.81 * t * t / 8 * 100) : "—");
+        setOut(box, "voD", e > 0 ? f1(1.96 * Math.SQRT2 * e) : "—");
+      })
+    },
+    borraccia: {
+      titolo: "Quanti carboidrati c'erano nella borraccia?",
+      testo: "Scrivi quanti millilitri hai bevuto, la concentrazione della bevanda e in quanto tempo.",
+      html: () => `<div class="tgrid">${field("boV", "Millilitri bevuti", "es. 400", 'min="0" max="5000"')}${field("boP", "Concentrazione (%)", "es. 6", 'min="0" max="20" step="0.5"')}${field("boM", "In quanti minuti", "es. 40", 'min="1" max="600"')}</div>
+        <div class="tgrid">${out("boG", "Carboidrati (g)")}${out("boH", "Ritmo medio (g/h)")}</div>
+        <p class="tnote">Una bevanda al 6% contiene 6 g ogni 100 mL. Questo calcolo dice quanto hai ingerito, non quanto hai assorbito o usato nei muscoli. Le quantità studiate negli adulti (30–60 g/h nelle prove di 1–2,5 ore) non sono obiettivi per i ragazzi.</p>`,
+      bind: box => live(box, ["boV", "boP", "boM"], () => {
+        const v = num($("#boV", box).value), p = num($("#boP", box).value), m = num($("#boM", box).value);
+        const g = v > 0 && p >= 0 ? v * p / 100 : NaN;
+        setOut(box, "boG", isNaN(g) ? "—" : f1(g));
+        setOut(box, "boH", !isNaN(g) && m > 0 ? f0(g / m * 60) : "—");
+      })
+    },
+    sudore: {
+      titolo: "Quanto hai sudato? Il bilancio",
+      testo: "Pesati prima e dopo l'allenamento con gli stessi vestiti asciutti, e annota quanto hai bevuto e l'eventuale urina.",
+      html: () => `<div class="tgrid">${field("suA", "Peso prima (kg)", "es. 68,4", 'min="20" max="200" step="0.1"')}${field("suB", "Peso dopo (kg)", "es. 67,8", 'min="20" max="200" step="0.1"')}</div>
+        <div class="tgrid">${field("suL", "Bevuto (L)", "es. 0,55", 'min="0" max="10" step="0.05"')}${field("suU", "Urina (L)", "es. 0,10", 'min="0" max="5" step="0.05"')}${field("suM", "Durata (minuti)", "es. 90", 'min="1" max="600"')}</div>
+        <div class="tgrid">${out("suS", "Sudore stimato (L)")}${out("suR", "Tasso di sudorazione (L/h)")}</div>
+        <p class="tnote">Sudore = massa persa + liquidi bevuti − urina (1 kg ≈ 1 L). È una stima di quella seduta, non dice quanto bere in ogni allenamento. Bere molto più di quanto si perde può causare iponatriemia.</p>`,
+      bind: box => live(box, ["suA", "suB", "suL", "suU", "suM"], () => {
+        const a = num($("#suA", box).value), b = num($("#suB", box).value), l = num($("#suL", box).value) || 0, u = num($("#suU", box).value) || 0, m = num($("#suM", box).value);
+        const sw = a > 0 && b > 0 ? a - b + l - u : NaN;
+        setOut(box, "suS", isNaN(sw) ? "—" : sw.toFixed(2).replace(".", ","));
+        setOut(box, "suR", !isNaN(sw) && m > 0 ? (sw / m * 60).toFixed(2).replace(".", ",") : "—");
+      })
+    },
     imc: {
       titolo: "Calcola l'indice di massa corporea",
       testo: "Peso in kg diviso l'altezza in metri al quadrato.",

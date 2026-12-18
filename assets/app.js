@@ -247,6 +247,7 @@
   function matUrls(m) {
     switch (m.tipo) {
       case "pdf": case "video": case "audio":
+        if (m.url) return { embed: m.url, open: m.url };
         return { embed: `https://drive.google.com/file/d/${m.id}/preview`, open: `https://drive.google.com/file/d/${m.id}/view` };
       case "slides":
         return { embed: `https://docs.google.com/presentation/d/${m.id}/embed?start=false&loop=false`, open: `https://docs.google.com/presentation/d/${m.id}/present` };

@@ -159,3 +159,9 @@ Tutto resta salvato **solo sul dispositivo dello studente**, nel browser. Il sit
 
 ---
 © Prof. Andrea Bertelli · Liceo Statale «Galileo Galilei» · Verona
+
+
+## Argomenti di quinta dai manuali del prof. (dicembre 2026)
+- «Metodologia dell'allenamento» e «L'apparato digerente e lo sport»: lezioni in `data/lezioni/`, giochi, schemi e laboratorio in `data/quinta-argomenti.js`, manuali scaricabili in `docs/`.
+- Nuovi strumenti del Laboratorio (`assets/lab.js`): `srpe` (session-RPE e rapporto acuto:cronico), `volo` (altezza dal tempo di volo e MDC), `borraccia` (grammi e g/h di carboidrati), `sudore` (bilancio del sudore).
+- Un materiale `tipo: "pdf"` con `url` apre un PDF del sito invece di uno su Drive.

@@ -154,6 +154,16 @@ window.ILL = (function () {
       <circle class="n" cx="210" cy="104" r="6"/>
       ${lab(196, 92, "nuovo carico qui", "sm", "end")}
     `),
+    fitfat: S(`
+      <path class="ln" d="M36 24 V244 H388"/>
+      ${lab(40, 20, "Valore del modello", "sm")}${lab(388, 264, "settimane di allenamento", "sm", "end")}
+      <path class="lt" stroke="#3A6BC4" stroke-width="4" fill="none" d="M36 230 C120 200 220 150 380 96"/>
+      <path class="lt" stroke="#E8692F" stroke-width="4" fill="none" d="M36 230 C70 170 110 150 150 160 C200 172 230 150 270 168 C310 186 340 210 380 222"/>
+      <path class="lo dr" d="M36 238 C90 236 140 226 190 206 C240 186 300 150 380 112"/>
+      ${lab(300, 92, "effetto favorevole", "sm")}${lab(152, 146, "fatica", "sm")}
+      ${lab(380, 136, "prestazione", "to", "end")}
+      ${lab(300, 236, "scarico: la fatica cala", "sm", "middle")}
+    `),
     soglie: S(`
       ${[["Debole", "nessun effetto", 50, "b3"], ["Medio", "mantiene", 100, "b2"], ["Forte", "migliora", 170, "o"], ["Eccessivo", "danneggia", 220, "n"]].map(([a, b, h, c], k) =>
         `<rect class="${c} gr" style="--k:${k}" x="${40 + k * 88}" y="${250 - h}" width="68" height="${h}" rx="10"/>${lab(74 + k * 88, 270, a, "", "middle")}${lab(74 + k * 88, 288, b, "sm", "middle")}`).join("")}

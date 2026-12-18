@@ -88,7 +88,7 @@ window.ORALE = {
       id: "sostenibile",
       titolo: "Progresso, tecnologia e sostenibilità",
       idea: "Materiali, scarpe, dati e intelligenza artificiale hanno cambiato la prestazione. Ma dove finisce il progresso e inizia il vantaggio sleale? E quanto costano all'ambiente i grandi eventi sportivi?",
-      argomenti: ["adattamenti-fisiologici-allallenamento", "test-motori", "alimentazione-e-sport-integratori-e-doping"],
+      argomenti: ["metodologia-dell-allenamento", "adattamenti-fisiologici-allallenamento", "test-motori", "apparato-digerente-e-sport", "alimentazione-e-sport-integratori-e-doping"],
       collegamenti: [
         ["Fisica", "Attrito, aerodinamica, restituzione elastica delle scarpe con piastra."],
         ["Scienze", "Monitoraggio del battito, VO₂max, sensori indossabili."],

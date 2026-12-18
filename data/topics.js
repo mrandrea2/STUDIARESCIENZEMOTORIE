@@ -566,6 +566,58 @@ window.TOPICS = [
       { tipo: "audio", id: "10prTTA8UWkTlgin8UaHxuFftYV_W3kES", titolo: "Podcast: disabilità, sport, Paralimpiadi" }
     ]
   }
+  ,
+  /* ---------------- CLASSE QUINTA: dai manuali del prof. (dicembre 2026) ---------------- */
+  {
+    id: "metodologia-dell-allenamento",
+    titolo: "Metodologia dell'allenamento",
+    sottotitolo: "dal problema alla decisione",
+    classi: [5],
+    obiettivi: [
+      "Costruire un modello di prestazione e distinguere obiettivo, mezzo, metodo e dose",
+      "Spiegare risposta acuta, adattamento e modello fitness-fatica",
+      "Usare il principio di Fick, il momento di una forza e l'impulso",
+      "Quantificare il carico con la session-RPE e leggere il rapporto acuto:cronico",
+      "Organizzare forza, resistenza, velocità, riscaldamento e la stagione",
+      "Valutare con misure valide, affidabili e sensibili; applicare tutto agli sport"
+    ],
+    sintesi: [
+      ["Il metodo", "Prima si definisce il problema, poi si sceglie l'esercizio: obiettivo, mezzo, metodo e dose."],
+      ["Adattamento", "Una seduta dà una risposta acuta; la ripetizione nel tempo un adattamento. Prestazione = base + effetto favorevole − fatica."],
+      ["Carico", "Esterno (lavoro) e interno (risposta). Session-RPE: voto 0–10 × minuti = UA."],
+      ["Forza e resistenza", "Forza massima con carichi alti, potenza con carichi moderati e veloci, ipertrofia con il volume. In resistenza contano VO₂max, frazione sostenibile ed economia."],
+      ["Programmare", "Macrociclo, mesociclo, microciclo, seduta. Tapering: meno volume, stessa intensità."],
+      ["Valutare", "Validità, affidabilità, sensibilità; MDC₉₅ = 1,96 × √2 × SEM; altezza = g × t² ÷ 8."]
+    ],
+    materiali: [
+      { tipo: "pdf", url: "docs/manuale-metodologia-allenamento-quinta.pdf", titolo: "Manuale di studio: Metodologia dell'allenamento e sport del quinto anno" }
+    ]
+  },
+  {
+    id: "apparato-digerente-e-sport",
+    titolo: "L'apparato digerente e lo sport",
+    sottotitolo: "dal primo boccone al lavoro muscolare",
+    classi: [5],
+    obiettivi: [
+      "Distinguere ingestione, digestione, assorbimento e utilizzo di un nutriente",
+      "Descrivere motilità, secrezioni e regolazione nervosa e ormonale",
+      "Spiegare la digestione e l'assorbimento di carboidrati, proteine e grassi",
+      "Collegare fegato, glicogeno e muscolo durante l'esercizio",
+      "Capire che cosa succede all'intestino durante lo sforzo",
+      "Calcolare carboidrati di una bevanda e tasso di sudorazione; leggere criticamente gli studi"
+    ],
+    sintesi: [
+      ["Tre eventi", "Ingerire, assorbire e utilizzare sono diversi: la borraccia dice solo quanto hai bevuto."],
+      ["Stomaco e duodeno", "Acido cloridrico e pepsina; la bile disperde i grassi; il pancreas invia enzimi inattivi e bicarbonato."],
+      ["Ormoni", "Gastrina (acido), secretina (bicarbonato), CCK (enzimi e colecisti), incretine (insulina)."],
+      ["Assorbimento", "SGLT1 con il sodio e GLUT5 fanno entrare gli zuccheri, GLUT2 li fa uscire; i grassi viaggiano nei chilomicroni e nella linfa."],
+      ["Durante lo sforzo", "Il flusso intestinale può calare e lo svuotamento gastrico rallentare; un marcatore non è un sintomo."],
+      ["Rifornimento", "500 mL al 6% = 30 g. Sudore = massa persa + bevuto − urina. Troppa acqua: iponatriemia."]
+    ],
+    materiali: [
+      { tipo: "pdf", url: "docs/manuale-apparato-digerente-e-sport-quinta.pdf", titolo: "Manuale di studio: L'apparato digerente e lo sport" }
+    ]
+  }
 ];
 
 /* Ordine degli argomenti nell'indice di ogni classe */
@@ -574,5 +626,5 @@ window.CLASSI = {
   2: { nome: "Classe seconda", temi: ["apparato-cardio-circolatorio", "apparato-respiratorio", "il-primo-soccorso", "i-metabolismi-energetici", "teoria-dellallenamento", "le-capacita-condizionali"] },
   3: { nome: "Classe terza", temi: ["i-metabolismi-energetici", "teoria-dellallenamento", "dal-gioco-allo-sport", "le-capacita-condizionali", "le-capacita-coordinative", "apparato-digerente", "principi-per-una-sana-alimentazione", "alimentazione-e-sport-integratori-e-doping", "test-motori"] },
   4: { nome: "Classe quarta", temi: ["il-sistema-nervoso", "l-apprendimento-motorio", "il-sistema-endocrino", "il-sistema-immunitario", "pnei-lifestyle-e-salute", "teoria-dellallenamento", "adattamenti-in-quota-e-in-profondita"] },
-  5: { nome: "Classe quinta", temi: ["psicologia-dello-sport", "adattamenti-fisiologici-allallenamento", "alimentazione-e-sport-integratori-e-doping", "disabilita-e-sport-le-paralimpiadi"] }
+  5: { nome: "Classe quinta", temi: ["metodologia-dell-allenamento", "apparato-digerente-e-sport", "psicologia-dello-sport", "adattamenti-fisiologici-allallenamento", "alimentazione-e-sport-integratori-e-doping", "disabilita-e-sport-le-paralimpiadi"] }
 };

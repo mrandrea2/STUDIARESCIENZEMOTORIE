@@ -25,6 +25,8 @@ https://studiarescienzemotorie.vercel.app. Claude è autorizzato a fare commit e
 - Capacità coordinative: **terza**. L'apprendimento motorio (teorie): **quarta**, dopo il sistema nervoso.
 - Cardio-circolatorio e respiratorio: solo **seconda**. Primo soccorso: seconda.
 - Quinta: sezione «Percorsi per l'esame» che rimanda a `#/orale/<n>` (dati in `data/orale.js`).
+- Quinta: «Metodologia dell'allenamento» e «L'apparato digerente e lo sport», dai manuali del prof. (dicembre 2026):
+  dati in `data/quinta-argomenti.js`, lezioni in `data/lezioni/`, manuali PDF in `docs/` (materiale `tipo: "pdf"` con `url` locale).
 - I riquadri «Cervello in gioco» e «Sblocca il tuo potenziale» del metodo di studio sono **senza link**.
 
 ## Struttura tecnica
@@ -49,7 +51,7 @@ https://studiarescienzemotorie.vercel.app. Claude è autorizzato a fare commit e
   da esporre a voce con cronometro, poi risposta modello e punti chiave; `mem._int`).
 - Progressi degli studenti solo nel browser (`localStorage` `ssm-progressi-v1`, profilo fitness `ssm-fitness-v1`).
 - `sw.js` (app installabile e offline): rete prima, copia salvata se offline. **Aumentare `VERSIONE`**
-  (ora `ssm-v26`) a ogni modifica importante. `README.md` descrive le funzioni: aggiornarlo se cambiano.
+  (ora `ssm-v27`) a ogni modifica importante. `README.md` descrive le funzioni: aggiornarlo se cambiano.
 
 ## Come lavorare
 1. `gh repo clone mrandrea2/STUDIARESCIENZEMOTORIE` (o `git pull` se già clonato).
