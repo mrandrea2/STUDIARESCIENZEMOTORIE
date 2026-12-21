@@ -1,11 +1,13 @@
+(function () {
 /* =========================================================
-   ARGOMENTI DI SECONDA E TERZA dai manuali del prof. Andrea Bertelli (dicembre 2026):
+   INTEGRAZIONI dai manuali del prof. Andrea Bertelli (dicembre 2026):
    «Metodologia dell'allenamento» (seconda e terza) e
-   «L'apparato digerente e lo sport» (terza). Giochi, schemi e laboratorio.
+   «L'apparato digerente e lo sport» (terza). Giochi, schemi e laboratorio che si AGGIUNGONO
+   a «Teoria dell'allenamento» e «L'apparato digerente».
    ========================================================= */
 
 /* ---------------- METODOLOGIA DELL'ALLENAMENTO ---------------- */
-GAMES["metodologia-dell-allenamento"] = {
+const NEW_G_MET = {
   quiz: [
     ["Nel linguaggio della metodologia, che cos'è la «dose»?", ["L'esercizio scelto", "Il cambiamento desiderato", "La quantità di lavoro: durata, ripetizioni, intensità, recuperi", "Il modo di organizzare l'esercizio"], 2, "Obiettivo = cambiamento, mezzo = esercizio, metodo = organizzazione, dose = quantità."],
     ["Dopo tre rampe di scale salgono frequenza cardiaca e ventilazione. È…", ["Un adattamento", "Una risposta acuta", "Una supercompensazione", "Un sovrallenamento"], 1, "L'adattamento è il cambiamento stabile che si osserva dopo settimane."],
@@ -66,7 +68,7 @@ GAMES["metodologia-dell-allenamento"] = {
   ]]
 };
 
-SCHEMI["metodologia-dell-allenamento"] = [
+const NEW_S_MET = [
   { tipo: "flow", titolo: "Dal problema alla decisione", voci: [
     ["Osservare", "Che cosa limita la prestazione nell'azione decisiva?"],
     ["Ipotizzare", "Legge tardi? Frena tardi? Manca forza? Ogni ipotesi porta a un allenamento diverso."],
@@ -94,7 +96,7 @@ SCHEMI["metodologia-dell-allenamento"] = [
   ] }
 ];
 
-LAB["metodologia-dell-allenamento"] = [
+const NEW_L_MET = [
   { t: "tool", tool: "srpe" },
   { t: "tool", tool: "volo" },
   { t: "tool", tool: "cooper" },
@@ -104,7 +106,7 @@ LAB["metodologia-dell-allenamento"] = [
 ];
 
 /* ---------------- L'APPARATO DIGERENTE E LO SPORT ---------------- */
-GAMES["apparato-digerente-e-sport"] = {
+const NEW_G_DIG = {
   quiz: [
     ["Quale struttura ha al suo interno un capillare linfatico?", ["Microvillo", "Villo", "Mucina", "Giunzione stretta"], 1, "Il villo contiene capillari e un vaso linfatico centrale; il microvillo è parte di una sola cellula."],
     ["Dopo l'arrivo di chimo acido, quale segnale stimola il bicarbonato pancreatico?", ["Gastrina", "Insulina", "Secretina", "Glucagone"], 2, "La secretina viene liberata dal duodeno quando arriva chimo acido."],
@@ -165,7 +167,7 @@ GAMES["apparato-digerente-e-sport"] = {
   ]]
 };
 
-SCHEMI["apparato-digerente-e-sport"] = [
+const NEW_S_DIG = [
   { tipo: "flow", titolo: "Il viaggio del pasto", voci: [
     ["Bocca ed esofago", "Masticazione, amilasi salivare, deglutizione, peristalsi."],
     ["Stomaco", "Accoglie, tritura e dosa; acido cloridrico e pepsina. Nasce il chimo."],
@@ -193,9 +195,20 @@ SCHEMI["apparato-digerente-e-sport"] = [
   ] }
 ];
 
-LAB["apparato-digerente-e-sport"] = [
+const NEW_L_DIG = [
   { t: "tool", tool: "borraccia" },
   { t: "tool", tool: "sudore" },
   { t: "esperienza", titolo: "Quattro casi da risolvere", dove: "in classe, a gruppi", tempo: "1 lezione", obiettivo: "Applicare anatomia e fisiologia a situazioni sportive reali.", materiale: ["Il manuale", "Foglio per le risposte"], passi: ["Caso A: una pallavolista pranza in fretta alle 14 e alle 14:45 inizia il riscaldamento: pienezza e rigurgito. La domenica, con partita alle 17, nessun disturbo.", "Caso B: un tennista beve 500 mL d'acqua e 500 mL di bevanda al 6% in due ore e dice di aver preso 60 g di carboidrati.", "Caso C: una mezzofondista salta la merenda per paura dei crampi ed è stanca da settimane.", "Caso D: dopo una gara lunga un corridore nota sangue nelle feci e chiede se può ripartire."], osserva: ["Per ogni caso: quale meccanismo è coinvolto?", "Quali informazioni mancano prima di decidere? A chi rivolgersi?", "Nel caso D quale segnale cambia la priorità?"] },
   { t: "esperienza", titolo: "Correggi il titolo", dove: "in classe", tempo: "30 minuti", obiettivo: "Imparare a leggere i numeri degli studi.", passi: ["Leggi il titolo: «Lo sport blocca la digestione e gli zuccheri aumentano del 21% la velocità dei ragazzi».", "Per ogni affermazione cerca nella lezione il campione, la variabile misurata e il risultato.", "Riscrivi il titolo in modo che dica solo ciò che i dati sostengono."], osserva: ["Il 21% riguardava la velocità o la durata della fase finale?", "Quante persone c'erano nello studio sul calcetto?"] }
 ];
+
+  const merge = (id, g, sc, lab) => {
+    const G0 = GAMES[id] = GAMES[id] || {};
+    ["quiz", "vf", "flash", "abbina", "completa", "ordina"].forEach(k => { if (g[k]) G0[k] = (G0[k] || []).concat(g[k]); });
+    if (!G0.gruppi && g.gruppi) G0.gruppi = g.gruppi;
+    SCHEMI[id] = (SCHEMI[id] || []).concat(sc);
+    LAB[id] = (LAB[id] || []).concat(lab);
+  };
+  merge("teoria-dellallenamento", NEW_G_MET, NEW_S_MET, NEW_L_MET.filter(x => x.tool !== "cooper"));
+  merge("apparato-digerente", NEW_G_DIG, NEW_S_DIG, NEW_L_DIG);
+})();

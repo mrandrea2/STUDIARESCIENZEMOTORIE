@@ -266,9 +266,13 @@ window.TOPICS = [
       "L'allenamento in età giovanile e il modello LTAD",
       "I principi dell'allenamento",
       "Le fasi della seduta e il riscaldamento",
-      "Le differenze di genere nello sport"
+      "Le differenze di genere nello sport",
+      "Distinguere obiettivo, mezzo, metodo e dose; il modello fitness-fatica",
+      "Quantificare il carico con la session-RPE; forza, resistenza, velocità",
+      "Valutare con misure valide, affidabili e sensibili"
     ],
     materiali: [
+      { tipo: "pdf", url: "docs/manuale-metodologia-allenamento.pdf", titolo: "Manuale di studio: Metodologia dell'allenamento" },
       { tipo: "link", url: "https://maratona-galilei.vercel.app/#/", titolo: "Esempio: piano di allenamento per la maratona" }
     ]
   },
@@ -324,7 +328,9 @@ window.TOPICS = [
       "Gli enzimi e i nutrienti che scompongono",
       "Il ruolo di fegato e pancreas",
       "L'assorbimento nell'intestino",
-      "Digestione e attività sportiva"
+      "Digestione e attività sportiva",
+      "Distinguere ingestione, assorbimento e utilizzo; ormoni e trasportatori",
+      "Che cosa succede all'intestino durante lo sforzo; rifornimento e sudore"
     ],
     sintesi: [
       ["Bocca", "Inizia la digestione: masticazione (meccanica) e saliva con amilasi, che comincia a scomporre l'amido."],
@@ -336,6 +342,7 @@ window.TOPICS = [
       ["E lo sport?", "Durante uno sforzo intenso il sangue viene dirottato ai muscoli e la digestione rallenta. Pasto completo 3–4 ore prima, spuntino leggero fino a 1 ora prima."]
     ],
     materiali: [
+      { tipo: "pdf", url: "docs/manuale-apparato-digerente-e-sport.pdf", titolo: "Manuale di studio: L'apparato digerente e lo sport" },
       { tipo: "yt", id: "RDnlYnrodyQ", titolo: "Apparato digerente · La Biologia per tutti" },]
   },
   {
@@ -566,65 +573,14 @@ window.TOPICS = [
       { tipo: "audio", id: "10prTTA8UWkTlgin8UaHxuFftYV_W3kES", titolo: "Podcast: disabilità, sport, Paralimpiadi" }
     ]
   }
-  ,
-  /* ---------------- SECONDA E TERZA: dai manuali del prof. (dicembre 2026) ---------------- */
-  {
-    id: "metodologia-dell-allenamento",
-    titolo: "Metodologia dell'allenamento",
-    sottotitolo: "dal problema alla decisione",
-    classi: [2, 3],
-    obiettivi: [
-      "Costruire un modello di prestazione e distinguere obiettivo, mezzo, metodo e dose",
-      "Spiegare risposta acuta, adattamento e modello fitness-fatica",
-      "Usare il principio di Fick, il momento di una forza e l'impulso",
-      "Quantificare il carico con la session-RPE e leggere il rapporto acuto:cronico",
-      "Organizzare forza, resistenza, velocità, riscaldamento e la stagione",
-      "Valutare con misure valide, affidabili e sensibili; applicare tutto agli sport"
-    ],
-    sintesi: [
-      ["Il metodo", "Prima si definisce il problema, poi si sceglie l'esercizio: obiettivo, mezzo, metodo e dose."],
-      ["Adattamento", "Una seduta dà una risposta acuta; la ripetizione nel tempo un adattamento. Prestazione = base + effetto favorevole − fatica."],
-      ["Carico", "Esterno (lavoro) e interno (risposta). Session-RPE: voto 0–10 × minuti = UA."],
-      ["Forza e resistenza", "Forza massima con carichi alti, potenza con carichi moderati e veloci, ipertrofia con il volume. In resistenza contano VO₂max, frazione sostenibile ed economia."],
-      ["Programmare", "Macrociclo, mesociclo, microciclo, seduta. Tapering: meno volume, stessa intensità."],
-      ["Valutare", "Validità, affidabilità, sensibilità; MDC₉₅ = 1,96 × √2 × SEM; altezza = g × t² ÷ 8."]
-    ],
-    materiali: [
-      { tipo: "pdf", url: "docs/manuale-metodologia-allenamento.pdf", titolo: "Manuale di studio: Metodologia dell'allenamento" }
-    ]
-  },
-  {
-    id: "apparato-digerente-e-sport",
-    titolo: "L'apparato digerente e lo sport",
-    sottotitolo: "dal primo boccone al lavoro muscolare",
-    classi: [3],
-    obiettivi: [
-      "Distinguere ingestione, digestione, assorbimento e utilizzo di un nutriente",
-      "Descrivere motilità, secrezioni e regolazione nervosa e ormonale",
-      "Spiegare la digestione e l'assorbimento di carboidrati, proteine e grassi",
-      "Collegare fegato, glicogeno e muscolo durante l'esercizio",
-      "Capire che cosa succede all'intestino durante lo sforzo",
-      "Calcolare carboidrati di una bevanda e tasso di sudorazione; leggere criticamente gli studi"
-    ],
-    sintesi: [
-      ["Tre eventi", "Ingerire, assorbire e utilizzare sono diversi: la borraccia dice solo quanto hai bevuto."],
-      ["Stomaco e duodeno", "Acido cloridrico e pepsina; la bile disperde i grassi; il pancreas invia enzimi inattivi e bicarbonato."],
-      ["Ormoni", "Gastrina (acido), secretina (bicarbonato), CCK (enzimi e colecisti), incretine (insulina)."],
-      ["Assorbimento", "SGLT1 con il sodio e GLUT5 fanno entrare gli zuccheri, GLUT2 li fa uscire; i grassi viaggiano nei chilomicroni e nella linfa."],
-      ["Durante lo sforzo", "Il flusso intestinale può calare e lo svuotamento gastrico rallentare; un marcatore non è un sintomo."],
-      ["Rifornimento", "500 mL al 6% = 30 g. Sudore = massa persa + bevuto − urina. Troppa acqua: iponatriemia."]
-    ],
-    materiali: [
-      { tipo: "pdf", url: "docs/manuale-apparato-digerente-e-sport.pdf", titolo: "Manuale di studio: L'apparato digerente e lo sport" }
-    ]
-  }
+
 ];
 
 /* Ordine degli argomenti nell'indice di ogni classe */
 window.CLASSI = {
   1: { nome: "Classe prima", temi: ["la-salute-dinamica", "sistema-scheletrico", "le-articolazioni", "sistema-muscolare"] },
-  2: { nome: "Classe seconda", temi: ["apparato-cardio-circolatorio", "apparato-respiratorio", "il-primo-soccorso", "i-metabolismi-energetici", "teoria-dellallenamento", "metodologia-dell-allenamento", "le-capacita-condizionali"] },
-  3: { nome: "Classe terza", temi: ["i-metabolismi-energetici", "teoria-dellallenamento", "metodologia-dell-allenamento", "dal-gioco-allo-sport", "le-capacita-condizionali", "le-capacita-coordinative", "apparato-digerente", "apparato-digerente-e-sport", "principi-per-una-sana-alimentazione", "alimentazione-e-sport-integratori-e-doping", "test-motori"] },
+  2: { nome: "Classe seconda", temi: ["apparato-cardio-circolatorio", "apparato-respiratorio", "il-primo-soccorso", "i-metabolismi-energetici", "teoria-dellallenamento", "le-capacita-condizionali"] },
+  3: { nome: "Classe terza", temi: ["i-metabolismi-energetici", "teoria-dellallenamento", "dal-gioco-allo-sport", "le-capacita-condizionali", "le-capacita-coordinative", "apparato-digerente", "principi-per-una-sana-alimentazione", "alimentazione-e-sport-integratori-e-doping", "test-motori"] },
   4: { nome: "Classe quarta", temi: ["il-sistema-nervoso", "l-apprendimento-motorio", "il-sistema-endocrino", "il-sistema-immunitario", "pnei-lifestyle-e-salute", "teoria-dellallenamento", "adattamenti-in-quota-e-in-profondita"] },
   5: { nome: "Classe quinta", temi: ["psicologia-dello-sport", "adattamenti-fisiologici-allallenamento", "alimentazione-e-sport-integratori-e-doping", "disabilita-e-sport-le-paralimpiadi"] }
 };

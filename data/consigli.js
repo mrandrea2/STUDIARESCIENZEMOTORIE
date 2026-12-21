@@ -34,16 +34,8 @@ window.CONSIGLI = {
     ["Teoria e autore", "Fai una tabella con tre colonne: autore, idea principale, esempio sportivo. Adams, Schmidt, Bernstein, Fitts e Posner, Wulf, Newell."],
     ["Provalo su di te", "Fai le esperienze del Laboratorio, la firma e i tiri a blocchi o casuali: le teorie diventano risultati che hai visto."]
   ],
-  "metodologia-dell-allenamento": [
-    ["Parti da un caso", "Prendi una tua azione sportiva decisiva e scrivi tre ipotesi su che cosa la limita: è il metodo del caso di Sara."],
-    ["Le formule con un esempio", "Fick, session-RPE, tempo di volo, MDC: rifai i calcoli con numeri tuoi usando gli strumenti del Laboratorio."],
-    ["Usa il manuale", "Ogni capitolo ha domande e casi svolti: leggi prima la domanda, poi prova a rispondere senza guardare."]
-  ],
-  "apparato-digerente-e-sport": [
-    ["Parti dalle basi", "Prima studia «L'apparato digerente»: questa lezione parte da quelle basi."],
-    ["Segui una molecola", "Disegna il viaggio del glucosio e quello di un grasso, con organi, membrane e trasportatori."],
-    ["Fai i conti", "Usa la borraccia e il bilancio del sudore del Laboratorio con i tuoi dati di allenamento."]
-  ],
+
+
   "apparato-cardio-circolatorio": [
     ["Segui il sangue", "Disegna il cuore e traccia con due colori il percorso della piccola e della grande circolazione."],
     ["Misurati", "Prendi il battito a riposo e dopo 30 piegamenti: vedi gli aggiustamenti che studi."],

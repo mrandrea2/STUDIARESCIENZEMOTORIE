@@ -25,8 +25,9 @@ https://studiarescienzemotorie.vercel.app. Claude è autorizzato a fare commit e
 - Capacità coordinative: **terza**. L'apprendimento motorio (teorie): **quarta**, dopo il sistema nervoso.
 - Cardio-circolatorio e respiratorio: solo **seconda**. Primo soccorso: seconda.
 - Quinta: sezione «Percorsi per l'esame» che rimanda a `#/orale/<n>` (dati in `data/orale.js`).
-- «Metodologia dell'allenamento» (seconda e terza) e «L'apparato digerente e lo sport» (terza), dai manuali del prof. (dicembre 2026):
-  dati in `data/manuali-argomenti.js`, lezioni in `data/lezioni/`, manuali PDF in `docs/` (materiale `tipo: "pdf"` con `url` locale).
+- I manuali del prof. «Metodologia dell'allenamento» e «L'apparato digerente e lo sport» (dicembre 2026) sono **integrati**
+  negli argomenti esistenti «Teoria dell'allenamento» e «L'apparato digerente» (slide aggiunte nelle lezioni; giochi, schemi
+  e laboratorio aggiunti da `data/manuali-argomenti.js`; manuali PDF in `docs/`). Il prof. vuole integrare, non creare nuovi argomenti.
 - I riquadri «Cervello in gioco» e «Sblocca il tuo potenziale» del metodo di studio sono **senza link**.
 
 ## Struttura tecnica
@@ -51,7 +52,7 @@ https://studiarescienzemotorie.vercel.app. Claude è autorizzato a fare commit e
   da esporre a voce con cronometro, poi risposta modello e punti chiave; `mem._int`).
 - Progressi degli studenti solo nel browser (`localStorage` `ssm-progressi-v1`, profilo fitness `ssm-fitness-v1`).
 - `sw.js` (app installabile e offline): rete prima, copia salvata se offline. **Aumentare `VERSIONE`**
-  (ora `ssm-v28`) a ogni modifica importante. `README.md` descrive le funzioni: aggiornarlo se cambiano.
+  (ora `ssm-v29`) a ogni modifica importante. `README.md` descrive le funzioni: aggiornarlo se cambiano.
 
 ## Come lavorare
 1. `gh repo clone mrandrea2/STUDIARESCIENZEMOTORIE` (o `git pull` se già clonato).
