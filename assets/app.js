@@ -332,7 +332,10 @@
   const WORDS = ["il cuore", "i muscoli", "il respiro", "le ossa", "la mente", "lo sport", "l'energia"];
   function evidenzaCards() {
     const m = byId["metodo-di-studio"];
-    return (m && m.evidenza || []).map((e, i) => `<div class="hl nolink rv hl${i + 1}" style="--i:${i}">
+    return (m && m.evidenza || []).map((e, i) => e.url ? `<a class="hl rv hl${i + 1}" href="${esc(e.url)}" target="_blank" rel="noopener" style="--i:${i}">
+      <span class="hl-ic">${i ? I.bolt : I.brain}</span>
+      <span class="hl-tx"><b>${esc(e.titolo)}</b><span>${esc(e.testo)}</span><small>Tocca per aprire ${I.arr}</small></span>
+    </a>` : `<div class="hl nolink rv hl${i + 1}" style="--i:${i}">
       <span class="hl-ic">${i ? I.bolt : I.brain}</span>
       <span class="hl-tx"><b>${esc(e.titolo)}</b><span>${esc(e.testo)}</span></span>
     </div>`).join("");

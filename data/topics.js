@@ -29,8 +29,8 @@ window.TOPICS = [
       "Allenare attenzione e concentrazione"
     ],
     evidenza: [
-      { titolo: "Cervello in gioco", testo: "Scopri come funziona il tuo cervello quando studi, ricordi e ti concentri." },
-      { titolo: "Sblocca il tuo potenziale", testo: "Strategie pratiche per organizzarti, studiare meglio e ottenere di più." }
+      { url: "https://bit.ly/CERVELLOINGIOCO", titolo: "Cervello in gioco", testo: "Scopri come funziona il tuo cervello quando studi, ricordi e ti concentri." },
+      { url: "https://bit.ly/SBLOCCAILTUOPOTENZIALE", titolo: "Sblocca il tuo potenziale", testo: "Strategie pratiche per organizzarti, studiare meglio e ottenere di più." }
     ],
     materiali: []
   },
