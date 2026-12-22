@@ -82,6 +82,7 @@
     <label class="sw"><input type="checkbox" data-o="big"><i></i><span>Testo più grande</span></label>
     <label class="sw"><input type="checkbox" data-o="dsa"><i></i><span>Alta leggibilità<small>carattere ad alta leggibilità, più spazio, niente corsivo: pensata per chi ha DSA</small></span></label>
     <p class="rp-n">Nelle lezioni trovi anche <b>Ascolta</b>, che legge le slide ad alta voce, e la <b>sintesi da stampare</b>.</p>`;
+  $(".rp-n", rpop).before(sndBtn);
   document.body.appendChild(rpop);
   const applyOpt = (k, on) => {
     root.classList.toggle(k, on);
@@ -104,10 +105,11 @@
   document.addEventListener("click", e => { if (!rpop.hidden && !rpop.contains(e.target)) closePop(); });
   document.addEventListener("keydown", e => { if (e.key === "Escape") closePop(); });
   window.addEventListener("hashchange", closePop);
+  document.addEventListener("keydown", e => { if (e.key === "/" && !e.ctrlKey && !e.metaKey && !/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) { e.preventDefault(); location.hash = "#/cerca"; } });
 
   let sndOn = mem._pref.snd !== false, actx = null;
   const SPK = on => `<svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/>${on ? '<path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/>' : '<path d="m17 9 5 6M22 9l-5 6"/>'}</svg>`;
-  const applySnd = () => { sndBtn.innerHTML = SPK(sndOn); sndBtn.setAttribute("aria-pressed", sndOn); sndBtn.setAttribute("aria-label", sndOn ? "Suoni attivi" : "Suoni spenti"); };
+  const applySnd = () => { sndBtn.innerHTML = SPK(sndOn) + `<span>${sndOn ? "Suoni attivi" : "Suoni spenti"}</span>`; sndBtn.setAttribute("aria-pressed", sndOn); sndBtn.setAttribute("aria-label", sndOn ? "Suoni attivi" : "Suoni spenti"); };
   applySnd();
   sndBtn.addEventListener("click", () => { sndOn = !sndOn; mem._pref.snd = sndOn; save(); applySnd(); if (sndOn) sfx("tap"); });
   function tone(f, d, type = "sine", at = 0, vol = .16) {
@@ -286,37 +288,40 @@
   document.addEventListener("keydown", e => { if (e.key === "Escape") closeViewer(); });
 
   /* ================= Componenti ================= */
-  const classLabel = cl => (cl.length === 5 ? "Tutte le classi" : "Classi " + cl.map(c => PL[c]).join(" e "));
+  const classLabel = cl => (cl.length === 5 ? "Tutte le classi" : "Classi " + cl.map(c => PL[c]).join(", ").replace(/, ([^,]*)$/, " e $1"));
 
   function topicCard(t, i, n) {
-    const m = t.materiali || [];
-    const nDoc = m.filter(x => ["pdf", "slides"].includes(x.tipo)).length;
-    const nVid = m.filter(x => ["video", "yt"].includes(x.tipo)).length;
-    const st = G[t.id] ? topicStars(t.id) : 0;
-    const k = topicClass(t);
-    return `<a class="tcard rv" href="#/argomento/${t.id}" style="${kVars(k)};--i:${i || 0}">
-      <span class="n">${n != null ? n : I.brain}</span>
+    const st = G[t.id] ? topicStars(t.id) : 0, k = topicClass(t);
+    const steps = t.evidenza ? [] : pathSteps(t), left = steps.filter(s => !pathDone(t.id, s.k)), d = steps.length - left.length;
+    const min = left.reduce((a, s) => a + s.min, 0);
+    const txt = !steps.length ? "" : !left.length ? "Percorso completato" : d ? `${d} di ${steps.length} passi, restano ${min} min` : `Da iniziare, circa ${min} min`;
+    return `<a class="tcard rv${steps.length && !left.length ? " done" : ""}" href="#/argomento/${t.id}" style="${kVars(k)};--i:${i || 0}">
+      <span class="n">${steps.length && !left.length ? I.check : n != null ? n : I.brain}</span>
       <span><h3>${esc(t.titolo)}</h3><p>${esc(t.sottotitolo || "")}</p></span>
       ${I.arr.replace("<svg", '<svg class="arr"')}
-      <span class="meta">
-        <span class="stars-row">${[0, 1, 2, 3, 4].map(x => star(st >= (x + 1) * MAXT / 5)).join("")}</span>
-        <span class="chips">${pathChip(t)}${nDoc ? `<span class="chip">${nDoc} dispense</span>` : ""}${nVid ? `<span class="chip">${nVid} video</span>` : ""}</span>
-      </span>
+      ${txt ? `<span class="meta"><span class="tprog" aria-hidden="true">${steps.map(s => `<i${pathDone(t.id, s.k) ? ' class="on"' : ""}></i>`).join("")}</span><small>${txt}</small>${st ? `<small class="tst">★ ${st}</small>` : ""}</span>` : ""}
     </a>`;
   }
 
   function classTiles() {
-    return [1, 2, 3, 4, 5].map((c, i) => {
-      const tot = C[c].temi.length;
-      const st = C[c].temi.reduce((a, id) => a + (G[id] ? topicStars(id) : 0), 0), mx = tot * MAXT;
-      return `<a class="ctile tilt rv" href="#/classe/${c}" style="${kVars(c)};--i:${i}">
-        <span class="num">${c}</span>
-        <span class="ord">${c}<sup>e</sup></span>
-        <b>${PLC[c]}</b>
-        <small>${tot} argomenti${st ? ` · ★ ${st}` : ""}</small>
-        <span class="pbar"><i style="width:${Math.round(st / mx * 100)}%"></i></span>
+    return `<div class="track">${[1, 2, 3, 4, 5].map((c, i) => {
+      const ts = C[c].temi.map(id => byId[id]).filter(Boolean);
+      const done = ts.reduce((a, t) => a + pathCount(t)[0], 0), all = ts.reduce((a, t) => a + pathCount(t)[1], 0), pc = Math.round(done / all * 100);
+      return `<a class="lane" href="#/classe/${c}" style="${kVars(c)};--i:${i}" aria-label="Classi ${PL[c]}, ${ts.length} argomenti, percorso al ${pc}%">
+        <span class="lane-in"><span class="lane-n">${c}</span>
+        <span class="lane-t"><b>${PLC[c]}</b><small>${ts.length} argomenti${done ? `<i class="lp"${c === lastClass ? " data-me" : ""}>, percorso al ${pc}%</i>` : ""}</small></span>
+        ${c === lastClass ? '<span class="lane-me">La tua classe</span>' : ""}${I.arr}</span>
+        ${done ? `<i class="lane-p" style="width:${Math.max(2, pc)}%"></i>` : ""}
       </a>`;
-    }).join("");
+    }).join("")}</div>`;
+  }
+  function resumeHtml(t) {
+    if (!t || t.evidenza) return "";
+    const n = L[t.id] ? L[t.id].slides.length : 0, at = (mem._pref["lez-" + t.id] || 0) + 1, nx = pathSteps(t).find(s => !pathDone(t.id, s.k));
+    const inLez = n && !pathDone(t.id, "lezione");
+    const what = inLez ? (at > 1 ? `Lezione, slide ${at} di ${n}` : "Inizia la lezione") : nx ? `Prossimo passo: ${nx.h.toLowerCase()}` : "Percorso completato: tieniti in forma con un quiz";
+    const href = inLez ? `#/argomento/${t.id}/lezione${at > 1 ? "/s" + at : ""}` : nx ? nx.href : `#/argomento/${t.id}/gioca`;
+    return `<a class="resume" href="${href}" style="${kVars(topicClass(t))}"><span class="rs-go">${I.play}</span><span><small>Riprendi da dove eri</small><b>${esc(t.titolo)}</b><span>${what}</span></span>${inLez && at > 1 ? `<i style="width:${Math.round(at / n * 100)}%"></i>` : ""}</a>`;
   }
 
   function ring(v, tot, label) {
@@ -361,30 +366,19 @@
     setK(0);
     const lastT = mem._pref.last && byId[mem._pref.last];
     const s = totalStars(), l = levelOf(s), nx = LEVELS[l + 1];
-    const streakTxt = "SCIENZE MOTORIE · LICEO GALILEI · MOVIMENTO · SALUTE · SPORT · ENERGIA · ";
     app.innerHTML = `
-      <section class="hero">
-        <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
-        <div class="streaks" aria-hidden="true">${[0, 1, 2, 3, 4].map(() => `<div>${streakTxt.repeat(2)}${streakTxt.repeat(2)}</div>`).join("")}</div>
-        <div class="wrap">
-          <div class="logo-card"><img src="assets/logo-galilei.jpg" alt="Logo Liceo Galilei Verona" width="406" height="132"><span>LICEO SCIENTIFICO<br>INDIRIZZO SPORTIVO<small>Scienze motorie e sportive</small></span></div>
-          <h1 aria-label="Studia il corpo in movimento">
-            <span class="l">Studia</span>
-            <span class="l" style="font-size:.6em;line-height:1.05"><span class="rot gt" id="rot"><span class="in">${WORDS[0]}</span></span></span>
-            <span class="l">in <span class="gt">movimento.</span></span>
-          </h1>
-          <p class="lead">Lezioni, <b>schemi riassuntivi</b> e attività di ripasso di Scienze motorie e sportive, divisi per classe.</p>
-          ${window.fitBanner ? window.fitBanner() : ""}
-          ${window.voBanner ? window.voBanner() : ""}
-        </div>
-      </section>
-
-      <section class="wrap section">
-        <div class="section-head rv"><h2>Scegli la tua <span class="gt">classe</span>:</h2></div>
-        <div class="classes">${classTiles()}</div>
+      <section class="start"><div class="wrap">
+        <div><h1>Studia il corpo in movimento</h1>
+        <p class="lead">Lezioni, schemi e ripasso di Scienze motorie e sportive del Liceo Galilei. Scegli la tua corsia.</p></div>
+        ${resumeHtml(lastT)}
+      </div></section>
+      ${classTiles()}
+      <section class="wrap section fb-two">
+        ${window.fitBanner ? window.fitBanner() : ""}
+        ${window.voBanner ? window.voBanner() : ""}
       </section>
       <section class="wrap section">
-        <div class="section-head rv"><h2>Allena la <span class="gt">memoria</span>:</h2></div>
+        <div class="section-head"><h2>Allena la memoria</h2></div>
         ${coachHtml()}
       </section>
       ${a11yHtml(lastT)}
@@ -393,7 +387,6 @@
         <div class="rv daily-mini" id="dailyBox">${dailyHtml()}</div>
         <div style="display:grid;gap:12px;align-content:start;margin-top:12px">
           ${installCard()}
-          ${lastT && !lastT.evidenza ? `<div class="rv" style="--i:1"><p class="kicker">Riprendi da qui</p>${topicCard(lastT, 0).replace("tcard rv", "tcard")}</div>` : ""}
           <a class="card rv" href="#/trofei" style="--i:2;text-decoration:none;display:grid;grid-template-columns:62px 1fr auto;gap:14px;align-items:center">
             <span style="width:62px;height:62px;border-radius:50%;background:var(--grad);display:grid;place-items:center;font-weight:900;font-size:1.6rem">${l + 1}</span>
             <span><b style="font-size:1.2rem;display:block">I miei progressi</b><span class="muted" style="font-weight:700;font-size:.92rem">Livello «${LEVELS[l][1]}» · ★ ${s}${nx ? ` · ancora ${nx[0] - s} per «${nx[1]}»` : ""}</span>
@@ -405,22 +398,11 @@
 
       <section class="metodo-band rv">
         <div class="wrap">
-          <div class="mb-txt"><p class="kicker">Per tutte le classi</p><h2>Metodo di <span class="gt">studio</span>:</h2><p class="muted">Due percorsi per capire come impara il tuo cervello e per organizzarti meglio.</p></div>
+          <div class="mb-txt"><h2>Metodo di studio</h2><p class="muted">Due percorsi per capire come impara il tuo cervello e per organizzarti meglio.</p></div>
           <div class="hl-grid">${evidenzaCards()}</div>
         </div>
       </section>`;
     bindDaily();
-    let w = 0;
-    const rot = $("#rot");
-    if (!reduce) {
-      const id = setInterval(() => {
-        const cur = rot.querySelector(".in");
-        if (cur) { cur.classList.remove("in"); cur.classList.add("out"); setTimeout(() => cur.remove(), 450); }
-        w = (w + 1) % WORDS.length;
-        const n = document.createElement("span"); n.className = "in"; n.textContent = WORDS[w]; rot.appendChild(n);
-      }, 2200);
-      stopOnLeave(() => clearInterval(id));
-    }
   }
 
   /* ---------- Domanda del giorno ---------- */
@@ -461,10 +443,9 @@
     setK(0);
     app.innerHTML = `
       <section class="band"><div class="wrap">
-        <span class="ghost" aria-hidden="true">1–5</span>
-        <p class="kicker">Indice</p><h1>Le classi<em>scegli la tua e inizia</em></h1>
+        <h1>Le classi<em>Scegli la tua corsia</em></h1>
       </div></section>
-      <section class="wrap section" style="padding-top:6px"><div class="classes">${classTiles()}</div></section>
+      ${classTiles()}
       <section class="wrap section"><a class="btn ghost full rv" href="#/cerca">${I.search} Cerca un argomento</a></section>`;
   }
 
@@ -476,10 +457,9 @@
     const st = ts.reduce((a, t) => a + (G[t.id] ? topicStars(t.id) : 0), 0);
     app.innerHTML = `
       <section class="band"><div class="wrap">
-        <span class="ghost" aria-hidden="true">${c}</span>
         <a class="crumb" href="#/classi">${I.back}Classi</a>
         <div class="row">
-          <div><p class="kicker">${ts.length} argomenti</p><h1>Classi ${PL[c]}<em>studia, ripassa, gioca</em></h1></div>
+          <div><h1>Classi ${PL[c]}<em>${ts.length} argomenti nel programma</em></h1></div>
           ${ring(st, ts.length * MAXT, "stelle")}
         </div>
         <div class="cta-row"><a class="btn white" href="#/sfida/${c}">${I.bolt} Sfida delle ${PL[c]}</a><a class="btn ghost" href="#/interrogazione/${c}">${I.mic} Interrogazione</a><a class="btn ghost" href="#/glossario/${c}">${I.book} Glossario</a>${c === 5 && window.ORALE ? `<a class="btn ghost" href="#/orale">${I.mic} Verso l'orale</a>` : ""}</div>
@@ -500,18 +480,22 @@
     animateRing();
   }
 
+  let SIDX = null;
+  const flat = x => x == null ? "" : typeof x === "string" ? x : Array.isArray(x) ? x.map(flat).join(" ") : typeof x === "object" ? Object.entries(x).filter(([k]) => !["t", "svg", "bg", "src", "fig", "credit"].includes(k)).map(([, v]) => flat(v)).join(" ") : "";
+  const slideIndex = () => SIDX || (SIDX = T.filter(t => L[t.id]).flatMap(t => L[t.id].slides.map((s, i) => ({ t, i, s })).filter(x => !["cover", "fonti"].includes(x.s.t)).map(x => { const tx = flat([x.s.lead, x.s.big, x.s.cards, x.s.items, x.s.left, x.s.right, x.s.steps, x.s.stats, x.s.rows, x.s.defs, x.s.cols, x.s.note]).replace(/\s+/g, " ").trim(); return { t: x.t, i: x.i, h: x.s.title || "", tx, n: norm(tx), nh: norm(x.s.title || "") }; })));
+  const cut = (tx, at, len) => { const a = Math.max(0, at - 45), b = Math.min(tx.length, at + len + 75); return (a ? "…" : "") + esc(tx.slice(a, at)) + "<mark>" + esc(tx.slice(at, at + len)) + "</mark>" + esc(tx.slice(at + len, b)) + (b < tx.length ? "…" : ""); };
   function pageCerca(q) {
     setK(0);
     q = decodeURIComponent(q || "");
     app.innerHTML = `
       <section class="band"><div class="wrap">
-        <p class="kicker">Ricerca</p><h1>Cerca<em>un argomento o una parola</em></h1>
+        <h1>Cerca<em>Negli argomenti, dentro le lezioni e nel glossario</em></h1>
         <form class="searchbox" id="sf" role="search">${I.search}<input id="q" type="search" enterkeyhint="search" placeholder="es. cuore, forza, ormoni" value="${esc(q)}" aria-label="Cerca"></form>
       </div></section>
       <section class="wrap section"><div id="res"></div></section>`;
     const inp = $("#q"), res = $("#res");
     const run = () => {
-      const n = inp.value.trim().toLowerCase();
+      const n = norm(inp.value.trim());
       if (!n) {
         res.innerHTML = `<p class="kicker">Prova con</p><div class="chips">${["cuore", "muscoli", "forza", "ossa", "ormoni", "doping", "sonno", "test", "respiro", "Paralimpiadi"].map(w => `<button class="chip" data-w="${w}">${w}</button>`).join("")}</div>`;
         $$("[data-w]", res).forEach(b => b.onclick = () => { inp.value = b.dataset.w; run(); sfx("tap"); });
@@ -519,9 +503,14 @@
       }
       const out = T.filter(t => {
         const g = G[t.id] || {};
-        return [t.titolo, t.sottotitolo, ...(t.obiettivi || []), ...((t.sintesi || []).flat()), ...((g.flash || []).flat())].join(" ").toLowerCase().includes(n);
+        return norm([t.titolo, t.sottotitolo, ...(t.obiettivi || []), ...((t.sintesi || []).flat()), ...((g.flash || []).flat())].join(" ")).includes(n);
       });
       res.innerHTML = out.length ? `<p class="note" style="margin:0 0 12px">${out.length} ${out.length === 1 ? "argomento trovato" : "argomenti trovati"}</p><div class="grid">${out.map((t, i) => topicCard(t, i)).join("")}</div>` : `<div class="empty">Nessun risultato per «${esc(inp.value)}». Prova con un'altra parola.</div>`;
+      const sl = n.length > 2 ? slideIndex().filter(x => x.nh.includes(n) || x.n.includes(n)).sort((a, b) => b.nh.includes(n) - a.nh.includes(n)) : [];
+      if (sl.length) {
+        if (!out.length) res.innerHTML = "";
+        res.insertAdjacentHTML(out.length > 3 ? "afterbegin" : "beforeend", `<section class="s-sl"><h2>Dentro le lezioni</h2><p class="muted">${sl.length} slide ne parlano${sl.length > 8 ? ", ecco le prime 8" : ""}.</p>${sl.slice(0, 8).map(x => { const at = x.n.length === x.tx.length ? x.n.indexOf(n) : -1; return `<a href="#/argomento/${x.t.id}/lezione/s${x.i + 1}" style="${kVars(topicClass(x.t))}"><b>${esc(x.h)}</b><small>${esc(x.t.titolo)}, slide ${x.i + 1}</small><span>${at >= 0 ? cut(x.tx, at, n.length) : esc(x.tx.slice(0, 120)) + "…"}</span></a>`; }).join("")}</section>`);
+      }
       const gw = GLO.filter(x => x.n.includes(norm(n)) || x.nb.includes(norm(n))).length;
       if (gw) res.insertAdjacentHTML("beforeend", `<a class="btn ghost full" style="margin-top:16px" href="#/glossario/tutte/${encodeURIComponent(inp.value.trim())}">${I.book} ${gw} ${gw === 1 ? "parola" : "parole"} nel glossario</a>`);
       reveal();
@@ -555,10 +544,9 @@
 
     app.innerHTML = `
       ${inGame ? "" : `<section class="band"><div class="wrap">
-        <span class="ghost" aria-hidden="true">${k || "?!"}</span>
         <a class="crumb" href="${k ? `#/classe/${k}` : "#/classi"}">${I.back}${k ? PLC[k] : "Classi"}</a>
         <div class="row">
-          <div><p class="kicker">${esc(classLabel(t.classi))}</p><h1>${esc(t.titolo)}<em>${esc(t.sottotitolo || "")}</em></h1></div>
+          <div><h1>${esc(t.titolo)}<em>${esc(t.sottotitolo || "")}</em></h1>${t.classi.length > 1 ? `<p class="also">${esc(classLabel(t.classi))}</p>` : ""}</div>
           ${g ? ring(topicStars(t.id), MAXT, "stelle") : ""}
         </div>
         ${pathHtml(t, curStep(tab, game))}
@@ -566,7 +554,7 @@
       <div class="seg-wrap" ${inGame ? 'style="margin-top:0"' : ""}><div class="wrap">
         <nav class="seg${tabs.length > 3 ? " four" : ""}${tabs.length > 4 ? " five" : ""}" aria-label="Sezioni">${tabs.map(([key, l, ic]) => `<a href="#/argomento/${t.id}/${key}" class="tb-${key}${tab === key ? " on" : ""}">${ic}<span>${key === "lab" ? '<i class="lg">Laboratorio</i><i class="sh">Lab</i>' : l}</span></a>`).join("")}</nav>
       </div></div>
-      <section class="wrap"><div id="tabBody" class="tbody tbody-${tab}"></div></section>`;
+      <section class="wrap"><div id="tabBody" class="tbody tbody-${tab}"></div></section>${inGame ? "" : nearHtml(t, k)}`;
     animateRing();
     bindPath();
 
@@ -590,6 +578,13 @@
     return tabStudia(body, t);
   }
 
+  /* argomento precedente e successivo nel programma della classe */
+  function nearHtml(t, k) {
+    const ids = k && C[k] ? C[k].temi : [], i = ids.indexOf(t.id); if (i < 0) return "";
+    const a = byId[ids[i - 1]], b = byId[ids[i + 1]];
+    const one = (x, cl, l) => x ? `<a class="${cl}" href="#/argomento/${x.id}">${cl === "pv" ? I.back : ""}<span><small>${l}</small><b>${esc(x.titolo)}</b></span>${cl === "nx" ? I.arr : ""}</a>` : "<span></span>";
+    return `<nav class="wrap near" aria-label="Altri argomenti delle ${PL[k]}">${one(a, "pv", "Prima")}${one(b, "nx", "Dopo")}</nav>`;
+  }
   function matButton(m, i) {
     const [label, ic] = TIPO[m.tipo] || TIPO.link;
     const ext = !matUrls(m).embed;
@@ -937,11 +932,11 @@
     return `<div class="deck" id="deck" tabindex="0" aria-roledescription="presentazione" aria-label="${esc(D.titolo)}">
       <div class="deck-top"><span class="deck-c"><b id="dkN">1</b> / ${n}</span><div class="deck-prog"><i id="dkP"></i></div>
         <button class="dbtn tts" id="dkTts" aria-label="Ascolta la slide" aria-pressed="false">${I.ear}<span>Ascolta</span></button>
-        <button class="dbtn" id="dkIdx" aria-label="Indice delle slide">${sv('<path d="M4 6h16M4 12h16M4 18h10"/>')}</button>
+        <button class="dbtn tx" id="dkIdx" aria-expanded="false" aria-controls="dkList">${sv('<path d="M4 6h16M4 12h16M4 18h10"/>')}<span>Indice</span></button>
         <button class="dbtn" id="dkFs" aria-label="Schermo intero">${sv('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>')}</button></div>
       <div class="deck-stage" id="dkS">${D.slides.map((s, i) => `<section class="slide${i ? "" : " on"}" data-i="${i}" aria-hidden="${i ? "true" : "false"}">${slideHtml(s, i, n, D.titolo)}</section>`).join("")}</div>
       <div class="deck-nav"><button class="dnav" id="dkPrev" aria-label="Slide precedente">${I.back}</button>
-        <div class="deck-dots">${D.slides.map((_, i) => `<i data-i="${i}"${i ? "" : ' class="on"'}></i>`).join("")}</div>
+        <div class="deck-mid"><p id="dkT"></p><div class="deck-dots" aria-hidden="true">${D.slides.map((_, i) => `<i data-i="${i}"${i ? "" : ' class="on"'}></i>`).join("")}</div></div>
         <button class="dnav nx" id="dkNext" aria-label="Slide successiva">${I.arr}</button></div>
       <div class="deck-index" id="dkList" hidden><ol>${D.slides.map((s, i) => `<li><button data-go="${i}"><span>${i + 1}</span>${esc(s.title)}</button></li>`).join("")}</ol></div>
     </div>`;
@@ -952,14 +947,18 @@
     const slides = $$(".slide", deck), dots = $$(".deck-dots i", deck), n = slides.length;
     let cur = 0;
     const key = "lez-" + t.id;
+    const label = () => {
+      dots.forEach((d, j) => { d.classList.toggle("on", j === cur); d.classList.toggle("ok", j < cur); });
+      $("#dkT", deck).innerHTML = cur < n - 1 ? `<span>Dopo:</span> ${esc(L[t.id].slides[cur + 1].title)}` : "Lezione finita: passa agli schemi";
+    };
+    label();
     const go = (k, dir) => {
       k = Math.max(0, Math.min(n - 1, k)); if (k === cur) return;
       const d = dir || (k > cur ? 1 : -1);
       slides[cur].classList.remove("on"); slides[cur].setAttribute("aria-hidden", "true");
       slides[k].classList.remove("in-l", "in-r"); void slides[k].offsetWidth;
       slides[k].classList.add("on", d > 0 ? "in-r" : "in-l"); slides[k].setAttribute("aria-hidden", "false");
-      dots[cur].classList.remove("on"); dots[k].classList.add("on");
-      cur = k;
+      cur = k; label();
       $("#dkN", deck).textContent = k + 1;
       $("#dkP", deck).style.width = ((k + 1) / n * 100) + "%";
       $("#dkPrev", deck).disabled = k === 0;
@@ -972,7 +971,11 @@
     $("#dkPrev", deck).onclick = () => go(cur - 1);
     $("#dkNext", deck).onclick = () => { if (cur === n - 1) { location.hash = `#/argomento/${t.id}/schemi`; return; } go(cur + 1); };
     dots.forEach(d => d.onclick = () => go(Number(d.dataset.i)));
-    deck.addEventListener("keydown", e => { if (e.key === "ArrowRight") go(cur + 1); if (e.key === "ArrowLeft") go(cur - 1); });
+    const onKey = e => {
+      if (e.altKey || e.ctrlKey || e.metaKey || deck.classList.contains("read") || $("#viewer").classList.contains("open") || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+      if (e.key === "ArrowRight") go(cur + 1); else if (e.key === "ArrowLeft") go(cur - 1); else if (e.key === "Escape") showIdx(false);
+    };
+    document.addEventListener("keydown", onKey); stopOnLeave(() => document.removeEventListener("keydown", onKey));
     let sx = null, sy = null;
     const st = $("#dkS", deck);
     st.addEventListener("touchstart", e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
@@ -981,8 +984,12 @@
       try { if (document.fullscreenElement) document.exitFullscreen(); else if (deck.requestFullscreen) deck.requestFullscreen(); else deck.classList.toggle("fake-fs"); } catch (e) { deck.classList.toggle("fake-fs"); }
     };
     const list = $("#dkList", deck);
-    $("#dkIdx", deck).onclick = () => { list.hidden = !list.hidden; };
-    $$("[data-go]", list).forEach(b => b.onclick = () => { go(Number(b.dataset.go)); list.hidden = true; });
+    const showIdx = on => {
+      list.hidden = !on; $("#dkIdx", deck).setAttribute("aria-expanded", String(on)); if (!on) return;
+      $$("[data-go]", list).forEach((b, j) => { if (j === cur) { b.setAttribute("aria-current", "true"); list.scrollTop = Math.max(0, b.offsetTop - 90); b.focus({ preventScroll: true }); } else b.removeAttribute("aria-current"); });
+    };
+    $("#dkIdx", deck).onclick = () => showIdx(list.hidden);
+    $$("[data-go]", list).forEach(b => b.onclick = () => { go(Number(b.dataset.go)); showIdx(false); });
     $("#dkPrev", deck).disabled = true;
     $("#dkP", deck).style.width = (1 / n * 100) + "%";
     const saved = mem._pref[key];
@@ -999,9 +1006,9 @@
     const vids = m.map((x, i) => [x, i]).filter(([x]) => ["yt", "video", "audio"].includes(x.tipo));
     const docs = m.map((x, i) => [x, i]).filter(([x]) => ["pdf", "slides", "link", "form", "la"].includes(x.tipo));
     body.innerHTML = `
-      <div class="lez-intro rv"><p class="kicker">Lezione</p><h2>${esc(L[t.id].titolo)}:</h2><p class="muted">${esc(L[t.id].sottotitolo)}.</p>
+      <div class="lez-intro">
         <div class="lez-mode"><button class="mode on" data-mode="slide">${I.slides}<span>Slide</span></button><button class="mode" data-mode="read">${I.read}<span>Leggi tutto</span></button><a class="mode" href="#/stampa/${t.id}">${I.print}<span>Stampa<span class="xl"> la sintesi</span></span></a></div>
-        <div class="rd-bar" role="group" aria-label="Per leggere meglio"><span>${I.access} Per leggere meglio:</span><button type="button" data-o="big" aria-pressed="false">A+ <b>Testo grande</b></button><button type="button" data-o="dsa" aria-pressed="false"><i class="dsa-a">Aa</i> <b>Alta leggibilità</b></button><button type="button" data-listen>${I.ear} <b>Ascolta</b></button></div></div>
+        <div class="rd-bar" role="group" aria-label="Per leggere meglio"><span title="Per leggere meglio">${I.access}</span><button type="button" data-o="big" aria-pressed="false">A+ <b>Testo grande</b></button><button type="button" data-o="dsa" aria-pressed="false"><i class="dsa-a">Aa</i> <b>Alta leggibilità</b></button><button type="button" data-listen>${I.ear} <b>Ascolta</b></button></div></div>
       ${deckHtml(t)}
       ${tipsHtml(t)}
       ${apfSection(t)}
@@ -1015,8 +1022,11 @@
         </div>
       </div>`;
     $$("[data-m]", body).forEach(b => b.addEventListener("click", () => { const x = m[Number(b.dataset.m)]; openViewer(x); if (["yt", "video", "audio"].includes(x.tipo)) markStep(t.id, "video"); }));
+    const at = /^s\d+$/.test(sub || "") ? Math.min(L[t.id].slides.length, Number(sub.slice(1))) : 0;
+    if (at) mem._pref["lez-" + t.id] = at - 1;
     bindDeck(body, t);
     const deck = $("#deck", body);
+    if (at) setTimeout(() => { const el = deck.classList.contains("read") ? $(`.slide[data-i="${at - 1}"]`, deck) : deck; el.scrollIntoView({ block: "start" }); }, 60);
     if ("IntersectionObserver" in window) {
       const last = $$(".slide", deck).pop();
       const ob = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && deck.classList.contains("read")) { markStep(t.id, "lezione"); ob.disconnect(); } }), { threshold: .5 });
@@ -1053,11 +1063,11 @@
   function pathSteps(t) {
     const m = t.materiali || [], out = [];
     const vi = m.findIndex(x => ["yt", "video", "audio"].includes(x.tipo));
-    if (vi >= 0) out.push({ k: "video", h: m[vi].tipo === "audio" ? "Ascolta il podcast" : "Guarda il video", min: 10, href: `#/argomento/${t.id}/lezione/video` });
-    out.push(L[t.id] ? { k: "lezione", h: "Leggi la lezione", min: Math.max(10, Math.round(L[t.id].slides.length * 1.3)), href: `#/argomento/${t.id}/lezione` } : { k: "lezione", h: "Studia i materiali", min: 20, href: `#/argomento/${t.id}/studia` });
-    if (S[t.id]) out.push({ k: "schema", h: "Guarda lo schema", min: 5, href: `#/argomento/${t.id}/schemi` });
-    if (G[t.id]) out.push({ k: "quiz", h: "Fai il quiz", min: Math.max(5, Math.ceil(G[t.id].quiz.length * .6)), href: `#/argomento/${t.id}/gioca/quiz` });
-    if (D[t.id]) out.push({ k: "domanda", h: "Rispondi alla domanda aperta", min: 10, href: `#/argomento/${t.id}/domande` });
+    if (vi >= 0) out.push({ k: "video", s: "Video", h: m[vi].tipo === "audio" ? "Ascolta il podcast" : "Guarda il video", min: 10, href: `#/argomento/${t.id}/lezione/video` });
+    out.push(L[t.id] ? { k: "lezione", s: "Lezione", h: "Leggi la lezione", min: Math.max(10, Math.round(L[t.id].slides.length * 1.3)), href: `#/argomento/${t.id}/lezione` } : { k: "lezione", s: "Materiali", h: "Studia i materiali", min: 20, href: `#/argomento/${t.id}/studia` });
+    if (S[t.id]) out.push({ k: "schema", s: "Schema", h: "Guarda lo schema", min: 5, href: `#/argomento/${t.id}/schemi` });
+    if (G[t.id]) out.push({ k: "quiz", s: "Quiz", h: "Fai il quiz", min: Math.max(5, Math.ceil(G[t.id].quiz.length * .6)), href: `#/argomento/${t.id}/gioca/quiz` });
+    if (D[t.id]) out.push({ k: "domanda", s: "Domanda", h: "Rispondi alla domanda aperta", min: 10, href: `#/argomento/${t.id}/domande` });
     return out;
   }
   const pathDone = (id, k) => !!(mem._path && mem._path[id] && mem._path[id][k]);
@@ -1078,10 +1088,10 @@
   function pathHtml(t, cur) {
     const st = pathSteps(t), [done] = pathCount(t), next = st.find(s => !pathDone(t.id, s.k)), tot = st.reduce((a, s) => a + s.min, 0);
     return `<div class="path" id="path" data-id="${t.id}" data-cur="${cur || ""}">
-      <div class="path-h"><b>${I.route} Il tuo percorso</b><span>${done}/${st.length} passi · circa ${tot} minuti</span></div>
+      <div class="path-h"><b>${I.route} Il tuo percorso</b><span>${done === st.length ? "Completato" : `${done} di ${st.length} fatti, circa ${tot} minuti in tutto`}</span></div>
       <ol class="path-s">${st.map((s, i) => { const ok = pathDone(t.id, s.k); return `<li class="${ok ? "ok" : ""}${next === s ? " nx" : ""}${cur === s.k ? " cur" : ""}">
         <button class="pck" type="button" data-k="${s.k}" aria-pressed="${ok}" aria-label="${ok ? "Fatto" : "Da fare"}: ${esc(s.h)}">${ok ? I.check : i + 1}</button>
-        <a href="${s.href}"><b>${esc(s.h)}</b><small>${s.min} min${next === s ? " · prossimo" : ""}</small></a></li>`; }).join("")}</ol>
+        <a href="${s.href}" aria-label="${esc(s.h)}, ${s.min} minuti"><b class="lg">${esc(s.h)}</b><b class="sh">${s.s}</b><small>${s.min} min</small></a></li>`; }).join("")}</ol>
     </div>`;
   }
   function refreshPath(id) {
@@ -1105,7 +1115,7 @@
   function a11yHtml(lastT) {
     const lz = lastT && L[lastT.id] ? lastT.id : "sistema-scheletrico";
     return `<section class="wrap section"><div class="a11y rv">
-      <div class="a11y-h"><span class="a11y-ic">${I.access}</span><div><p class="kicker">Accessibilità · per DSA e per tutti</p><h2>Leggi meglio, ascolta, studia a modo tuo:</h2></div></div>
+      <div class="a11y-h"><span class="a11y-ic">${I.access}</span><div><h2>Leggi meglio, ascolta, studia a modo tuo</h2><p class="a11y-s">Accessibilità per DSA e per tutti</p></div></div>
       <div class="a11y-g">
         <label class="a11y-t"><input type="checkbox" data-o="big"><span class="at-ic">A+</span><span class="at-tx"><b>Testo più grande</b><small>Ingrandisce tutto il sito</small></span><i class="at-sw"></i></label>
         <label class="a11y-t"><input type="checkbox" data-o="dsa"><span class="at-ic dsa-a">Aa</span><span class="at-tx"><b>Alta leggibilità</b><small>Carattere per DSA, più spazio, niente corsivo</small></span><i class="at-sw"></i></label>

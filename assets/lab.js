@@ -27,10 +27,11 @@
       <div class="lab-tag">${IC.exp}<span>Esperienza</span>${x.dove ? `<em>${IC.pin}${esc(x.dove)}</em>` : ""}${x.tempo ? `<em>${IC.clock}${esc(x.tempo)}</em>` : ""}</div>
       <h3>${esc(x.titolo)}</h3>
       ${x.obiettivo ? `<p class="lab-obj"><b>Obiettivo:</b> ${esc(x.obiettivo)}</p>` : ""}
+      <details class="lab-d"><summary>Come si svolge</summary>
       ${x.materiale && x.materiale.length ? `<div class="lab-mat"><b>Ti serve:</b>${x.materiale.map(m => `<span>${esc(m)}</span>`).join("")}</div>` : ""}
       <ol class="lab-steps">${x.passi.map(p => `<li>${esc(p)}</li>`).join("")}</ol>
       ${x.osserva && x.osserva.length ? `<div class="lab-q"><b>Osserva e rispondi:</b><ul>${x.osserva.map(q => `<li>${esc(q)}</li>`).join("")}</ul></div>` : ""}
-      ${x.sicurezza ? `<p class="lab-safe"><b>Attenzione:</b> ${esc(x.sicurezza)}</p>` : ""}
+      ${x.sicurezza ? `<p class="lab-safe"><b>Attenzione:</b> ${esc(x.sicurezza)}</p>` : ""}</details>
     </article>`;
   }
   function m3dHtml(x, i) {
@@ -58,21 +59,26 @@
       <div class="lab-tag">${IC.tool}<span>Strumento interattivo</span></div>
       <h3>${esc(x.titolo || T.titolo)}</h3>
       ${T.testo ? `<p>${esc(x.testo || T.testo)}</p>` : ""}
-      <div class="tool-body">${T.html()}</div>
+      <details class="lab-d"><summary>Apri lo strumento</summary><div class="tool-body">${T.html()}</div></details>
     </article>`;
   }
 
   window.renderLab = function (body, t, items, extra) {
     const exp = items.filter(x => x.t === "esperienza"), tools = items.filter(x => x.t === "tool"), m3 = items.filter(x => x.t === "3d"), links = items.filter(x => x.t === "link");
-    const sec = (title, sub, arr, fn, cls) => arr.length ? `<section class="lab-sec"><h2 class="lab-h">${title}</h2>${sub ? `<p class="muted lab-sub">${sub}</p>` : ""}<div class="lab-grid ${cls || ""}">${arr.map(fn).join("")}</div></section>` : "";
+    const sec = (title, sub, arr, fn, cls) => arr.length ? `<section class="lab-sec" data-s="${title}" data-n="${arr.length}"><h2 class="lab-h">${title}</h2>${sub ? `<p class="muted lab-sub">${sub}</p>` : ""}<div class="lab-grid ${cls || ""}">${arr.map(fn).join("")}</div></section>` : "";
     body.innerHTML = `
-      <div class="lab-intro rv"><p class="kicker">Laboratorio</p><h2>Metti le mani sulla teoria:</h2><p class="muted">Esperienze da fare in palestra, in classe o a casa, strumenti per misurarti e modelli 3D da esplorare.</p></div>
+      <div class="lab-jump" role="group" aria-label="Vai a"></div>
       ${items.some(x => x.t === "fitness") && window.fitBanner ? window.fitBanner(true) : ""}
       ${sec("Strumenti interattivi", "Misura, calcola, prova: i risultati restano solo sul tuo dispositivo.", tools, toolHtml, "two-col")}
       ${sec("Modelli 3D", "Ruota, ingrandisci, esplora. Si caricano solo quando li apri.", m3, m3dHtml, "two-col")}
       ${sec("Siti da esplorare", "", links, linkHtml, "two-col")}
       ${sec("Esperienze pratiche", "Lavora con un compagno e annota i risultati sul quaderno.", exp, expHtml, "two-col")}
       ${extra || ""}`;
+    /* salti rapidi; su schermo largo le schede sono già aperte, sul telefono solo la prima */
+    const secs = $$(".lab-sec[data-s]", body), jump = $(".lab-jump", body);
+    if (secs.length > 1) secs.forEach(sc => { const b = document.createElement("button"); b.type = "button"; b.innerHTML = `${sc.dataset.s} <i>${sc.dataset.n}</i>`; b.onclick = () => sc.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); jump.appendChild(b); }); else jump.remove();
+    const wide = matchMedia("(min-width: 900px)").matches;
+    $$(".lab-d", body).forEach((d, i) => { d.open = wide || i === 0; });
     $$(".m3d-box", body).forEach(b => $(".m3d-go", b).addEventListener("click", () => {
       b.innerHTML = `<iframe title="${esc(b.dataset.t)}" src="https://sketchfab.com/models/${esc(b.dataset.uid)}/embed?autostart=1&ui_theme=dark&ui_infos=0&ui_watermark_link=0&dnt=1" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen loading="lazy"></iframe>`;
       b.classList.add("on");
@@ -406,7 +412,7 @@
     supercomp: {
       titolo: "Quando fare il prossimo allenamento?",
       testo: "Sposta il cursore: scegli dopo quanto tempo ripetere lo stimolo e guarda l'effetto su 4 allenamenti.",
-      html: () => `<div class="sl-f"><label>Riposo tra un allenamento e l'altro <b id="scR">48 ore</b></label><input type="range" id="scI" min="6" max="144" step="6" value="48"></div><svg class="sc-svg" viewBox="0 0 400 200" aria-hidden="true"><line x1="10" y1="110" x2="390" y2="110" class="sc-base"/><path class="sc-p"/></svg><p class="tnote sc-n"></p>`,
+      html: () => `<div class="sl-f"><label>Riposo tra un allenamento e l'altro <b id="scR">48 ore</b></label><input type="range" id="scI" min="6" max="144" step="6" value="48"></div><svg class="sc-svg" viewBox="0 0 400 200" aria-hidden="true"><line x1="10" y1="110" x2="390" y2="110" class="sc-base"/><path class="sc-p"/></svg><p class="tnote scn-t"></p>`,
       bind: box => {
         const r = $("#scI", box), p = $(".sc-p", box);
         const c = t => t <= 0 ? 0 : t < 24 ? -34 * Math.sin(Math.PI * t / 24) : t < 110 ? 20 * Math.sin(Math.PI * (t - 24) / 86) : 0;
@@ -419,7 +425,7 @@
           }
           p.setAttribute("d", d);
           $("#scR", box).textContent = R + " ore";
-          $(".sc-n", box).textContent = R < 30 ? "Troppo presto: ti alleni prima di aver recuperato. La fatica si accumula e il livello scende (rischio di sovrallenamento)." : R <= 90 ? "Momento giusto: il nuovo stimolo cade nella supercompensazione e il livello sale, gradino dopo gradino." : "Troppo tardi: l'effetto si è già perso e torni al punto di partenza.";
+          $(".scn-t", box).textContent = R < 30 ? "Troppo presto: ti alleni prima di aver recuperato. La fatica si accumula e il livello scende (rischio di sovrallenamento)." : R <= 90 ? "Momento giusto: il nuovo stimolo cade nella supercompensazione e il livello sale, gradino dopo gradino." : "Troppo tardi: l'effetto si è già perso e torni al punto di partenza.";
         };
         r.addEventListener("input", calc); calc();
       }

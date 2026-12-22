@@ -165,3 +165,10 @@ Tutto resta salvato **solo sul dispositivo dello studente**, nel browser. Il sit
 - Integrati in «Teoria dell'allenamento» e «L'apparato digerente»: slide aggiunte alle lezioni, giochi, schemi e laboratorio aggiunti da `data/manuali-argomenti.js`, manuali scaricabili in `docs/`.
 - Nuovi strumenti del Laboratorio (`assets/lab.js`): `srpe` (session-RPE e rapporto acuto:cronico), `volo` (altezza dal tempo di volo e MDC), `borraccia` (grammi e g/h di carboidrati), `sudore` (bilancio del sudore).
 - Un materiale `tipo: "pdf"` con `url` apre un PDF del sito invece di uno su Drive.
+
+## Aggiornamento «La pista» (dicembre 2026)
+
+- Nuovo disegno in `assets/design.css` (caricato dopo `style.css`): le classi sono cinque corsie di atletica.
+- «Riprendi da dove eri» riapre la lezione alla slide lasciata; ogni slide ha un indirizzo (`#/argomento/<id>/lezione/s7`).
+- La ricerca trova le parole anche dentro le lezioni e porta alla slide giusta.
+- Argomento precedente e successivo in fondo a ogni pagina, schede con passi fatti e minuti che restano.

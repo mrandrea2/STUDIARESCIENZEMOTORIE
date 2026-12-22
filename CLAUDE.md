@@ -53,7 +53,16 @@ https://studiarescienzemotorie.vercel.app. Claude è autorizzato a fare commit e
   da esporre a voce con cronometro, poi risposta modello e punti chiave; `mem._int`).
 - Progressi degli studenti solo nel browser (`localStorage` `ssm-progressi-v1`, profilo fitness `ssm-fitness-v1`).
 - `sw.js` (app installabile e offline): rete prima, copia salvata se offline. **Aumentare `VERSIONE`**
-  (ora `ssm-v30`) a ogni modifica importante. `README.md` descrive le funzioni: aggiornarlo se cambiano.
+  (ora `ssm-v31`) a ogni modifica importante. `README.md` descrive le funzioni: aggiornarlo se cambiano.
+
+## Aspetto (dicembre 2026, «La pista»)
+- `assets/design.css` si carica dopo `style.css` e contiene il disegno attuale: modificare lì. Un colore pieno per classe,
+  niente sfumature decorative, niente comparse allo scorrimento, etichette in minuscolo.
+- Home: titolo, «Riprendi da dove eri», **le classi come cinque corsie di pista** (`classTiles()`, `.track/.lane`, barra = percorso svolto),
+  poi profilo fisico e VO₂max, strumenti di memoria, accessibilità, domanda del giorno, metodo di studio. Non toglierne nessuno.
+- Lezione: `#/argomento/<id>/lezione/s<n>` apre la slide n; «Indice», titolo della slide dopo, frecce della tastiera.
+- `#/cerca` cerca anche dentro le slide (`slideIndex()`); tasto `/` da computer. In fondo a ogni argomento: precedente e successivo della classe.
+- Laboratorio: salti rapidi in alto e schede richiudibili sul telefono. I suoni si accendono e spengono dal menu «Aa».
 
 ## Come lavorare
 1. `gh repo clone mrandrea2/STUDIARESCIENZEMOTORIE` (o `git pull` se già clonato).
