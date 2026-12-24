@@ -63,7 +63,7 @@ LEZIONI["adattamenti-fisiologici-allallenamento"] = {
     { t: "cards", kicker: "Massimizzare gli adattamenti", title: "Le cinque regole", bg: "blue", grid: 2, cards: [
       { h: "Progressione", p: "Carico e volume aumentano gradualmente, a blocchi." },
       { h: "Specificità", p: "Il corpo si adatta ai gesti e ai sistemi energetici che usi." },
-      { h: "Recupero", p: "Sonno, idratazione, proteine (1,6–2,2 g/kg se lavori sulla forza)." },
+      { h: "Recupero", p: "Sonno, idratazione, proteine (fino a circa 1,6 g/kg se lavori molto sulla forza)." },
       { h: "Monitoraggio", p: "Fatica percepita, variabilità del battito (HRV), test periodici.", dark: true }
     ] },
 

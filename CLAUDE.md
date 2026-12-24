@@ -53,7 +53,20 @@ https://studiarescienzemotorie.vercel.app. Claude è autorizzato a fare commit e
   da esporre a voce con cronometro, poi risposta modello e punti chiave; `mem._int`).
 - Progressi degli studenti solo nel browser (`localStorage` `ssm-progressi-v1`, profilo fitness `ssm-fitness-v1`).
 - `sw.js` (app installabile e offline): rete prima, copia salvata se offline. **Aumentare `VERSIONE`**
-  (ora `ssm-v31`) a ogni modifica importante. `README.md` descrive le funzioni: aggiornarlo se cambiano.
+  (ora `ssm-v32`) a ogni modifica importante. `README.md` descrive le funzioni: aggiornarlo se cambiano.
+
+## Mini manuali di studio (dicembre 2026)
+- Un manuale breve per ogni argomento, più «Metodo di studio»: testi in `data/manuali/<id>.md`, scheda **Manuale** di ogni argomento
+  (`#/argomento/<id>/manuale[/c<n>]`), scaffale `#/manuali[/<classe>]`, stampa `#/stampa/<id>/manuale` e `#/stampa/classe-<n>`.
+- Struttura fissa: `domanda` guida, `risposta`, `perche`, `prima` (argomenti utili); capitoli `# Titolo` con testo discorsivo, `[fig <chiave ILL>]`,
+  `[esempio]`, `[sport]`, `[attenzione]`, `[formula]` (titolo | testo) e **una** domanda finale `? domanda || risposta`;
+  poi `## errori` (falso => vero), `## collega`, `## voce` (esempio di esposizione), `## fonti`.
+- Dopo ogni modifica ai testi: `node strumenti/indice-manuali.mjs` (controlla e riscrive `data/manuali.js`), poi con il server locale acceso
+  `python3 strumenti/pdf-manuali.py` (rifà i cinque `docs/mini-manuali-<classe>.pdf`). I testi si caricano solo quando servono.
+- Lo studente scrive la prima idea e quella finale, segna i capitoli «La sapevo / Da rivedere» (`mem._man`) e gli obiettivi (`mem._ob`): tutto solo nel browser.
+- Quiz: le opzioni sbagliate devono essere **errori plausibili** e lunghe più o meno come quella giusta.
+- Fonti aggiornate: OMS (scheda malattie croniche dicembre 2026), linee guida ERC 2025 per il primo soccorso, Lista WADA 2027 (cambia ogni 1° gennaio).
+- Le UdA con compito di realtà (documento PROPOSTA_UdA_sito nel progetto) restano **in sospeso**: servono le risposte del prof.
 
 ## Aspetto (dicembre 2026, «La pista»)
 - `assets/design.css` si carica dopo `style.css` e contiene il disegno attuale: modificare lì. Un colore pieno per classe,

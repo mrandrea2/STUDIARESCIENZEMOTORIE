@@ -47,7 +47,7 @@ LEZIONI["i-metabolismi-energetici"] = {
     { t: "points", kicker: "3 · Aerobico", title: "La 500: lento ma infinito", bg: "blue", fig: { svg: "mitocondrio", cap: "Il sistema aerobico lavora nei mitocondri" }, items: [
       ["Latenza:", "2–3 minuti per arrivare a pieno regime."],
       ["Combustibili:", "glucidi e grassi, in casi estremi anche proteine."],
-      ["Resa:", "circa 36 ATP da una molecola di glucosio, contro le 2 del lattacido."],
+      ["Resa:", "circa 30–32 ATP da una molecola di glucosio (36–38 nei libri meno recenti), contro le 2 del lattacido."],
       ["Durata:", "ore, finché ci sono carburante e acqua."],
       ["Scarti:", "solo CO₂ e acqua, che eliminiamo respirando e sudando."]
     ] },

@@ -53,8 +53,8 @@ LEZIONI["alimentazione-e-sport-integratori-e-doping"] = {
     { t: "table", kicker: "Integratori per lo sport", title: "Che cosa dicono gli studi", head: ["Prodotto", "A che cosa serve", "Attenzione"], rows: [
       ["Bevande saline", "Reintegrare acqua e sali", "Utili solo oltre 1 ora di sforzo"],
       ["Carboidrati (gel, barrette)", "Energia nelle gare lunghe", "Pane e marmellata funzionano uguale"],
-      ["Proteine e aminoacidi", "Recupero muscolare", "Il cibo basta; l'eccesso affatica i reni"],
-      ["Creatina", "Sforzi brevi e ripetuti", "Effetti variabili; sconsigliata sotto i 12 anni"],
+      ["Proteine e aminoacidi", "Recupero muscolare", "Di solito il cibo basta; l'eccesso non dà vantaggi"],
+      ["Creatina", "Sforzi brevi e ripetuti", "Effetti variabili; da minorenni solo con il parere del medico"],
       ["Vitamine", "Solo in caso di carenza", "Troppe vitamine possono fare male"]
     ], note: "Alcuni integratori comprati online sono contaminati da sostanze dopanti: l'atleta ne è comunque responsabile." },
 
@@ -101,7 +101,7 @@ LEZIONI["alimentazione-e-sport-integratori-e-doping"] = {
       "A. Bertelli, «Attività fisica e pratica sportiva», dai LARN – SINU, V revisione.",
       "R. Robbi, «Gli integratori alimentari nella corsa: cosa devo controllare?», conferenza.",
       "CREA, Linee guida per una sana alimentazione 2018, cap. 11 «Attenti alle diete e all'uso degli integratori».",
-      "WADA, Codice mondiale antidoping e Lista delle sostanze e dei metodi proibiti 2026 (wada-ama.org); NADO Italia (nadoitalia.it).",
+      "WADA, Codice mondiale antidoping e Lista delle sostanze e dei metodi proibiti 2027, in vigore dal 1° gennaio 2027 (wada-ama.org); NADO Italia (nadoitalia.it).",
       "Legge 14 dicembre 2000, n. 376, «Disciplina della tutela sanitaria delle attività sportive e della lotta contro il doping»."
     ] }
   ]

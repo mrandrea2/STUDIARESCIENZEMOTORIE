@@ -5,14 +5,14 @@ window.GAMES = window.GAMES || {};
 
 GAMES["il-sistema-nervoso"] = {
   quiz: [
-    ["Da cosa è formato il sistema nervoso centrale?", ["Nervi cranici e spinali", "Encefalo e midollo spinale", "Solo il cervello", "Gangli e plessi"], 1, "Il sistema nervoso periferico è formato da nervi e gangli."],
+    ["Da cosa è formato il sistema nervoso centrale?", ["Nervi cranici e nervi spinali", "Encefalo e midollo spinale", "Cervello e nervi motori", "Simpatico e parasimpatico"], 1, "Il sistema nervoso periferico è formato da nervi e gangli."],
     ["Quale parte dell'encefalo coordina movimento ed equilibrio?", ["Ipotalamo", "Cervelletto", "Bulbo", "Lobo occipitale"], 1, "Confronta il movimento voluto con quello eseguito e lo corregge."],
-    ["La guaina mielinica serve a…", ["Rallentare l'impulso", "Rendere la conduzione dell'impulso più veloce", "Nutrire il muscolo", "Produrre ormoni"], 1, "L'impulso salta da un nodo di Ranvier all'altro (conduzione saltatoria)."],
+    ["La guaina mielinica serve a…", ["Rendere la conduzione dell'impulso più veloce", "Produrre i neurotrasmettitori della sinapsi", "Ricevere i segnali dagli altri neuroni", "Rallentare l'impulso per proteggere il nervo"], 0, "L'impulso salta da un nodo di Ranvier all'altro (conduzione saltatoria)."],
     ["Il potenziale di riposo di un neurone è circa…", ["+30 mV", "0 mV", "−70 mV", "−200 mV"], 2, "L'interno della cellula è negativo rispetto all'esterno."],
-    ["Durante la depolarizzazione…", ["Il potassio entra", "Il sodio entra nella cellula", "Il calcio esce", "Non si muove niente"], 1, "Poi il potassio esce e la cellula si ripolarizza."],
+    ["Durante la depolarizzazione…", ["Il potassio entra nella cellula", "Il sodio esce dalla cellula", "Il calcio esce dalla cellula", "Il sodio entra nella cellula"], 3, "Poi il potassio esce e la cellula si ripolarizza."],
     ["Il sistema simpatico prepara il corpo a…", ["Riposo e digestione", "Attacco o fuga", "Sonno profondo", "Crescita"], 1, "Aumenta FC, pressione e glicemia; il parasimpatico fa l'opposto."],
-    ["Quale neurotrasmettitore agisce sulla placca neuromuscolare?", ["Dopamina", "Acetilcolina", "Serotonina", "Adrenalina"], 1, "Viene liberato dal motoneurone e fa contrarre la fibra."],
-    ["Nelle prime settimane di allenamento della forza si migliora soprattutto per…", ["Ipertrofia immediata", "Adattamenti nervosi: più unità motorie reclutate e meglio sincronizzate", "Aumento del grasso", "Crescita delle ossa"], 1, "L'ipertrofia arriva dopo alcune settimane."]
+    ["Quale neurotrasmettitore agisce sulla placca neuromuscolare?", ["Dopamina", "Noradrenalina", "Acetilcolina", "Serotonina"], 2, "Viene liberato dal motoneurone e fa contrarre la fibra."],
+    ["Nelle prime settimane di allenamento della forza si migliora soprattutto per…", ["Ipertrofia: aumento rapido del diametro delle fibre muscolari", "Adattamenti nervosi: più unità motorie reclutate e meglio sincronizzate", "Adattamenti vascolari: più capillari intorno a ogni fibra", "Adattamenti ossei: aumento della densità minerale"], 1, "L'ipertrofia arriva dopo alcune settimane."]
   ],
   vf: [
     ["Il potenziale d'azione segue la legge del tutto o nulla.", true, "Se lo stimolo supera la soglia, l'impulso parte sempre con la stessa ampiezza."],
@@ -53,10 +53,10 @@ GAMES["il-sistema-endocrino"] = {
     ["Le ghiandole endocrine rilasciano i loro prodotti…", ["In un dotto verso l'esterno", "Direttamente nel sangue", "Nell'intestino", "Nella saliva"], 1, "Le ghiandole esocrine invece usano un dotto (es. ghiandole sudoripare)."],
     ["Quale ghiandola è considerata la \"direttrice d'orchestra\"?", ["Tiroide", "Ipofisi", "Pancreas", "Surrene"], 1, "È controllata dall'ipotalamo e regola molte altre ghiandole."],
     ["Quale ormone abbassa la glicemia?", ["Glucagone", "Insulina", "Cortisolo", "Adrenalina"], 1, "È prodotto dalle cellule beta del pancreas."],
-    ["Durante l'esercizio intenso l'adrenalina…", ["Diminuisce", "Aumenta, alzando FC e disponibilità di energia", "Non cambia", "Blocca i muscoli"], 1, "È prodotta dalla parte midollare del surrene."],
+    ["Durante l'esercizio intenso l'adrenalina…", ["Aumenta, alzando FC e disponibilità di energia", "Diminuisce, per risparmiare il glucosio del sangue", "Resta stabile, perché agisce solo a riposo", "Aumenta, rallentando il battito e il respiro"], 0, "È prodotta dalla parte midollare del surrene."],
     ["La tiroide produce ormoni che regolano…", ["Il metabolismo", "La vista", "La digestione delle proteine", "La coagulazione"], 0, "T3 e T4 aumentano il consumo energetico delle cellule."],
     ["Quale organo produce l'eritropoietina (EPO)?", ["Fegato", "Reni", "Cuore", "Polmoni"], 1, "Stimola la produzione di globuli rossi; il suo uso esterno è doping."],
-    ["Il cortisolo è…", ["Un ormone dello stress che mobilita energia", "Un enzima digestivo", "Un neurotrasmettitore", "Una vitamina"], 0, "Se resta alto a lungo, deprime le difese immunitarie."],
+    ["Il cortisolo è…", ["Un ormone che abbassa la glicemia dopo i pasti", "Un neurotrasmettitore liberato dai muscoli", "Un enzima che digerisce le proteine", "Un ormone dello stress che mobilita energia"], 3, "Se resta alto a lungo, deprime le difese immunitarie."],
     ["Il meccanismo che riporta un ormone ai valori normali si chiama…", ["Feedback positivo", "Feedback negativo", "Riflesso", "Omeostasi zero"], 1, "Come un termostato: quando il valore sale, la produzione cala."]
   ],
   vf: [
@@ -96,13 +96,13 @@ GAMES["il-sistema-endocrino"] = {
 GAMES["il-sistema-immunitario"] = {
   quiz: [
     ["L'immunità innata è…", ["Specifica e con memoria", "Rapida e aspecifica", "Presente solo dopo i vaccini", "Formata solo da anticorpi"], 1, "È la prima linea di difesa: barriere, fagociti, infiammazione."],
-    ["Quali cellule producono gli anticorpi?", ["Globuli rossi", "Linfociti B (plasmacellule)", "Piastrine", "Neuroni"], 1, "I linfociti B, attivati, diventano plasmacellule."],
+    ["Quali cellule producono gli anticorpi?", ["Linfociti T citotossici", "Linfociti B (plasmacellule)", "Macrofagi e neutrofili", "Cellule Natural Killer"], 1, "I linfociti B, attivati, diventano plasmacellule."],
     ["I linfociti T maturano…", ["Nel timo", "Nel fegato", "Nello stomaco", "Nei reni"], 0, "Il timo è un organo linfoide primario come il midollo osseo."],
-    ["Un vaccino agisce…", ["Curando la malattia in corso", "Insegnando al sistema immunitario a riconoscere un agente e creando memoria", "Uccidendo tutti i batteri", "Sostituendo gli anticorpi per sempre"], 1, "È un'immunizzazione attiva."],
-    ["Una malattia autoimmune si verifica quando…", ["Mancano i globuli bianchi", "Il sistema immunitario attacca le cellule del proprio corpo", "Si prende un virus", "Si mangia troppo"], 1, "Esempi: diabete di tipo 1, artrite reumatoide."],
+    ["Un vaccino agisce…", ["Insegnando al sistema immunitario a riconoscere un agente e creando memoria", "Uccidendo direttamente i virus e i batteri già presenti nel sangue", "Fornendo anticorpi già pronti che durano per tutta la vita", "Bloccando l'infiammazione per non far sentire i sintomi"], 0, "È un'immunizzazione attiva."],
+    ["Una malattia autoimmune si verifica quando…", ["Il sistema immunitario reagisce a sostanze innocue come i pollini", "Il corpo produce troppo pochi globuli bianchi per difendersi", "Un virus resta nascosto nelle cellule per molti anni", "Il sistema immunitario attacca le cellule del proprio corpo"], 3, "Esempi: diabete di tipo 1, artrite reumatoide."],
     ["I linfonodi fanno parte…", ["Dell'apparato digerente", "Del sistema linfatico", "Del sistema nervoso", "Dell'apparato respiratorio"], 1, "Filtrano la linfa e ospitano i linfociti."],
-    ["Cosa riconosce un anticorpo?", ["Un antigene specifico", "Qualunque cosa", "Solo i grassi", "Gli ormoni"], 0, "Ogni anticorpo si lega a un antigene preciso, come chiave e serratura."],
-    ["L'attività fisica moderata e regolare…", ["Indebolisce le difese", "Sostiene il sistema immunitario", "Non ha effetti", "Causa malattie autoimmuni"], 1, "Sforzi molto lunghi e intensi senza recupero possono invece ridurle temporaneamente."]
+    ["Cosa riconosce un anticorpo?", ["Qualunque batterio", "Le cellule del sangue", "Un antigene specifico", "Tutti i virus insieme"], 2, "Ogni anticorpo si lega a un antigene preciso, come chiave e serratura."],
+    ["L'attività fisica moderata e regolare…", ["Riduce i globuli bianchi", "Sostiene il sistema immunitario", "Aumenta l'infiammazione cronica", "Indebolisce le difese per giorni"], 1, "Sforzi molto lunghi e intensi senza recupero possono invece ridurle temporaneamente."]
   ],
   vf: [
     ["La pelle è una barriera dell'immunità innata.", true, "Insieme alle mucose, è la prima difesa."],
@@ -141,13 +141,13 @@ GAMES["il-sistema-immunitario"] = {
 GAMES["pnei-lifestyle-e-salute"] = {
   quiz: [
     ["Cosa significa PNEI?", ["Prevenzione Nutrizionale e Igiene", "Psico-Neuro-Endocrino-Immunologia", "Piano Nazionale di Educazione Igienica", "Pressione Neurale e Immunità"], 1, "Studia come mente, sistema nervoso, ormoni e difese comunicano."],
-    ["Lo stress cronico tende a…", ["Rafforzare sempre le difese", "Mantenere alto il cortisolo e indebolire le difese", "Abbassare la pressione", "Migliorare il sonno"], 1, "Un po' di stress acuto è utile, quello cronico no."],
-    ["Cosa sono le exerchine (o miochine)?", ["Integratori", "Molecole rilasciate dal muscolo che lavora, con effetti positivi su tutto il corpo", "Ormoni dello stress", "Batteri intestinali"], 1, "Il muscolo in contrazione si comporta come un organo che comunica."],
-    ["La respirazione diaframmatica lenta…", ["Attiva il simpatico", "Favorisce il parasimpatico e riduce lo stress", "Aumenta la FC", "Non ha effetti"], 1, "Rallenta il battito e calma il sistema nervoso."],
-    ["L'asse dello stress è formato da…", ["Ipotalamo, ipofisi e surrene", "Cuore e polmoni", "Stomaco e intestino", "Tiroide e reni"], 0, "Asse HPA: porta alla produzione di cortisolo."],
+    ["Lo stress cronico tende a…", ["Abbassare il cortisolo e rafforzare le difese", "Migliorare il sonno profondo e la memoria", "Ridurre l'infiammazione e la pressione", "Mantenere alto il cortisolo e indebolire le difese"], 3, "Un po' di stress acuto è utile, quello cronico no."],
+    ["Cosa sono le exerchine (o miochine)?", ["Integratori assunti prima dell'esercizio per aumentare la concentrazione", "Scarti dell'esercizio che il corpo deve eliminare il prima possibile", "Molecole rilasciate dal muscolo che lavora, con effetti positivi su tutto il corpo", "Ormoni dello stress prodotti solo quando si è troppo allenati"], 2, "Il muscolo in contrazione si comporta come un organo che comunica."],
+    ["La respirazione diaframmatica lenta…", ["Attiva il simpatico e aumenta il battito", "Favorisce il parasimpatico e riduce lo stress", "Blocca la produzione di melatonina", "Aumenta la pressione e la vigilanza"], 1, "Rallenta il battito e calma il sistema nervoso."],
+    ["L'asse dello stress è formato da…", ["Ipotalamo, ipofisi e surrene", "Ipotalamo, tiroide e pancreas", "Epifisi, timo e milza", "Ipofisi, fegato e rene"], 0, "Asse HPA: porta alla produzione di cortisolo."],
     ["Quale stile alimentare ha un effetto antinfiammatorio?", ["Ricco di zuccheri e fritti", "Dieta mediterranea", "Solo carne", "Digiuno continuo"], 1, "Verdura, frutta, legumi, pesce e olio d'oliva."],
-    ["Dormire poco prima di una verifica…", ["Aiuta a ricordare", "Peggiora memoria, attenzione e umore", "Non cambia niente", "Migliora la prestazione sportiva"], 1, "Il sonno è parte attiva dello studio e del recupero."],
-    ["Il nervo vago è legato…", ["Al sistema simpatico", "Al sistema parasimpatico", "Ai muscoli delle gambe", "Alla vista"], 1, "Rallenta il cuore e favorisce digestione e recupero."]
+    ["Dormire poco prima di una verifica…", ["Aumenta la memoria a breve termine", "Non ha effetti prima dei 18 anni", "Migliora l'attenzione grazie al cortisolo", "Peggiora memoria, attenzione e umore"], 3, "Il sonno è parte attiva dello studio e del recupero."],
+    ["Il nervo vago è legato…", ["Al sistema simpatico", "Al sistema nervoso somatico", "Al sistema parasimpatico", "Al midollo spinale lombare"], 2, "Rallenta il cuore e favorisce digestione e recupero."]
   ],
   vf: [
     ["Mente e corpo si influenzano a vicenda.", true, "È il principio di base della PNEI."],
@@ -185,14 +185,14 @@ GAMES["pnei-lifestyle-e-salute"] = {
 
 GAMES["adattamenti-in-quota-e-in-profondita"] = {
   quiz: [
-    ["In alta quota la percentuale di ossigeno nell'aria…", ["Scende al 10%", "Resta circa il 21%, ma cala la pressione parziale", "Sale al 30%", "Scompare"], 1, "È la minore pressione a ridurre l'ossigeno che arriva al sangue (ipossia)."],
-    ["Quale ormone aumenta con la permanenza in quota?", ["Insulina", "Eritropoietina (EPO)", "Melatonina", "Glucagone"], 1, "Stimola la produzione di globuli rossi."],
+    ["In alta quota la percentuale di ossigeno nell'aria…", ["Scende al 10%, ma la pressione resta uguale", "Resta circa il 21% e la pressione parziale aumenta", "Resta circa il 21%, ma cala la pressione parziale", "Sale leggermente perché l'aria è più pulita"], 2, "È la minore pressione a ridurre l'ossigeno che arriva al sangue (ipossia)."],
+    ["Quale ormone aumenta con la permanenza in quota?", ["Aldosterone", "Eritropoietina (EPO)", "Insulina", "Ormone della crescita (GH)"], 1, "Stimola la produzione di globuli rossi."],
     ["Nei primi giorni in quota la frequenza cardiaca a riposo…", ["Diminuisce", "Aumenta", "Resta uguale", "Si azzera"], 1, "Il cuore compensa il minor contenuto di ossigeno."],
-    ["Cosa significa \"live high, train low\"?", ["Dormire in quota e allenarsi in basso", "Allenarsi solo in quota", "Vivere al mare", "Allenarsi solo di notte"], 0, "Si sfruttano gli adattamenti della quota senza ridurre l'intensità degli allenamenti."],
+    ["Cosa significa \"live high, train low\"?", ["Dormire in quota e allenarsi in basso", "Dormire in basso e allenarsi in quota", "Vivere e allenarsi sempre in quota", "Allenarsi in quota solo di notte"], 0, "Si sfruttano gli adattamenti della quota senza ridurre l'intensità degli allenamenti."],
     ["Ogni 10 m di profondità in acqua la pressione aumenta di circa…", ["0,1 atmosfere", "1 atmosfera", "10 atmosfere", "Non cambia"], 1, "A 10 m sei a 2 atmosfere totali."],
-    ["Il riflesso d'immersione provoca…", ["Tachicardia", "Bradicardia e vasocostrizione periferica", "Aumento della digestione", "Sudorazione"], 1, "Il corpo risparmia ossigeno per cuore e cervello."],
-    ["La malattia da decompressione è causata da…", ["Troppo ossigeno", "Bolle di azoto per una risalita troppo rapida", "Freddo", "Disidratazione"], 1, "Per questo i subacquei fanno soste di decompressione."],
-    ["La narcosi da azoto si manifesta con…", ["Euforia e confusione in profondità", "Crampi", "Febbre", "Fame"], 0, "Si chiama anche \"ebbrezza degli abissi\"."]
+    ["Il riflesso d'immersione provoca…", ["Tachicardia e vasodilatazione periferica", "Bradicardia e vasodilatazione cutanea", "Aumento del respiro e del battito", "Bradicardia e vasocostrizione periferica"], 3, "Il corpo risparmia ossigeno per cuore e cervello."],
+    ["La malattia da decompressione è causata da…", ["Mancanza di ossigeno durante la discesa", "Accumulo di anidride carbonica in profondità", "Bolle di azoto per una risalita troppo rapida", "Compressione dei polmoni oltre i 30 metri"], 2, "Per questo i subacquei fanno soste di decompressione."],
+    ["La narcosi da azoto si manifesta con…", ["Dolori articolari dopo la risalita", "Euforia e confusione in profondità", "Mal di testa e nausea in superficie", "Crampi alle gambe durante la discesa"], 1, "Si chiama anche \"ebbrezza degli abissi\"."]
   ],
   vf: [
     ["Gli adattamenti alla quota richiedono settimane di acclimatamento.", true, "L'aumento dei globuli rossi non è immediato."],
@@ -230,14 +230,14 @@ GAMES["adattamenti-in-quota-e-in-profondita"] = {
 
 GAMES["psicologia-dello-sport"] = {
   quiz: [
-    ["La motivazione intrinseca nasce…", ["Dai premi e dalle medaglie", "Dal piacere e dall'interesse per l'attività stessa", "Dalla paura della punizione", "Dai soldi"], 1, "È la motivazione più stabile nel tempo."],
-    ["Cosa descrive la curva a U rovesciata (Yerkes-Dodson)?", ["Più arousal significa sempre prestazione migliore", "Esiste un livello ottimale di attivazione: troppo poco o troppo peggiorano la prestazione", "Arousal e prestazione non c'entrano", "La crescita muscolare"], 1, "Il livello ottimale cambia da persona a persona e da sport a sport."],
-    ["L'imagery è…", ["Guardare foto di campioni", "Rappresentarsi mentalmente un gesto o una situazione con tutti i sensi", "Sognare di notte", "Un test fisico"], 1, "Attiva aree cerebrali simili a quelle del movimento reale."],
-    ["Il self-talk è…", ["Parlare con l'allenatore", "Il dialogo interno che l'atleta fa con se stesso", "Un'intervista", "Un modo di urlare"], 1, "Frasi brevi e positive aiutano concentrazione e fiducia."],
-    ["Un obiettivo di prestazione è…", ["Vincere la gara", "Migliorare il proprio risultato o un aspetto tecnico", "Battere un avversario", "Ricevere un premio"], 1, "Dipende da te, a differenza dell'obiettivo di risultato."],
-    ["L'ansia somatica si manifesta con…", ["Pensieri negativi", "Sintomi fisici: battito accelerato, tensione, mani sudate", "Più concentrazione", "Fame"], 1, "L'ansia cognitiva riguarda invece preoccupazioni e pensieri."],
-    ["Una routine pre-prestazione serve a…", ["Perdere tempo", "Entrare nello stato mentale giusto in modo ripetibile", "Distrarsi", "Intimorire l'avversario"], 1, "Ad esempio la sequenza fissa prima di un servizio."],
-    ["La psicologia dello sport è…", ["Solo per atleti in difficoltà", "Utile a tutti: si allena come qualsiasi capacità", "Solo per professionisti", "Inutile negli sport di squadra"], 1, "Concentrazione e gestione delle emozioni si possono allenare."]
+    ["La motivazione intrinseca nasce…", ["Dal piacere e dall'interesse per l'attività stessa", "Dal desiderio di ricevere premi e riconoscimenti", "Dalla voglia di non deludere l'allenatore", "Dalla paura di perdere il posto in squadra"], 0, "È la motivazione più stabile nel tempo."],
+    ["Cosa descrive la curva a U rovesciata (Yerkes-Dodson)?", ["Più alta è l'attivazione, migliore è la prestazione, senza un limite superiore", "Più bassa è l'attivazione, migliore è la prestazione, perché si è più calmi", "La prestazione non dipende dall'attivazione ma solo dall'allenamento fisico", "Esiste un livello ottimale di attivazione: troppo poco o troppo peggiorano la prestazione"], 3, "Il livello ottimale cambia da persona a persona e da sport a sport."],
+    ["L'imagery è…", ["Guardare più volte il video di un campione che esegue il gesto", "Descrivere a voce alta i punti tecnici prima di eseguire il gesto", "Rappresentarsi mentalmente un gesto o una situazione con tutti i sensi", "Svuotare la mente da ogni immagine prima della gara"], 2, "Attiva aree cerebrali simili a quelle del movimento reale."],
+    ["Il self-talk è…", ["Il colloquio tra l'atleta e il suo allenatore", "Il dialogo interno che l'atleta fa con se stesso", "L'incitamento che arriva dai compagni di squadra", "La tecnica per provocare l'avversario a parole"], 1, "Frasi brevi e positive aiutano concentrazione e fiducia."],
+    ["Un obiettivo di prestazione è…", ["Migliorare il proprio risultato o un aspetto tecnico", "Arrivare davanti a un avversario preciso", "Vincere il campionato con la propria squadra", "Ottenere la convocazione in nazionale"], 0, "Dipende da te, a differenza dell'obiettivo di risultato."],
+    ["L'ansia somatica si manifesta con…", ["Pensieri negativi e previsioni di sconfitta", "Perdita di interesse per l'allenamento", "Dubbi sulle proprie capacità prima della gara", "Sintomi fisici: battito accelerato, tensione, mani sudate"], 3, "L'ansia cognitiva riguarda invece preoccupazioni e pensieri."],
+    ["Una routine pre-prestazione serve a…", ["Confondere l'avversario prima del proprio gesto", "Riscaldare i muscoli poco prima di iniziare", "Entrare nello stato mentale giusto in modo ripetibile", "Evitare di pensare alla tattica della partita"], 2, "Ad esempio la sequenza fissa prima di un servizio."],
+    ["La psicologia dello sport è…", ["Utile solo a chi ha problemi personali", "Utile a tutti: si allena come qualsiasi capacità", "Utile solo negli sport individuali", "Utile solo agli atleti professionisti"], 1, "Concentrazione e gestione delle emozioni si possono allenare."]
   ],
   vf: [
     ["La concentrazione è una capacità allenabile.", true, "Con esercizi specifici e routine."],
@@ -275,12 +275,12 @@ GAMES["psicologia-dello-sport"] = {
 
 GAMES["adattamenti-fisiologici-allallenamento"] = {
   quiz: [
-    ["Qual è un adattamento cronico all'allenamento di resistenza?", ["FC a riposo più alta", "Più mitocondri e più capillari nei muscoli", "Meno globuli rossi", "Riduzione del VO₂max"], 1, "I muscoli diventano più bravi a usare l'ossigeno."],
-    ["Cosa distingue una risposta acuta da un adattamento cronico?", ["Nulla", "La risposta acuta avviene durante lo sforzo, l'adattamento dopo settimane di allenamento", "L'adattamento è immediato", "La risposta acuta dura anni"], 1, "Es. acuta: la FC sale; cronica: la FC a riposo scende."],
-    ["Nelle prime 4–6 settimane di allenamento della forza si migliora soprattutto per…", ["Ipertrofia", "Adattamenti nervosi", "Aumento delle ossa", "Perdita di grasso"], 1, "Migliori reclutamento, frequenza di scarica e coordinazione."],
-    ["Un atleta di resistenza allenato usa più grassi a parità di intensità. Perché?", ["Perché mangia più grassi", "Perché ha più mitocondri ed enzimi ossidativi", "Perché ha meno muscoli", "Non è vero"], 1, "Così risparmia glicogeno e ritarda la fatica."],
-    ["L'allenamento anaerobico lattacido migliora…", ["Solo la flessibilità", "La capacità di tamponare l'acidità e gli enzimi glicolitici", "Il sonno", "La vista"], 1, "Si tollera meglio lo sforzo intenso di media durata."],
-    ["Cosa significa analizzare il modello prestativo di uno sport?", ["Scegliere la divisa", "Capire quali richieste energetiche, muscolari e tecniche ha quello sport", "Copiare un campione", "Contare i tifosi"], 1, "È il punto di partenza per programmare l'allenamento."],
+    ["Qual è un adattamento cronico all'allenamento di resistenza?", ["Frequenza cardiaca massima molto più alta", "Meno globuli rossi e più plasma", "Più fibre muscolari di tipo IIx", "Più mitocondri e più capillari nei muscoli"], 3, "I muscoli diventano più bravi a usare l'ossigeno."],
+    ["Cosa distingue una risposta acuta da un adattamento cronico?", ["La risposta acuta riguarda i muscoli, l'adattamento soltanto il cuore e i polmoni", "La risposta acuta è dannosa e va evitata, l'adattamento è sempre positivo", "La risposta acuta avviene durante lo sforzo, l'adattamento dopo settimane di allenamento", "La risposta acuta dura mesi, l'adattamento sparisce dopo poche ore di riposo"], 2, "Es. acuta: la FC sale; cronica: la FC a riposo scende."],
+    ["Nelle prime 4–6 settimane di allenamento della forza si migliora soprattutto per…", ["Ipertrofia delle fibre", "Adattamenti nervosi", "Aumento dei capillari", "Crescita dei tendini"], 1, "Migliori reclutamento, frequenza di scarica e coordinazione."],
+    ["Un atleta di resistenza allenato usa più grassi a parità di intensità. Perché?", ["Perché ha più mitocondri ed enzimi ossidativi", "Perché introduce più grassi con la dieta", "Perché ha meno glicogeno nei muscoli", "Perché ha una frequenza massima più alta"], 0, "Così risparmia glicogeno e ritarda la fatica."],
+    ["L'allenamento anaerobico lattacido migliora…", ["Il numero di alveoli e la superficie dei polmoni", "La percentuale di fibre lente e il volume del plasma", "La lunghezza dei tendini e la mobilità articolare", "La capacità di tamponare l'acidità e gli enzimi glicolitici"], 3, "Si tollera meglio lo sforzo intenso di media durata."],
+    ["Cosa significa analizzare il modello prestativo di uno sport?", ["Copiare il programma di allenamento del campione più forte", "Stabilire quale fisico deve avere un atleta per essere ammesso", "Capire quali richieste energetiche, muscolari e tecniche ha quello sport", "Calcolare in anticipo il risultato di una gara con una formula"], 2, "È il punto di partenza per programmare l'allenamento."],
     ["Cosa succede con il detraining?", ["Gli adattamenti si mantengono per sempre", "Gli adattamenti si riducono gradualmente", "Si migliora più in fretta", "Si diventa più forti"], 1, "Principio di reversibilità."],
     ["La gittata sistolica dopo mesi di allenamento aerobico…", ["Diminuisce", "Aumenta", "Non cambia", "Si annulla"], 1, "Il ventricolo si riempie e si svuota di più a ogni battito."]
   ],
@@ -320,14 +320,14 @@ GAMES["adattamenti-fisiologici-allallenamento"] = {
 
 GAMES["alimentazione-e-sport-integratori-e-doping"] = {
   quiz: [
-    ["Qual è il carburante principale negli sforzi ad alta intensità?", ["Proteine", "Carboidrati (glicogeno)", "Vitamine", "Acqua"], 1, "Per questo le scorte di glicogeno sono così importanti."],
-    ["Perdere il 2% del peso corporeo in liquidi…", ["Migliora la prestazione", "Peggiora già la prestazione", "Non ha effetti", "Fa dimagrire in modo sano"], 1, "Pesarsi prima e dopo l'allenamento aiuta a capire quanto bere."],
+    ["Qual è il carburante principale negli sforzi ad alta intensità?", ["Grassi (trigliceridi)", "Proteine (aminoacidi)", "Carboidrati (glicogeno)", "Vitamine e minerali"], 2, "Per questo le scorte di glicogeno sono così importanti."],
+    ["Perdere il 2% del peso corporeo in liquidi…", ["Non ha effetti misurabili", "Peggiora già la prestazione", "Migliora la prestazione", "È pericoloso per la vita"], 1, "Pesarsi prima e dopo l'allenamento aiuta a capire quanto bere."],
     ["Quando fare un pasto completo prima di una gara?", ["10 minuti prima", "3–4 ore prima", "Il giorno dopo", "Mai"], 1, "Ricco di carboidrati, povero di grassi e fibre."],
-    ["Nel recupero dopo l'allenamento sono utili…", ["Solo grassi", "Carboidrati e proteine", "Solo caffè", "Nessun alimento"], 1, "Ricaricano glicogeno e aiutano la riparazione muscolare."],
-    ["Il bilancio energetico è…", ["Calorie introdotte meno calorie consumate", "Solo le calorie del pranzo", "Il peso della bilancia", "Le ore di sonno"], 0, "Se è positivo si accumula energia, se negativo si perde."],
-    ["Un integratore…", ["Sostituisce una dieta corretta", "Può essere utile solo in situazioni specifiche, non sostituisce la dieta", "È sempre necessario per chi fa sport", "Non può mai contenere sostanze proibite"], 1, "Alcuni prodotti sono risultati contaminati da sostanze dopanti."],
-    ["Chi stila la lista internazionale delle sostanze proibite?", ["FIFA", "WADA (Agenzia Mondiale Antidoping)", "OMS", "CONI soltanto"], 1, "In Italia opera NADO Italia."],
-    ["Il principio di responsabilità oggettiva dice che…", ["Se l'atleta non sapeva, non è colpevole", "L'atleta è responsabile di qualunque sostanza trovata nel suo corpo", "Il responsabile è sempre l'allenatore", "Il medico paga per l'atleta"], 1, "Per questo bisogna fare molta attenzione a farmaci e integratori."]
+    ["Nel recupero dopo l'allenamento sono utili…", ["Carboidrati e proteine", "Solo proteine in polvere", "Grassi e fibre", "Solo acqua e sali"], 0, "Ricaricano glicogeno e aiutano la riparazione muscolare."],
+    ["Il bilancio energetico è…", ["Calorie dei carboidrati meno calorie dei grassi", "Peso di oggi meno peso di ieri", "Calorie bruciate solo durante lo sport", "Calorie introdotte meno calorie consumate"], 3, "Se è positivo si accumula energia, se negativo si perde."],
+    ["Un integratore…", ["È necessario per chiunque si alleni più di due volte a settimana", "È sempre sicuro, perché viene controllato come un farmaco", "Può essere utile solo in situazioni specifiche, non sostituisce la dieta", "Può sostituire i pasti principali nei giorni di allenamento"], 2, "Alcuni prodotti sono risultati contaminati da sostanze dopanti."],
+    ["Chi stila la lista internazionale delle sostanze proibite?", ["CIO (Comitato Olimpico Internazionale)", "WADA (Agenzia Mondiale Antidoping)", "OMS (Organizzazione Mondiale della Sanità)", "CONI (Comitato Olimpico Nazionale Italiano)"], 1, "In Italia opera NADO Italia."],
+    ["Il principio di responsabilità oggettiva dice che…", ["L'atleta è responsabile di qualunque sostanza trovata nel suo corpo", "L'atleta è responsabile solo se ha assunto la sostanza di proposito", "Il medico della squadra risponde al posto dell'atleta", "La società paga una multa e l'atleta può continuare a gareggiare"], 0, "Per questo bisogna fare molta attenzione a farmaci e integratori."]
   ],
   vf: [
     ["Il doping può causare danni gravi a cuore, fegato e sistema ormonale.", true, "Anche danni psicologici."],
@@ -367,12 +367,12 @@ GAMES["disabilita-e-sport-le-paralimpiadi"] = {
   quiz: [
     ["Chi è considerato il padre del movimento paralimpico?", ["Pierre de Coubertin", "Ludwig Guttmann", "Alex Zanardi", "Jesse Owens"], 1, "Nel 1948 organizzò i Giochi di Stoke Mandeville per veterani con lesioni spinali."],
     ["In quale città si sono svolte le prime Paralimpiadi nel 1960?", ["Londra", "Roma", "Tokyo", "Parigi"], 1, "Subito dopo le Olimpiadi di Roma."],
-    ["Il modello biopsicosociale considera la disabilità…", ["Solo come malattia", "Come interazione tra condizione della persona e ambiente", "Una colpa", "Un problema solo medico"], 1, "È il modello ICF dell'OMS: l'ambiente può creare o abbattere barriere."],
-    ["A cosa serve la classificazione degli atleti paralimpici?", ["A scegliere la divisa", "A far gareggiare atleti con limitazioni funzionali simili", "A decidere chi vince", "A escludere atleti"], 1, "Rende la competizione equa."],
+    ["Il modello biopsicosociale considera la disabilità…", ["Come malattia della persona, da curare con la medicina", "Come problema creato soltanto dalle barriere architettoniche", "Come condizione fissa, uguale in ogni ambiente", "Come interazione tra condizione della persona e ambiente"], 3, "È il modello ICF dell'OMS: l'ambiente può creare o abbattere barriere."],
+    ["A cosa serve la classificazione degli atleti paralimpici?", ["A raggruppare gli atleti in base all'età e al peso", "A premiare gli atleti con la disabilità più grave", "A far gareggiare atleti con limitazioni funzionali simili", "A dividere gli atleti secondo la causa della disabilità"], 2, "Rende la competizione equa."],
     ["Il simbolo paralimpico si chiama…", ["Cinque cerchi", "Agitos", "Fiaccola", "Stella"], 1, "Tre forme rossa, blu e verde: significa \"mi muovo\"."],
-    ["Quale organizzazione guida il movimento paralimpico mondiale?", ["CIO", "IPC (Comitato Paralimpico Internazionale)", "FIFA", "UEFA"], 1, "In Italia c'è il CIP, Comitato Italiano Paralimpico."],
-    ["Bebe Vio è campionessa di…", ["Nuoto", "Scherma in carrozzina", "Atletica", "Tiro con l'arco"], 1, "Ha vinto ori paralimpici nel fioretto."],
-    ["Gli Special Olympics sono rivolti ad atleti con…", ["Disabilità fisica", "Disabilità intellettiva", "Solo sordità", "Nessuna disabilità"], 1, "Sono un movimento diverso dalle Paralimpiadi."]
+    ["Quale organizzazione guida il movimento paralimpico mondiale?", ["CIO (Comitato Olimpico Internazionale)", "IPC (Comitato Paralimpico Internazionale)", "CIP (Comitato Italiano Paralimpico)", "WADA (Agenzia mondiale antidoping)"], 1, "In Italia c'è il CIP, Comitato Italiano Paralimpico."],
+    ["Bebe Vio è campionessa di…", ["Scherma in carrozzina", "Nuoto paralimpico", "Atletica leggera", "Tennis in carrozzina"], 0, "Ha vinto ori paralimpici nel fioretto."],
+    ["Gli Special Olympics sono rivolti ad atleti con…", ["Disabilità visiva", "Disabilità motoria", "Disabilità uditiva", "Disabilità intellettiva"], 3, "Sono un movimento diverso dalle Paralimpiadi."]
   ],
   vf: [
     ["Lo sport per persone con disabilità ha anche un valore riabilitativo e sociale.", true, "Fu proprio l'idea di Guttmann."],

@@ -32,10 +32,10 @@ LEZIONI["il-primo-soccorso"] = {
     ], note: "L'operatore ti guida passo per passo: puoi mettere il telefono in vivavoce e intanto agire." },
 
     { t: "points", kicker: "Valutare", title: "Coscienza e respiro", fig: { svg: "pls", cap: "Posizione laterale di sicurezza" }, items: [
-      ["Coscienza:", "lo chiami e lo tocchi. Se non risponde, apri le vie aeree: mano sulla fronte, due dita sotto il mento, testa indietro."],
+      ["Coscienza:", "lo chiami e lo tocchi. Se non risponde chiami subito il 112 in vivavoce, poi apri le vie aeree: mano sulla fronte, due dita sotto il mento, testa indietro."],
       ["Respiro, per 10 secondi:", "guarda il torace, ascolta, senti l'aria sulla guancia (G.A.S.)."],
       ["Respira:", "mettilo in posizione laterale di sicurezza e controlla di continuo."],
-      ["Non respira, o respira male:", "è un arresto cardiaco. Si parte con la rianimazione."]
+      ["Non respira, o respira male:", "è un arresto cardiaco. Si parte con la rianimazione. Anche un atleta che ansima ma non risponde può essere in arresto."]
     ] },
 
     { t: "points", kicker: "L'arresto cardiaco", title: "Rianimazione cardiopolmonare", bg: "blue", fig: { svg: "rcp", cap: "Le compressioni toraciche" }, items: [
@@ -78,18 +78,18 @@ LEZIONI["il-primo-soccorso"] = {
       ["Mai subito:", "calore e massaggi su un trauma recente."]
     ] },
 
-    { t: "points", kicker: "Ferite ed emorragie", title: "Fermare il sangue", bg: "blue", fig: { svg: "pressione", cap: "Compressione diretta e punti di compressione" }, items: [
+    { t: "points", kicker: "Ferite ed emorragie", title: "Fermare il sangue", bg: "blue", fig: { svg: "pressione", cap: "Prima la pressione diretta, poi eventualmente il laccio" }, items: [
       ["Ferita leggera:", "lava con acqua, disinfetta, copri con garza sterile. Controlla la vaccinazione antitetanica."],
       ["Emorragia:", "guanti, garza e premi forte e a lungo direttamente sulla ferita."],
-      ["Se continua:", "aggiungi garze senza togliere le prime; premi l'arteria a monte."],
+      ["Se continua:", "aggiungi garze senza togliere le prime. Se un arto sanguina ancora in modo violento serve un laccio emostatico, messo da chi sa usarlo o con la guida del 112."],
       ["Naso che sanguina:", "testa in avanti, non indietro; stringi le narici per 10 minuti."],
       ["Shock:", "pallore, sudore freddo, polso veloce: sdraialo con le gambe sollevate."]
     ] },
 
     { t: "cards", kicker: "Altre situazioni", title: "Caldo, freddo, ustioni", grid: 2, cards: [
-      { h: "Colpo di calore", p: "All'ombra, raffredda con acqua sul corpo, fai bere a piccoli sorsi se è cosciente." },
+      { h: "Colpo di calore", p: "È un'emergenza: chiama il 112 e raffredda subito tutto il corpo, dal collo in giù, con acqua fredda." },
       { h: "Ipotermia", p: "Al riparo, coperte, scalda prima il tronco. Niente alcol." },
-      { h: "Ustione", p: "Acqua corrente fresca per 10–20 minuti, garza sterile. Niente pomate, non rompere le bolle." },
+      { h: "Ustione", p: "Acqua corrente fresca per circa 20 minuti, garza sterile. Niente pomate, non rompere le bolle." },
       { h: "Trauma alla testa", p: "Non muoverlo se ha perso i sensi; anche se si riprende, va visitato.", dark: true }
     ] },
 
@@ -110,7 +110,7 @@ LEZIONI["il-primo-soccorso"] = {
 
     { t: "fonti", kicker: "Fonti", title: "Per approfondire", items: [
       "Libro di testo in adozione: capitoli sul primo soccorso (rielaborazione del prof. A. Bertelli).",
-      "European Resuscitation Council, Linee guida 2021; Italian Resuscitation Council (ircouncil.it).",
+      "European Resuscitation Council, Linee guida 2025; Italian Resuscitation Council (ircouncil.it).",
       "Legge 116/2021 sull'uso dei defibrillatori; Numero unico di emergenza 112.",
       "Questa lezione non sostituisce un corso BLSD: chiedi alla scuola come seguirne uno."
     ] }

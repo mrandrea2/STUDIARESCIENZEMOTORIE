@@ -1,0 +1,279 @@
+/* File generato da strumenti/indice-manuali.mjs: non modificare a mano. I testi sono in data/manuali/ */
+window.MANUALI = {
+ "adattamenti-fisiologici-allallenamento":{"q": "Due gemelle identiche si allenano un anno, una con la maratona e l'altra con i pesi. In che cosa diventano diverse?",
+  "c": [
+   "Il principio: il corpo risponde al segnale",
+   "Allenarsi per durare",
+   "Allenarsi per essere forti",
+   "Lavoro intenso e a intervalli",
+   "Insieme, e all'indietro",
+   "Dalla pista alla vita"
+  ],
+  "w": 1317
+ },
+ "adattamenti-in-quota-e-in-profondita":{"q": "Perché un fondista va a dormire in montagna, se lassù corre più piano?",
+  "c": [
+   "In quota: che cosa cambia davvero",
+   "Le risposte: prima l'emergenza, poi l'adattamento",
+   "Allenarsi in altura",
+   "Il mal di montagna",
+   "Sott'acqua: la pressione e la legge di Boyle",
+   "Riflesso d'immersione e pericoli"
+  ],
+  "w": 1422
+ },
+ "alimentazione-e-sport-integratori-e-doping":{"q": "Che cosa serve davvero a un atleta per rendere di più?",
+  "c": [
+   "Quanta energia, da dove",
+   "Prima, durante, dopo",
+   "Bere",
+   "Integratori: quando sì, quando no",
+   "Il doping",
+   "Perché si cade nel doping"
+  ],
+  "w": 1498
+ },
+ "apparato-cardio-circolatorio":{"q": "Perché a riposo il cuore di un maratoneta può battere solo 45 volte al minuto?",
+  "c": [
+   "Una pompa doppia",
+   "Che cosa succede in un battito",
+   "I vasi: ogni tubo ha la sua forma",
+   "La formula più importante",
+   "Usare il battito per allenarsi",
+   "Il cuore che si allena"
+  ],
+  "w": 1476
+ },
+ "apparato-digerente":{"q": "Perché un panino mangiato mezz'ora prima della partita può farti stare male?",
+  "c": [
+   "Quattro compiti, un solo tubo",
+   "Dalla bocca allo stomaco",
+   "L'intestino tenue: qui succede quasi tutto",
+   "L'intestino crasso e i suoi abitanti",
+   "Il fegato, la glicemia e lo sport"
+  ],
+  "w": 1232
+ },
+ "apparato-respiratorio":{"q": "Quando hai il fiatone, è davvero l'ossigeno che ti manca?",
+  "c": [
+   "Il viaggio dell'aria",
+   "Come entra l'aria",
+   "Quanta aria: volumi e capacità",
+   "Lo scambio dei gas",
+   "Il respiro sotto sforzo",
+   "Fumo, svapo, asma"
+  ],
+  "w": 1359
+ },
+ "dal-gioco-allo-sport":{"q": "Che cosa deve succedere perché un gioco diventi uno sport?",
+  "c": [
+   "Che cos'è un gioco",
+   "Le quattro famiglie di Caillois",
+   "Dal cortile al campionato",
+   "Classificare gli sport",
+   "Regole, fair play e valori"
+  ],
+  "w": 1188
+ },
+ "disabilita-e-sport-le-paralimpiadi":{"q": "La disabilità sta nella persona o nell'ambiente?",
+  "c": [
+   "Tre modi di guardare",
+   "Le parole",
+   "Da Stoke Mandeville a Verona",
+   "Gareggiare alla pari: la classificazione",
+   "Gli sport e gli adattamenti",
+   "Inclusione, diritti, identità"
+  ],
+  "w": 1574
+ },
+ "i-metabolismi-energetici":{"q": "Perché non puoi correre una maratona alla velocità dei 100 metri?",
+  "c": [
+   "L'ATP, l'unica moneta accettata",
+   "Il motore da scatto: fosfocreatina",
+   "Il motore da 400 metri: glicolisi",
+   "Il motore da lunga distanza: aerobico",
+   "Non un interruttore, ma un mixer"
+  ],
+  "w": 1226
+ },
+ "il-primo-soccorso":{"q": "Durante la partita un compagno si accascia senza che nessuno lo abbia toccato. Che cosa fai nei primi tre minuti?",
+  "c": [
+   "Prima regola: non diventare la seconda vittima",
+   "Risponde? Respira?",
+   "Le compressioni e il DAE",
+   "Soffocamento e malori",
+   "I traumi in palestra",
+   "Sangue e ustioni"
+  ],
+  "w": 1594
+ },
+ "il-sistema-endocrino":{"q": "Come fa il corpo a tenere stabile lo zucchero nel sangue mentre corri per un'ora?",
+  "c": [
+   "Messaggi nel sangue",
+   "La catena di comando",
+   "Le ghiandole principali",
+   "Insulina e glucagone",
+   "Gli ormoni sotto sforzo"
+  ],
+  "w": 1219
+ },
+ "il-sistema-immunitario":{"q": "Perché la varicella di solito si prende una volta sola e il raffreddore ogni anno?",
+  "c": [
+   "Tre linee di difesa",
+   "La risposta rapida",
+   "La risposta su misura",
+   "La memoria e i vaccini",
+   "Quando le difese sbagliano",
+   "Sport e difese"
+  ],
+  "w": 1255
+ },
+ "il-sistema-nervoso":{"q": "Come fai a togliere la mano da una pentola che scotta prima ancora di accorgerti del dolore?",
+  "c": [
+   "Una rete con un centro e una periferia",
+   "Il neurone e il suo messaggio",
+   "Chi fa che cosa",
+   "I riflessi",
+   "Un cervello che cambia",
+   "Proteggere il cervello"
+  ],
+  "w": 1395
+ },
+ "l-apprendimento-motorio":{"q": "Perché in allenamento il gesto riesce e in partita no?",
+  "c": [
+   "Prestazione e apprendimento",
+   "Anello aperto e anello chiuso",
+   "Le teorie: tre modi di spiegare",
+   "Le fasi",
+   "Come organizzare la pratica",
+   "Feedback e attenzione"
+  ],
+  "w": 1334
+ },
+ "la-salute-dinamica":{"q": "Se ti alleni tre volte a settimana, puoi stare seduto tutto il resto del tempo?",
+  "c": [
+   "La salute si costruisce",
+   "Attivo o sedentario?",
+   "Quanto e quanto forte",
+   "Muoversi per non ammalarsi",
+   "Le cinque componenti della forma fisica",
+   "Il sonno è parte dell'allenamento"
+  ],
+  "w": 1412
+ },
+ "le-articolazioni":{"q": "Perché la spalla si lussa molto più spesso dell'anca?",
+  "c": [
+   "Stabilità o movimento: una scelta continua",
+   "Dentro un'articolazione mobile",
+   "La forma decide il movimento",
+   "Spalla, anca, ginocchio, caviglia",
+   "Proteggere le articolazioni"
+  ],
+  "w": 1222
+ },
+ "le-capacita-condizionali":{"q": "Si può diventare insieme forti, veloci e resistenti?",
+  "c": [
+   "Condizionali e coordinative",
+   "La forza",
+   "La resistenza",
+   "La velocità",
+   "La flessibilità"
+  ],
+  "w": 1162
+ },
+ "le-capacita-coordinative":{"q": "Perché chi da piccolo ha praticato molti sport impara più in fretta un gesto nuovo?",
+  "c": [
+   "Forti non basta",
+   "Generali e speciali",
+   "Dal segnale al gesto",
+   "L'equilibrio",
+   "Come si allenano"
+  ],
+  "w": 1154
+ },
+ "metodo-di-studio":{"q": "Perché a volte studi per ore e il giorno dopo ricordi poco?",
+  "c": [
+   "Riconoscere non è ricordare",
+   "Mettiti alla prova, non solo alla fine",
+   "Dividi lo studio nei giorni",
+   "Capire prima di memorizzare",
+   "Attenzione, pause e sonno",
+   "Il tuo giro di studio su questo sito"
+  ],
+  "w": 1355
+ },
+ "pnei-lifestyle-e-salute":{"q": "Perché ci si ammala più facilmente dopo un periodo di forte stress?",
+  "c": [
+   "Una rete, non tre sistemi separati",
+   "L'asse dello stress",
+   "Buono se breve, dannoso se cronico",
+   "Il movimento come messaggio",
+   "Sonno, cibo, relazioni, respiro",
+   "Quando chiedere aiuto"
+  ],
+  "w": 1296
+ },
+ "principi-per-una-sana-alimentazione":{"q": "Esistono cibi buoni e cibi cattivi?",
+  "c": [
+   "A che cosa serve mangiare",
+   "Le proporzioni",
+   "Il piatto e la giornata",
+   "L'acqua",
+   "Il peso e le parole giuste",
+   "Buono anche per il pianeta"
+  ],
+  "w": 1337
+ },
+ "psicologia-dello-sport":{"q": "Perché un tiro libero che in allenamento entra nove volte su dieci può uscire all'ultimo secondo della finale?",
+  "c": [
+   "La motivazione",
+   "Gli obiettivi",
+   "L'attivazione: né troppo, né troppo poco",
+   "Dove mettere l'attenzione",
+   "Gli attrezzi della mente",
+   "Flow ed errore"
+  ],
+  "w": 1418
+ },
+ "sistema-muscolare":{"q": "Perché il giorno dopo una lunga discesa in montagna le cosce fanno più male che dopo una salita?",
+  "c": [
+   "Tre tipi di muscolo",
+   "Una matrioska di fibre",
+   "I muscoli lavorano in squadra",
+   "Fibre lente e fibre veloci",
+   "Come il cervello dosa la forza"
+  ],
+  "w": 1176
+ },
+ "sistema-scheletrico":{"q": "Perché le ossa del braccio con cui un tennista gioca sono più robuste di quelle dell'altro braccio?",
+  "c": [
+   "Molto più di un'impalcatura",
+   "Duro ma non fragile",
+   "Un cantiere sempre aperto",
+   "La colonna vertebrale",
+   "Ossa che crescono, ossa che guariscono"
+  ],
+  "w": 1270
+ },
+ "teoria-dellallenamento":{"q": "Perché si dice che si migliora mentre si riposa?",
+  "c": [
+   "Come il corpo risponde al carico",
+   "Il carico: quello che fai e quello che ti costa",
+   "Le regole che valgono in ogni sport",
+   "Obiettivo, mezzo, metodo",
+   "Dalla seduta alla stagione",
+   "Quando è troppo"
+  ],
+  "w": 1394
+ },
+ "test-motori":{"q": "Hai saltato 4 cm in più rispetto a settembre. Sei migliorato davvero?",
+  "c": [
+   "Da una sensazione a una misura",
+   "Quando un test è buono",
+   "Come si esegue bene",
+   "I test che farai",
+   "Leggere il risultato"
+  ],
+  "w": 1162
+ }
+};

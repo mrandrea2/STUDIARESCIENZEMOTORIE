@@ -152,7 +152,7 @@ window.SCHEMI = {
       ["Glicolisi", "Nel citoplasma: 2 ATP, senza ossigeno."],
       ["Piruvato", "Bivio: senza O₂ diventa lattato, con O₂ va nei mitocondri."],
       ["Ciclo di Krebs", "Nei mitocondri: estrae energia e libera CO₂."],
-      ["Catena respiratoria", "Usa l'ossigeno: circa 36 ATP in totale e acqua."]
+      ["Catena respiratoria", "Usa l'ossigeno: circa 30–32 ATP in totale e acqua."]
     ] }
   ],
 

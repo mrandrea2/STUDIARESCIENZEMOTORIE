@@ -13,15 +13,15 @@ GAMES["le-capacita-coordinative"] = {
     ["Da quale sistema dipendono soprattutto le capacità coordinative?", ["Dal sistema digerente", "Dal sistema nervoso", "Dal sistema endocrino", "Dall'apparato respiratorio"], 1, "Il sistema nervoso organizza, regola e controlla il movimento."],
     ["Quale di queste è una capacità condizionale?", ["Equilibrio", "Ritmo", "Resistenza", "Orientamento"], 2, "Forza, resistenza e velocità dipendono da muscoli ed energia: sono condizionali."],
     ["Ritrarre la mano da una pentola che scotta è un movimento…", ["Volontario", "Riflesso", "Automatizzato", "Programmato"], 1, "Il riflesso è involontario e velocissimo: parte prima che tu ci pensi."],
-    ["Andare in bici parlando con un amico è un esempio di movimento…", ["Riflesso", "Volontario", "Automatizzato", "Casuale"], 2, "Il gesto è stato appreso e ripetuto: non serve più pensarci."],
+    ["Andare in bici parlando con un amico è un esempio di movimento…", ["Riflesso", "Volontario", "Istintivo", "Automatizzato"], 3, "Il gesto è stato appreso e ripetuto: non serve più pensarci."],
     ["Quale organo integra le informazioni per l'equilibrio?", ["Il cervelletto", "Il fegato", "Il midollo osseo", "La tiroide"], 0, "Il cervelletto unisce le informazioni di vista, orecchio interno, tatto e propriocettori."],
-    ["Per essere più stabile devi…", ["Stringere la base e alzarti sulle punte", "Allargare la base e abbassare il baricentro", "Chiudere gli occhi", "Guardare in basso i piedi"], 1, "Base larga e baricentro basso aumentano la stabilità."],
-    ["Dosare la forza per un passaggio corto o lungo è la capacità di…", ["Orientamento", "Differenziazione", "Reazione", "Ritmo"], 1, "Differenziare significa regolare con precisione forza, ampiezza e velocità del gesto."],
+    ["Per essere più stabile devi…", ["Restringere la base e alzare il baricentro", "Allargare la base e alzare il baricentro", "Allargare la base e abbassare il baricentro", "Restringere la base e guardare in basso"], 2, "Base larga e baricentro basso aumentano la stabilità."],
+    ["Dosare la forza per un passaggio corto o lungo è la capacità di…", ["Orientamento", "Differenziazione", "Combinazione", "Reazione"], 1, "Differenziare significa regolare con precisione forza, ampiezza e velocità del gesto."],
     ["Quale senso fornisce più informazioni durante il movimento?", ["Udito", "Tatto", "Vista", "Olfatto"], 2, "La vista fornisce oltre l'80% delle informazioni."],
-    ["La propriocezione ti permette di…", ["Sentire gli odori", "Sapere dove sono le parti del corpo anche a occhi chiusi", "Vedere a colori", "Digerire meglio"], 1, "Recettori in muscoli, tendini e articolazioni informano il cervello sulla posizione del corpo."],
-    ["Nella fase di coordinazione grezza il gesto è…", ["Fluido e preciso", "Rigido, lento e con molti errori", "Automatico", "Adattabile a ogni situazione"], 1, "È la prima fase: serve molta attenzione e il gesto è ancora impreciso."],
-    ["«Il gomito era basso» è un feedback di…", ["Conoscenza del risultato", "Conoscenza della prestazione", "Anticipazione", "Transfer"], 1, "Descrive come è stato eseguito il gesto e suggerisce la correzione."],
-    ["Quando conviene allenare la coordinazione in una lezione?", ["Alla fine, quando sei stanco", "All'inizio, quando sei fresco", "Mai insieme alla forza", "Solo d'estate"], 1, "Il sistema nervoso apprende meglio senza fatica."]
+    ["La propriocezione ti permette di…", ["Sapere dove sono le parti del corpo anche a occhi chiusi", "Vedere con la coda dell'occhio i compagni di squadra", "Reagire a un segnale sonoro in meno di un secondo", "Riconoscere gli oggetti solo attraverso il tatto"], 0, "Recettori in muscoli, tendini e articolazioni informano il cervello sulla posizione del corpo."],
+    ["Nella fase di coordinazione grezza il gesto è…", ["Preciso, ma solo in condizioni note", "Fluido e adattabile all'avversario", "Automatico e senza bisogno di attenzione", "Rigido, lento e con molti errori"], 3, "È la prima fase: serve molta attenzione e il gesto è ancora impreciso."],
+    ["«Il gomito era basso» è un feedback di…", ["Conoscenza del risultato", "Feedback intrinseco", "Conoscenza della prestazione", "Transfer negativo"], 2, "Descrive come è stato eseguito il gesto e suggerisce la correzione."],
+    ["Quando conviene allenare la coordinazione in una lezione?", ["Alla fine, come defaticamento", "All'inizio, quando sei fresco", "Dopo i lavori di resistenza", "In qualsiasi momento, è uguale"], 1, "Il sistema nervoso apprende meglio senza fatica."]
   ],
   vf: [
     ["Le capacità coordinative sono qualitative.", true, "Riguardano la qualità del movimento, non la quantità di forza o energia."],
@@ -104,19 +104,19 @@ LAB["le-capacita-coordinative"] = [
 /* ---------------- IL PRIMO SOCCORSO ---------------- */
 GAMES["il-primo-soccorso"] = {
   quiz: [
-    ["Qual è la prima cosa da fare davanti a una persona a terra?", ["Spostarla subito", "Controllare che la scena sia sicura", "Darle da bere", "Fotografare la scena"], 1, "Prima di tutto la sicurezza: non devi diventare la seconda vittima."],
+    ["Qual è la prima cosa da fare davanti a una persona a terra?", ["Controllare che la scena sia sicura", "Spostarla in un luogo più comodo", "Iniziare subito le compressioni", "Cercare un documento d'identità"], 0, "Prima di tutto la sicurezza: non devi diventare la seconda vittima."],
     ["Qual è il numero unico di emergenza?", ["113", "118", "112", "911"], 2, "Il 112 smista la chiamata ai soccorsi giusti."],
     ["La persona non risponde e non respira normalmente. Che cosa fai dopo aver chiamato il 112?", ["La metti in posizione laterale di sicurezza", "Inizi le compressioni toraciche", "Le sollevi le gambe", "Aspetti in silenzio"], 1, "È un arresto cardiaco: ogni minuto senza compressioni conta."],
     ["A che frequenza si fanno le compressioni toraciche?", ["40–60 al minuto", "60–80 al minuto", "100–120 al minuto", "150–180 al minuto"], 2, "È il ritmo di canzoni come «Stayin' Alive»."],
     ["Quanto deve abbassarsi il torace di un adulto?", ["1–2 cm", "5–6 cm", "10–12 cm", "Non importa"], 1, "Spingi forte e lascia risalire il torace del tutto."],
-    ["Dove si mettono le mani per le compressioni?", ["Sulla pancia", "Al centro del torace, sulla metà inferiore dello sterno", "Sul lato sinistro del petto", "Sul collo"], 1, "Al centro del torace, braccia tese."],
-    ["La persona respira ma non è cosciente. Che cosa fai?", ["La fai sedere", "Le dai acqua", "La metti in posizione laterale di sicurezza", "Inizi le compressioni"], 2, "La posizione laterale tiene libere le vie aeree."],
-    ["Chi può usare un defibrillatore automatico (DAE)?", ["Solo i medici", "Solo gli infermieri", "Chiunque, seguendo le istruzioni vocali", "Nessuno senza patente"], 2, "Il DAE analizza il ritmo e guida l'utente con la voce."],
+    ["Dove si mettono le mani per le compressioni?", ["Sul lato sinistro del torace, sopra il cuore", "Sulla parte alta dello sterno, vicino al collo", "Alla bocca dello stomaco, sotto lo sterno", "Al centro del torace, sulla metà inferiore dello sterno"], 3, "Al centro del torace, braccia tese."],
+    ["La persona respira ma non è cosciente. Che cosa fai?", ["La metti seduta con la schiena appoggiata", "Inizi comunque le compressioni toraciche", "La metti in posizione laterale di sicurezza", "La lasci supina e le sollevi la testa"], 2, "La posizione laterale tiene libere le vie aeree."],
+    ["Chi può usare un defibrillatore automatico (DAE)?", ["Solo medici, infermieri e soccorritori", "Chiunque, seguendo le istruzioni vocali", "Solo chi ha fatto il corso negli ultimi 2 anni", "Solo un adulto autorizzato dal 112"], 1, "Il DAE analizza il ritmo e guida l'utente con la voce."],
     ["Un compagno tossisce forte per un boccone di traverso. Che cosa fai?", ["Gli dai subito pacche sulla schiena", "Lo incoraggi a tossire", "Gli dai da bere", "Fai la manovra di Heimlich"], 1, "Finché tossisce efficacemente, la tosse è la cosa migliore."],
-    ["Che cosa significa la «I» di RICE?", ["Immobilità", "Ice, ghiaccio", "Iniezione", "Ispezione"], 1, "Rest, Ice, Compression, Elevation."],
+    ["Che cosa significa la «I» di RICE?", ["Ice, ghiaccio", "Immobilizzare", "Ispezionare", "Incrociare"], 0, "Rest, Ice, Compression, Elevation."],
     ["Il naso sanguina. Come si tiene la testa?", ["All'indietro", "In avanti", "Di lato", "Sdraiati supini"], 1, "Testa in avanti e narici strette per 10 minuti: il sangue non va in gola."],
-    ["Una lussazione della spalla va…", ["Rimessa a posto subito", "Massaggiata", "Immobilizzata così com'è", "Scaldata"], 2, "Rimetterla a posto può danneggiare vasi e nervi."],
-    ["Su un'ustione recente metti…", ["Olio o burro", "Ghiaccio diretto", "Acqua corrente fresca per 10–20 minuti", "Pomata subito"], 2, "L'acqua fresca ferma il danno; niente pomate né bolle rotte."]
+    ["Una lussazione della spalla va…", ["Rimessa subito in sede", "Massaggiata con cautela", "Mossa piano per scaldarla", "Immobilizzata così com'è"], 3, "Rimetterla a posto può danneggiare vasi e nervi."],
+    ["Su un'ustione recente metti…", ["Ghiaccio direttamente sulla pelle", "Una pomata grassa e una fasciatura stretta", "Acqua corrente fresca per circa 20 minuti", "Acqua molto fredda per pochi secondi"], 2, "L'acqua fresca ferma il danno; niente pomate né bolle rotte."]
   ],
   vf: [
     ["Non soccorrere una persona in pericolo è un reato.", true, "È l'omissione di soccorso: il minimo è chiamare il 112."],
@@ -143,7 +143,7 @@ GAMES["il-primo-soccorso"] = {
   abbina: [
     ["Arresto cardiaco", "Compressioni toraciche"], ["Respira ma incosciente", "Posizione laterale"], ["Soffocamento", "Colpi tra le scapole"],
     ["Distorsione", "RICE"], ["Ustione", "Acqua corrente fresca"], ["Epistassi", "Testa in avanti"],
-    ["Emorragia", "Compressione diretta"], ["Colpo di calore", "Ombra e raffreddare"]
+    ["Emorragia", "Compressione diretta"], ["Colpo di calore", "112 e acqua fredda su tutto il corpo"]
   ],
   completa: [
     "Il numero unico di emergenza è il {112}.",
@@ -155,7 +155,7 @@ GAMES["il-primo-soccorso"] = {
   ],
   ordina: [
     ["Il codice di comportamento", ["Controllare che la scena sia sicura", "Valutare se la persona risponde", "Chiamare il 112", "Intervenire con ciò che si sa fare"]],
-    ["Davanti a un arresto cardiaco", ["Chiami e non risponde", "Non respira normalmente", "Chiami il 112 e fai portare un DAE", "Compressioni toraciche", "Applichi il DAE e segui la voce"]]
+    ["Davanti a un arresto cardiaco", ["Chiami e non risponde", "Chiami il 112 in vivavoce e fai portare un DAE", "Controlli: non respira normalmente", "Compressioni toraciche", "Applichi il DAE e segui la voce"]]
   ],
   gruppi: ["Emergenza o urgenza?", [
     ["Emergenza", ["Arresto cardiaco", "Soffocamento completo", "Emorragia grave"]],
@@ -200,20 +200,20 @@ LAB["il-primo-soccorso"] = [
 /* ---------------- L'APPRENDIMENTO MOTORIO (quarta) ---------------- */
 GAMES["l-apprendimento-motorio"] = {
   quiz: [
-    ["Che cosa si intende per apprendimento motorio?", ["Riuscire un gesto una volta", "Un cambiamento relativamente stabile nel saper eseguire un gesto, frutto della pratica", "Aumentare la forza muscolare", "Ricordare le regole di uno sport"], 1, "L'apprendimento è stabile nel tempo; una prova riuscita è solo prestazione."],
+    ["Che cosa si intende per apprendimento motorio?", ["Un cambiamento relativamente stabile nel saper eseguire un gesto, frutto della pratica", "Un miglioramento momentaneo che si osserva alla fine di una seduta ben riuscita", "Un aumento della forza e della velocità dovuto alla crescita del corpo", "La capacità di descrivere a parole tutte le fasi di un gesto tecnico"], 0, "L'apprendimento è stabile nel tempo; una prova riuscita è solo prestazione."],
     ["Come si verifica davvero che un gesto è stato appreso?", ["Con una prova subito dopo l'allenamento", "Con test di ritenzione e di transfer", "Chiedendo all'allievo", "Misurando la frequenza cardiaca"], 1, "Ritenzione: giorni dopo. Transfer: in una situazione nuova."],
     ["Uno smash a pallavolo è guidato soprattutto…", ["Ad anello chiuso", "Ad anello aperto", "Dal sistema endocrino", "Dal riflesso rotuleo"], 1, "È troppo rapido per essere corretto durante l'esecuzione."],
     ["Restare in equilibrio su una trave è un controllo…", ["Ad anello aperto", "Ad anello chiuso", "Riflesso", "Casuale"], 1, "Le informazioni dei sensi correggono di continuo la posizione."],
-    ["Chi ha proposto la teoria dello schema e il programma motorio generalizzato?", ["Adams", "Schmidt", "Fitts", "Pavlov"], 1, "R. A. Schmidt, 1975."],
-    ["Nel programma motorio generalizzato resta invariato…", ["La durata totale del gesto", "La forza totale", "L'ordine delle fasi e il ritmo interno", "La mano che usi"], 2, "Durata, forza e segmento sono parametri che puoi cambiare."],
-    ["Secondo Bernstein il principiante…", ["Usa tutte le articolazioni liberamente", "Blocca molte articolazioni e muove il corpo «a pezzi»", "Non ha bisogno di feedback", "È già nella fase autonoma"], 1, "Riduce i gradi di libertà per avere meno cose da controllare."],
+    ["Chi ha proposto la teoria dello schema e il programma motorio generalizzato?", ["Adams", "Bernstein", "Newell", "Schmidt"], 3, "R. A. Schmidt, 1975."],
+    ["Nel programma motorio generalizzato resta invariato…", ["La durata totale e la forza totale", "L'arto usato e la direzione", "L'ordine delle fasi e il ritmo interno", "La velocità e l'ampiezza del gesto"], 2, "Durata, forza e segmento sono parametri che puoi cambiare."],
+    ["Secondo Bernstein il principiante…", ["Libera tutte le articolazioni e si muove in modo fluido", "Blocca molte articolazioni e muove il corpo «a pezzi»", "Sfrutta l'elasticità dei tendini per risparmiare energia", "Adatta il gesto a ogni situazione senza pensarci"], 1, "Riduce i gradi di libertà per avere meno cose da controllare."],
     ["Le fasi di Fitts e Posner sono…", ["Grezza, fine, variabile", "Cognitiva, associativa, autonoma", "Allarme, resistenza, esaurimento", "Carico, recupero, supercompensazione"], 1, "Corrispondono a grezza, fine e disponibilità variabile di Meinel e Schnabel."],
     ["In quale memoria si conservano i gesti come andare in bici?", ["Sensoriale", "A breve termine", "Procedurale", "Dichiarativa"], 2, "È la memoria del saper fare."],
-    ["Un feedback dato dopo ogni singola prova…", ["È sempre il migliore", "Può creare dipendenza dall'insegnante", "Non ha effetti", "Serve solo ai principianti esperti"], 1, "Meglio ridurlo gradualmente e lasciare spazio all'autovalutazione."],
-    ["Alternare in modo casuale gesti diversi durante la seduta…", ["Peggiora l'apprendimento", "Peggiora un po' la prestazione subito ma migliora l'apprendimento", "Non cambia nulla", "Va bene solo per i professionisti"], 1, "È l'effetto dell'interferenza contestuale."],
+    ["Un feedback dato dopo ogni singola prova…", ["Può creare dipendenza dall'insegnante", "Rende più stabile l'apprendimento", "Elimina gli errori già il giorno dopo", "Migliora soprattutto il transfer"], 0, "Meglio ridurlo gradualmente e lasciare spazio all'autovalutazione."],
+    ["Alternare in modo casuale gesti diversi durante la seduta…", ["Migliora subito la prestazione ma peggiora l'apprendimento", "Peggiora sia la prestazione sia l'apprendimento nel tempo", "Migliora la prestazione solo nella stessa seduta", "Peggiora un po' la prestazione subito ma migliora l'apprendimento"], 3, "È l'effetto dell'interferenza contestuale."],
     ["«Manda la palla dentro il canestro» è un esempio di…", ["Focus interno", "Focus esterno", "Feedback intrinseco", "Transfer negativo"], 1, "L'attenzione è sull'effetto del gesto, non sul corpo."],
-    ["I neuroni specchio si attivano…", ["Solo quando dormi", "Quando agisci e quando osservi qualcuno agire", "Solo durante la corsa", "Solo nei bambini"], 1, "Scoperti dal gruppo di G. Rizzolatti a Parma."],
-    ["Nell'approccio ecologico l'insegnante soprattutto…", ["Spiega ogni dettaglio tecnico", "Modifica i vincoli di compito e ambiente", "Corregge ogni errore", "Fa ripetere sempre lo stesso esercizio"], 1, "Campo, attrezzo e regole fanno emergere il gesto adatto."]
+    ["I neuroni specchio si attivano…", ["Solo quando esegui tu il movimento", "Solo quando guardi immagini ferme", "Quando agisci e quando osservi qualcuno agire", "Quando dormi e sogni di muoverti"], 2, "Scoperti dal gruppo di G. Rizzolatti a Parma."],
+    ["Nell'approccio ecologico l'insegnante soprattutto…", ["Descrive ogni dettaglio del gesto ideale", "Modifica i vincoli di compito e ambiente", "Corregge l'allievo dopo ogni tentativo", "Fa ripetere il gesto sempre uguale"], 1, "Campo, attrezzo e regole fanno emergere il gesto adatto."]
   ],
   vf: [
     ["Prestazione e apprendimento sono la stessa cosa.", false, "La prestazione è ciò che vedi oggi; l'apprendimento è ciò che resta."],

@@ -318,8 +318,8 @@
   function resumeHtml(t) {
     if (!t || t.evidenza) return "";
     const n = L[t.id] ? L[t.id].slides.length : 0, at = (mem._pref["lez-" + t.id] || 0) + 1, nx = pathSteps(t).find(s => !pathDone(t.id, s.k));
-    const inLez = n && !pathDone(t.id, "lezione");
-    const what = inLez ? (at > 1 ? `Lezione, slide ${at} di ${n}` : "Inizia la lezione") : nx ? `Prossimo passo: ${nx.h.toLowerCase()}` : "Percorso completato: tieniti in forma con un quiz";
+    const inLez = n && !pathDone(t.id, "lezione"), mp = nx && nx.k === "manuale" ? manSt(t.id) : null;
+    const what = inLez ? (at > 1 ? `Lezione, slide ${at} di ${n}` : "Inizia la lezione") : mp && mp.done ? `Mini manuale, ${mp.done} capitoli su ${mp.n}` : nx ? `Prossimo passo: ${nx.h.toLowerCase()}` : "Percorso completato: tieniti in forma con un quiz";
     const href = inLez ? `#/argomento/${t.id}/lezione${at > 1 ? "/s" + at : ""}` : nx ? nx.href : `#/argomento/${t.id}/gioca`;
     return `<a class="resume" href="${href}" style="${kVars(topicClass(t))}"><span class="rs-go">${I.play}</span><span><small>Riprendi da dove eri</small><b>${esc(t.titolo)}</b><span>${what}</span></span>${inLez && at > 1 ? `<i style="width:${Math.round(at / n * 100)}%"></i>` : ""}</a>`;
   }
@@ -369,10 +369,11 @@
     app.innerHTML = `
       <section class="start"><div class="wrap">
         <div><h1>Studia il corpo in movimento</h1>
-        <p class="lead">Lezioni, schemi e ripasso di Scienze motorie e sportive del Liceo Galilei. Scegli la tua corsia.</p></div>
+        <p class="lead">Lezioni, manuali, schemi e ripasso di Scienze motorie e sportive del Liceo Galilei. Scegli la tua corsia.</p></div>
         ${resumeHtml(lastT)}
       </div></section>
       ${classTiles()}
+      ${MN["metodo-di-studio"] ? `<section class="wrap section mn-home">${manBanner()}</section>` : ""}
       <section class="wrap section fb-two">
         ${window.fitBanner ? window.fitBanner() : ""}
         ${window.voBanner ? window.voBanner() : ""}
@@ -462,7 +463,7 @@
           <div><h1>Classi ${PL[c]}<em>${ts.length} argomenti nel programma</em></h1></div>
           ${ring(st, ts.length * MAXT, "stelle")}
         </div>
-        <div class="cta-row"><a class="btn white" href="#/sfida/${c}">${I.bolt} Sfida delle ${PL[c]}</a><a class="btn ghost" href="#/interrogazione/${c}">${I.mic} Interrogazione</a><a class="btn ghost" href="#/glossario/${c}">${I.book} Glossario</a>${c === 5 && window.ORALE ? `<a class="btn ghost" href="#/orale">${I.mic} Verso l'orale</a>` : ""}</div>
+        <div class="cta-row"><a class="btn white" href="#/sfida/${c}">${I.bolt} Sfida delle ${PL[c]}</a><a class="btn ghost" href="#/manuali/${c}">${I.read} Mini manuali</a><a class="btn ghost" href="#/interrogazione/${c}">${I.mic} Interrogazione</a><a class="btn ghost" href="#/glossario/${c}">${I.book} Glossario</a>${c === 5 && window.ORALE ? `<a class="btn ghost" href="#/orale">${I.mic} Verso l'orale</a>` : ""}</div>
       </div></section>
       <section class="wrap section" style="padding-top:10px">
         <div class="grid">${ts.map((t, i) => topicCard(t, i, i + 1)).join("")}</div>
@@ -484,12 +485,14 @@
   const flat = x => x == null ? "" : typeof x === "string" ? x : Array.isArray(x) ? x.map(flat).join(" ") : typeof x === "object" ? Object.entries(x).filter(([k]) => !["t", "svg", "bg", "src", "fig", "credit"].includes(k)).map(([, v]) => flat(v)).join(" ") : "";
   const slideIndex = () => SIDX || (SIDX = T.filter(t => L[t.id]).flatMap(t => L[t.id].slides.map((s, i) => ({ t, i, s })).filter(x => !["cover", "fonti"].includes(x.s.t)).map(x => { const tx = flat([x.s.lead, x.s.big, x.s.cards, x.s.items, x.s.left, x.s.right, x.s.steps, x.s.stats, x.s.rows, x.s.defs, x.s.cols, x.s.note]).replace(/\s+/g, " ").trim(); return { t: x.t, i: x.i, h: x.s.title || "", tx, n: norm(tx), nh: norm(x.s.title || "") }; })));
   const cut = (tx, at, len) => { const a = Math.max(0, at - 45), b = Math.min(tx.length, at + len + 75); return (a ? "…" : "") + esc(tx.slice(a, at)) + "<mark>" + esc(tx.slice(at, at + len)) + "</mark>" + esc(tx.slice(at + len, b)) + (b < tx.length ? "…" : ""); };
+  let MIDX = null;
+  const manIndex = () => MIDX || (MIDX = Promise.all(Object.keys(MN).filter(id => byId[id]).map(id => loadMan(id).then(M => M.cap.map((c, i) => { const tx = manText(c).slice(1).join(" "); return { t: byId[id], i, h: c.h, nh: norm(c.h), tx, n: norm(tx) }; })).catch(() => []))).then(a => a.flat()));
   function pageCerca(q) {
     setK(0);
     q = decodeURIComponent(q || "");
     app.innerHTML = `
       <section class="band"><div class="wrap">
-        <h1>Cerca<em>Negli argomenti, dentro le lezioni e nel glossario</em></h1>
+        <h1>Cerca<em>Negli argomenti, nelle lezioni, nei manuali e nel glossario</em></h1>
         <form class="searchbox" id="sf" role="search">${I.search}<input id="q" type="search" enterkeyhint="search" placeholder="es. cuore, forza, ormoni" value="${esc(q)}" aria-label="Cerca"></form>
       </div></section>
       <section class="wrap section"><div id="res"></div></section>`;
@@ -511,6 +514,13 @@
         if (!out.length) res.innerHTML = "";
         res.insertAdjacentHTML(out.length > 3 ? "afterbegin" : "beforeend", `<section class="s-sl"><h2>Dentro le lezioni</h2><p class="muted">${sl.length} slide ne parlano${sl.length > 8 ? ", ecco le prime 8" : ""}.</p>${sl.slice(0, 8).map(x => { const at = x.n.length === x.tx.length ? x.n.indexOf(n) : -1; return `<a href="#/argomento/${x.t.id}/lezione/s${x.i + 1}" style="${kVars(topicClass(x.t))}"><b>${esc(x.h)}</b><small>${esc(x.t.titolo)}, slide ${x.i + 1}</small><span>${at >= 0 ? cut(x.tx, at, n.length) : esc(x.tx.slice(0, 120)) + "…"}</span></a>`; }).join("")}</section>`);
       }
+      if (n.length > 2) manIndex().then(ix => {
+        if (!res.isConnected || norm(inp.value.trim()) !== n || $(".s-mn", res)) return;
+        const hit = ix.filter(x => x.n.includes(n)).sort((a, b) => b.nh.includes(n) - a.nh.includes(n)); if (!hit.length) return;
+        const em = $(".empty", res); if (em) em.remove();
+        const h = `<section class="s-sl s-mn"><h2>Nei mini manuali</h2><p class="muted">${hit.length} ${hit.length === 1 ? "capitolo ne parla" : "capitoli ne parlano"}${hit.length > 8 ? ", ecco i primi 8" : ""}.</p>${hit.slice(0, 8).map(x => { const at = x.n.length === x.tx.length ? x.n.indexOf(n) : -1; return `<a href="#/argomento/${x.t.id}/manuale/c${x.i + 1}" style="${kVars(topicClass(x.t))}"><b>${esc(x.h)}</b><small>${esc(x.t.titolo)}, capitolo ${x.i + 1}</small><span>${at >= 0 ? cut(x.tx, at, n.length) : esc(x.tx.slice(0, 120)) + "…"}</span></a>`; }).join("")}</section>`;
+        const sl = $(".s-sl", res); if (sl) sl.insertAdjacentHTML("beforebegin", h); else res.insertAdjacentHTML("beforeend", h);
+      });
       const gw = GLO.filter(x => x.n.includes(norm(n)) || x.nb.includes(norm(n))).length;
       if (gw) res.insertAdjacentHTML("beforeend", `<a class="btn ghost full" style="margin-top:16px" href="#/glossario/tutte/${encodeURIComponent(inp.value.trim())}">${I.book} ${gw} ${gw === 1 ? "parola" : "parole"} nel glossario</a>`);
       reveal();
@@ -530,11 +540,12 @@
     mem._pref.last = t.id; save();
     tab = tab || "studia";
     const g = G[t.id];
-        if (t.evidenza) return pageMetodo(t);
+        if (t.evidenza) { pageMetodo(t, game || (tab === "manuale" ? "c1" : "")); return; }
     const hasLez = !!L[t.id];
     if (hasLez && tab === "studia") tab = "lezione";
     const tabs = [
       hasLez ? ["lezione", "Lezione", I.slides] : ["studia", "Studia", I.book],
+      MN[t.id] ? ["manuale", "Manuale", I.read] : null,
       LAB[t.id] ? ["lab", "Laboratorio", I.lab] : null,
       S[t.id] ? ["schemi", "Schemi", I.map] : null,
       g ? ["ripassa", "Ripassa", I.cards] : null,
@@ -546,13 +557,13 @@
       ${inGame ? "" : `<section class="band"><div class="wrap">
         <a class="crumb" href="${k ? `#/classe/${k}` : "#/classi"}">${I.back}${k ? PLC[k] : "Classi"}</a>
         <div class="row">
-          <div><h1>${esc(t.titolo)}<em>${esc(t.sottotitolo || "")}</em></h1>${t.classi.length > 1 ? `<p class="also">${esc(classLabel(t.classi))}</p>` : ""}</div>
+          <div><h1>${esc(t.titolo)}<em>${esc(t.sottotitolo || "")}</em></h1>${t.classi.length > 1 ? `<p class="also">${esc(classLabel(t.classi))}</p>` : ""}${MN[t.id] && tab === "lezione" ? `<p class="dg"><b>Domanda guida:</b> ${esc(MN[t.id].q)}</p>` : ""}</div>
           ${g ? ring(topicStars(t.id), MAXT, "stelle") : ""}
         </div>
         ${pathHtml(t, curStep(tab, game))}
       </div></section>`}
       <div class="seg-wrap" ${inGame ? 'style="margin-top:0"' : ""}><div class="wrap">
-        <nav class="seg${tabs.length > 3 ? " four" : ""}${tabs.length > 4 ? " five" : ""}" aria-label="Sezioni">${tabs.map(([key, l, ic]) => `<a href="#/argomento/${t.id}/${key}" class="tb-${key}${tab === key ? " on" : ""}">${ic}<span>${key === "lab" ? '<i class="lg">Laboratorio</i><i class="sh">Lab</i>' : l}</span></a>`).join("")}</nav>
+        <nav class="seg${tabs.length > 3 ? " four" : ""}${tabs.length > 4 ? " five" : ""}${tabs.length > 5 ? " six" : ""}" aria-label="Sezioni">${tabs.map(([key, l, ic]) => `<a href="#/argomento/${t.id}/${key}" class="tb-${key}${tab === key ? " on" : ""}">${ic}<span>${key === "lab" ? '<i class="lg">Laboratorio</i><i class="sh">Lab</i>' : l}</span></a>`).join("")}</nav>
       </div></div>
       <section class="wrap"><div id="tabBody" class="tbody tbody-${tab}"></div></section>${inGame ? "" : nearHtml(t, k)}`;
     animateRing();
@@ -560,6 +571,7 @@
 
     const body = $("#tabBody");
     if (tab === "domande" && D[t.id]) return tabDomande(body, t);
+    if (tab === "manuale" && MN[t.id]) return tabManuale(body, t, game);
     if (tab === "stampa") { location.replace(`#/stampa/${t.id}`); return; }
     if (tab === "ripassa" && g) return gameFlash(body, t);
     if (tab === "gioca" && g) {
@@ -1014,7 +1026,7 @@
       ${apfSection(t)}
       ${vids.length ? `<section class="lez-vid rv"><h3 class="lez-h">Guarda e ascolta:</h3><div class="vid-grid">${vids.map(([x, i]) => videoHtml(x, i)).join("")}</div></section>` : ""}
       <div class="two" style="margin-top:18px">
-        <div class="col"><div class="card rv"><h3>Obiettivi della lezione:</h3><ol class="goals">${(t.obiettivi || []).map(o => `<li>${esc(o)}</li>`).join("")}</ol></div>
+        <div class="col"><div class="card rv obs"><h3>Lo so spiegare?</h3><p class="muted">Tocca una volta se lo sai quasi, due volte se lo sai spiegare a un compagno.</p><ul class="ob">${(t.obiettivi || []).map((o, i) => `<li><button type="button" data-ob="${i}"><i aria-hidden="true"></i><span>${esc(o)}</span></button></li>`).join("")}</ul><p class="ob-n" aria-live="polite"></p></div>
           ${docs.length ? `<div class="card rv" style="--i:1"><h3>Dispense e approfondimenti:</h3>${docs.map(([x, i]) => matButton(x, i)).join("")}</div>` : ""}</div>
         <div class="col">
           ${LAB[t.id] ? `<div class="card lab-cta rv"><h3>Ora sperimenta:</h3><p>Esperienze pratiche, strumenti per misurarti${(LAB[t.id] || []).some(x => x.t === "3d") ? " e modelli 3D" : ""}.</p><a class="btn white full" href="#/argomento/${t.id}/lab">${I.lab} Vai al laboratorio</a></div>` : ""}
@@ -1022,6 +1034,7 @@
         </div>
       </div>`;
     $$("[data-m]", body).forEach(b => b.addEventListener("click", () => { const x = m[Number(b.dataset.m)]; openViewer(x); if (["yt", "video", "audio"].includes(x.tipo)) markStep(t.id, "video"); }));
+    bindGoals(body, t);
     const at = /^s\d+$/.test(sub || "") ? Math.min(L[t.id].slides.length, Number(sub.slice(1))) : 0;
     if (at) mem._pref["lez-" + t.id] = at - 1;
     bindDeck(body, t);
@@ -1044,6 +1057,17 @@
     if (mem._pref.mode === "read") setMode("read");
   }
 
+  function bindGoals(body, t) {
+    const L3 = ["da studiare", "lo so quasi", "lo so spiegare"], bs = $$("[data-ob]", body); if (!bs.length) return;
+    mem._ob = mem._ob || {}; const st = mem._ob[t.id] = mem._ob[t.id] || {};
+    const paint = () => {
+      bs.forEach(b => { const v = st[b.dataset.ob] || 0; b.dataset.v = v; b.setAttribute("aria-label", `${t.obiettivi[b.dataset.ob]}: ${L3[v]}`); });
+      const ok = bs.filter(b => b.dataset.v === "2").length;
+      $(".ob-n", body).textContent = ok === bs.length ? "Sai spiegare tutto: prova la simulazione di verifica." : `Sai spiegare ${ok} punti su ${bs.length}.`;
+    };
+    bs.forEach(b => b.onclick = () => { st[b.dataset.ob] = ((st[b.dataset.ob] || 0) + 1) % 3; save(); vib(8); sfx("tap"); paint(); });
+    paint();
+  }
   function tabLab(body, t) {
     if (window.renderLab) window.renderLab(body, t, LAB[t.id], apfSection(t));
     $$(".lab-card", body).forEach((c, i) => c.classList.add("lc" + (i % 6 + 1)));
@@ -1058,13 +1082,15 @@
     const ve = G[t.id] ? `<a class="stile st-ver rv" href="#/piano/${t.id}" style="--i:2"><span class="stile-ic">${I.cal}</span><span class="stile-tx"><b>Verifica in arrivo?</b><span>Piano di studio giorno per giorno e simulazione con il voto</span></span>${I.arr}</a>` : "";
     const gl = gloOf(t.id).length ? `<a class="stile st-glo rv" href="#/glossario/${t.id}"><span class="stile-ic">${I.book}</span><span class="stile-tx"><b>Parole chiave</b><span>${gloOf(t.id).length} termini da sapere definire</span></span>${I.arr}</a>` : "";
     const it = D[t.id] ? `<a class="stile st-int rv" href="#/interrogazione/${t.id}" style="--i:1"><span class="stile-ic">${I.mic}</span><span class="stile-tx"><b>Interrogazione</b><span>Esponi a voce e confronta con la risposta modello</span></span>${I.arr}</a>` : "";
-    return sc || gi ? `<div class="stiles">${sc}${gi}</div>${gl || it ? `<div class="stiles">${gl}${it}</div>` : ""}${ve ? `<div class="stiles one">${ve}</div>` : ""}` : "";
+    const mn = MN[t.id] ? `<a class="stile st-man" href="#/argomento/${t.id}/manuale"><span class="stile-ic">${I.read}</span><span class="stile-tx"><b>Mini manuale</b><span>${MN[t.id].c.length} capitoli con esempi e domande · ${manMin(t.id)} minuti</span></span>${I.arr}</a>` : "";
+    return sc || gi ? `${mn ? `<div class="stiles one">${mn}</div>` : ""}<div class="stiles">${sc}${gi}</div>${gl || it ? `<div class="stiles">${gl}${it}</div>` : ""}${ve ? `<div class="stiles one">${ve}</div>` : ""}` : "";
   }
   function pathSteps(t) {
     const m = t.materiali || [], out = [];
     const vi = m.findIndex(x => ["yt", "video", "audio"].includes(x.tipo));
     if (vi >= 0) out.push({ k: "video", s: "Video", h: m[vi].tipo === "audio" ? "Ascolta il podcast" : "Guarda il video", min: 10, href: `#/argomento/${t.id}/lezione/video` });
     out.push(L[t.id] ? { k: "lezione", s: "Lezione", h: "Leggi la lezione", min: Math.max(10, Math.round(L[t.id].slides.length * 1.3)), href: `#/argomento/${t.id}/lezione` } : { k: "lezione", s: "Materiali", h: "Studia i materiali", min: 20, href: `#/argomento/${t.id}/studia` });
+    if (MN[t.id]) out.push({ k: "manuale", s: "Manuale", h: "Studia il mini manuale", min: manMin(t.id), href: `#/argomento/${t.id}/manuale` });
     if (S[t.id]) out.push({ k: "schema", s: "Schema", h: "Guarda lo schema", min: 5, href: `#/argomento/${t.id}/schemi` });
     if (G[t.id]) out.push({ k: "quiz", s: "Quiz", h: "Fai il quiz", min: Math.max(5, Math.ceil(G[t.id].quiz.length * .6)), href: `#/argomento/${t.id}/gioca/quiz` });
     if (D[t.id]) out.push({ k: "domanda", s: "Domanda", h: "Rispondi alla domanda aperta", min: 10, href: `#/argomento/${t.id}/domande` });
@@ -1084,10 +1110,10 @@
       if (d === n) setTimeout(() => { toast("✓", "Percorso completato!", t.titolo); sfx("win"); confetti(160); }, 500);
     }
   }
-  const curStep = (tab, game) => tab === "lezione" ? (game === "video" ? "video" : "lezione") : tab === "schemi" ? "schema" : tab === "gioca" && game === "quiz" ? "quiz" : tab === "domande" ? "domanda" : "";
+  const curStep = (tab, game) => tab === "manuale" ? "manuale" : tab === "lezione" ? (game === "video" ? "video" : "lezione") : tab === "schemi" ? "schema" : tab === "gioca" && game === "quiz" ? "quiz" : tab === "domande" ? "domanda" : "";
   function pathHtml(t, cur) {
     const st = pathSteps(t), [done] = pathCount(t), next = st.find(s => !pathDone(t.id, s.k)), tot = st.reduce((a, s) => a + s.min, 0);
-    return `<div class="path" id="path" data-id="${t.id}" data-cur="${cur || ""}">
+    return `<div class="path${st.length > 5 ? " p6" : ""}" id="path" data-id="${t.id}" data-cur="${cur || ""}">
       <div class="path-h"><b>${I.route} Il tuo percorso</b><span>${done === st.length ? "Completato" : `${done} di ${st.length} fatti, circa ${tot} minuti in tutto`}</span></div>
       <ol class="path-s">${st.map((s, i) => { const ok = pathDone(t.id, s.k); return `<li class="${ok ? "ok" : ""}${next === s ? " nx" : ""}${cur === s.k ? " cur" : ""}">
         <button class="pck" type="button" data-k="${s.k}" aria-pressed="${ok}" aria-label="${ok ? "Fatto" : "Da fare"}: ${esc(s.h)}">${ok ? I.check : i + 1}</button>
@@ -1349,7 +1375,7 @@
 
         <div class="card rv"><h3>Che cosa resta sul tuo dispositivo</h3>
           <p>Per farti ritrovare i progressi, il sito usa la memoria locale del browser (<i>localStorage</i>) e, se lo installi, la memoria dell'app per funzionare offline (<i>service worker</i>). Vi salva:</p>
-          <ul><li>stelle, livello, giochi completati, percorso degli argomenti;</li><li>preferenze: classe, testo grande, alta leggibilità, suoni;</li><li>le risposte che scrivi alle domande aperte;</li><li>le domande da rivedere nel Ripasso mirato e le date delle verifiche che inserisci;</li><li>il numero e il risultato delle interrogazioni simulate (la voce non viene registrata né inviata);</li><li>i profili del Laboratorio fitness;</li><li>una copia delle pagine del sito, per aprirle senza rete.</li></ul>
+          <ul><li>stelle, livello, giochi completati, percorso degli argomenti;</li><li>preferenze: classe, testo grande, alta leggibilità, suoni;</li><li>le risposte che scrivi alle domande aperte e nei mini manuali;</li><li>i capitoli e gli obiettivi che segni come saputi o da rivedere;</li><li>le domande da rivedere nel Ripasso mirato e le date delle verifiche che inserisci;</li><li>il numero e il risultato delle interrogazioni simulate (la voce non viene registrata né inviata);</li><li>i profili del Laboratorio fitness;</li><li>una copia delle pagine del sito, per aprirle senza rete.</li></ul>
           <p>Questi dati non lasciano il dispositivo e il gestore del sito non può vederli. Sono strumenti tecnici necessari alle funzioni che usi tu: per questo, come prevedono l'art. 122 del Codice privacy e le Linee guida del Garante sui cookie (10 giugno 2021), non serve un banner di consenso.</p>
           <button class="btn ghost" id="wipe" type="button">Cancella tutti i dati di questo sito dal dispositivo</button>
           <p class="tnote" id="wipeMsg" aria-live="polite"></p>
@@ -1370,7 +1396,7 @@
           <li><b>Ascolta la slide</b>: usa le voci del tuo browser e preferisce quelle installate sul dispositivo. Se il dispositivo offre solo voci online, il testo letto può essere elaborato dal fornitore del browser.</li>
           <li><b>Studenti minorenni</b>: il sito non raccoglie dati personali, quindi non chiede alcun consenso ai genitori.</li></ul>
           <p>Per domande: prof. Andrea Bertelli, Liceo Statale «Galileo Galilei» di Verona, attraverso i canali istituzionali della scuola.</p>
-          <p class="tnote">Ultimo aggiornamento: 14 novembre 2026.</p>
+          <p class="tnote">Ultimo aggiornamento: 24 dicembre 2026.</p>
         </div>
       </section>`;
     $("#wipe").onclick = async () => {
@@ -1384,7 +1410,7 @@
   }
 
   /* ================= Metodo di studio ================= */
-  function pageMetodo(t) {
+  function pageMetodo(t, sub) {
     setK(0);
     app.innerHTML = `
       <section class="band"><div class="wrap">
@@ -1397,7 +1423,9 @@
       </section>
       <section class="wrap section">
         <div class="card rv"><h3>Con questi due percorsi imparerai a:</h3><ol class="goals">${t.obiettivi.map(o => `<li>${esc(o)}</li>`).join("")}</ol></div>
-      </section>`;
+      </section>
+      ${MN[t.id] ? `<section class="wrap section"><div class="section-head"><h2>Mini manuale: come studiare</h2></div><div id="mnBody" class="tbody tbody-manuale"></div></section>` : ""}`;
+    if (MN[t.id]) tabManuale($("#mnBody"), t, sub);
   }
 
   /* ================= Schemi riassuntivi ================= */
@@ -1719,6 +1747,7 @@
               : all.length ? `<p class="muted" style="margin:0 0 12px">Per oggi sei a posto. Prossimo ripasso: <b style="color:#fff">${dlabel(next).toLowerCase()}</b>.</p><button class="btn ghost full" id="rpAll">Ripassa in anticipo (${all.length})</button>`
               : `<p class="muted" style="margin:0 0 12px">Qui non c'è ancora niente: gioca un quiz o prova una simulazione di verifica. Gli errori arrivano qui da soli.</p><a class="btn full" href="${lastClass ? `#/classe/${lastClass}` : "#/classi"}">Vai agli argomenti</a>`}
           </div>
+          ${(() => { const r = Object.keys(MN).filter(id => byId[id]).flatMap(id => manSt(id).bad.map(i => [id, i])); return r.length ? `<div class="card"><h3>Capitoli da rivedere:</h3><div class="rp-top">${r.slice(0, 8).map(([id, i]) => `<a href="#/argomento/${id}/manuale/c${i + 1}"><span>${esc(MN[id].c[i])}<small>${esc(byId[id].titolo)}</small></span>${I.arr}</a>`).join("")}</div><p class="note">Sono le domande dei mini manuali a cui hai risposto «Da rivedere».</p></div>` : ""; })()}
           ${all.length ? `<div class="card rv"><h3>Dove sbagli di più:</h3><div class="rp-top">${Object.entries(byT).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([id, n]) => `<a href="#/argomento/${id}"><span>${esc(byId[id].titolo)}</span><b>${n}</b></a>`).join("")}</div><p class="note">Tocca un argomento per riguardare lezione e schemi prima di riprovare.</p></div>` : ""}
         </div>
         <div class="col">
@@ -1866,6 +1895,7 @@
   function planTasks(t) {
     const out = [], id = t.id, a = `#/argomento/${id}`;
     out.push({ h: L[id] ? "Studia la lezione" : "Studia i materiali", s: "Leggi una volta, poi chiudi e ripeti a voce i punti chiave.", href: a + (L[id] ? "/lezione" : "/studia"), done: pathDone(id, "lezione") });
+    if (MN[id]) out.push({ h: "Studia il mini manuale", s: "Un capitolo alla volta: rispondi alla domanda prima di guardare la soluzione.", href: a + "/manuale", done: pathDone(id, "manuale") });
     if (S[id]) out.push({ h: "Ripassa con gli schemi", s: "Copri lo schema e prova a rifarlo sul quaderno.", href: a + "/schemi", done: pathDone(id, "schema") });
     if (G[id]) out.push({ h: "Flashcard", s: "Rispondi a voce prima di girare la carta.", href: a + "/ripassa", done: getBest(id, "flash") > 0 });
     if (G[id]) out.push({ h: "Quiz e giochi", s: "Leggi sempre la spiegazione, anche quando indovini.", href: a + "/gioca", done: getBest(id, "quiz") > 0 });
@@ -2101,13 +2131,181 @@
       box.innerHTML = `<div class="card int-end">
         <div class="rp-num"><b>${pct}%</b><span>dei punti chiave · ${n} su ${tot}</span></div>
         <p class="int-msg">${msg}</p>
-        <div class="int-res">${res.map(x => { const ok = x.n / x.tot >= .75, mid = x.n / x.tot >= .5; return `<div class="int-r ${ok ? "ok" : mid ? "mid" : "no"}"><b>${x.n}/${x.tot}</b><span>${esc(x.q)}<small>${esc(byId[x.id].titolo)} · hai parlato ${Math.floor(x.s / 60)}:${String(x.s % 60).padStart(2, "0")}</small></span>${ok ? "" : `<a class="btn small ghost" href="#/argomento/${x.id}/lezione">Ripassa</a>`}</div>`; }).join("")}</div>
+        <div class="int-res">${res.map(x => { const ok = x.n / x.tot >= .75, mid = x.n / x.tot >= .5; return `<div class="int-r ${ok ? "ok" : mid ? "mid" : "no"}"><b>${x.n}/${x.tot}</b><span>${esc(x.q)}<small>${esc(byId[x.id].titolo)} · hai parlato ${Math.floor(x.s / 60)}:${String(x.s % 60).padStart(2, "0")}</small></span>${ok ? "" : `<a class="btn small ghost" href="#/argomento/${x.id}/${MN[x.id] ? "manuale" : "lezione"}">Ripassa</a>`}</div>`; }).join("")}</div>
         <div class="cta-row" style="justify-content:center"><button class="btn grad" id="iAgain">${I.mic} Altre tre domande</button><a class="btn ghost" href="${tid ? `#/argomento/${tid}/domande` : "#/"}">${tid ? "Torna alle domande" : "Torna alla home"}</a></div>
       </div>`;
       $("#iAgain").onclick = () => { const qs = pool(); sfx("go"); ask(qs, 0, []); window.scrollTo(0, 0); };
       window.scrollTo(0, 0);
     };
     setup();
+  }
+
+  /* ================= Mini manuali (testi in data/manuali/*.md, caricati solo quando servono) ================= */
+  const MN = window.MANUALI || {};
+  const manMem = id => { mem._man = mem._man || {}; const m = mem._man[id] = mem._man[id] || {}; m.s = m.s || {}; return m; };
+  const manSt = id => { const n = MN[id].c.length, st = (mem._man && mem._man[id] && mem._man[id].s) || {}, k = Object.keys(st).filter(i => i < n); return { n, done: k.length, bad: k.filter(i => st[i] === 0).map(Number) }; };
+  const manMin = id => Math.max(5, Math.round(MN[id].w / 170));
+  const manCache = {};
+  function parseMan(src) {
+    const M = { prima: [], cap: [], errori: [], collega: [], voce: [], fonti: [] }; let sez = "", cur = null, li = null;
+    src.split(/\r?\n/).forEach(l => {
+      l = l.trim(); if (!l) { li = null; return; }
+      let m;
+      if ((m = l.match(/^## (\w+)$/))) { sez = m[1]; cur = null; return; }
+      if (sez) {
+        if (sez === "errori") M.errori.push(l.split(" => ")); else if (sez === "collega") { const i = l.indexOf(":"); M.collega.push([l.slice(0, i), l.slice(i + 1).trim()]); } else if (M[sez]) M[sez].push(l);
+        return;
+      }
+      if ((m = l.match(/^# (.+)$/))) { cur = { h: m[1], b: [], q: "", a: "" }; M.cap.push(cur); li = null; return; }
+      if (!cur) { if ((m = l.match(/^(\w+): (.+)$/))) M[m[1]] = m[1] === "prima" ? m[2].split(", ") : m[2]; return; }
+      if ((m = l.match(/^\? (.+?) \|\| (.+)$/))) { cur.q = m[1]; cur.a = m[2]; return; }
+      if ((m = l.match(/^\[fig (\S+)\] ?(.*)$/))) { cur.b.push({ t: "fig", k: m[1], c: m[2] }); li = null; return; }
+      if ((m = l.match(/^\[(esempio|sport|attenzione|formula)\] (.+?) \| (.+)$/))) { cur.b.push({ t: m[1], h: m[2], p: m[3] }); li = null; return; }
+      if ((m = l.match(/^(- |\d+\. )(.+)$/))) { const t = m[1] === "- " ? "ul" : "ol"; if (!li || li.t !== t) { li = { t, i: [] }; cur.b.push(li); } li.i.push(m[2]); return; }
+      li = null; cur.b.push({ t: "p", p: l });
+    });
+    return M;
+  }
+  const loadMan = id => manCache[id] || (manCache[id] = fetch(`data/manuali/${id}.md`).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }).then(parseMan).catch(e => { delete manCache[id]; throw e; }));
+  const inl = x => esc(x).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*(.+?)\*/g, "<em>$1</em>");
+  const plain = x => x.replace(/\*+/g, "");
+  const capT = h => esc(h) + (/[?!:]$|: /.test(h) ? "" : ":");
+  const BOX = { esempio: "Esempio", sport: "Nello sport", attenzione: "Attenzione" };
+  function manBlock(b) {
+    if (b.t === "p") return `<p>${inl(b.p)}</p>`;
+    if (b.t === "ul" || b.t === "ol") return `<${b.t}>${b.i.map(x => `<li>${inl(x)}</li>`).join("")}</${b.t}>`;
+    if (b.t === "fig") { const v = (window.ILL || {})[b.k]; return v ? `<figure class="mn-fig"><div role="img" aria-label="${esc(plain(b.c))}">${v}</div>${b.c ? `<figcaption>${inl(b.c)}</figcaption>` : ""}</figure>` : ""; }
+    if (b.t === "formula") return `<div class="mn-fo"><b>${inl(b.h)}</b><span>${inl(b.p)}</span></div>`;
+    return `<div class="mn-box bx-${b.t}"><b><i>${BOX[b.t]}</i> ${inl(b.h)}</b><p>${inl(b.p)}</p></div>`;
+  }
+  const manText = c => [c.h].concat(c.b.flatMap(b => b.t === "p" ? [b.p] : b.i ? b.i : b.t === "fig" ? [] : [b.h + ".", b.p])).map(plain);
+  const voceIt = () => { const vs = (speechSynthesis.getVoices() || []).filter(v => /^it/i.test(v.lang)); return vs.find(v => v.localService) || vs[0]; };
+  /* legge ad alta voce un capitolo; un secondo tocco ferma */
+  function bindSay(btn, parts) {
+    if (!btn) return;
+    if (!("speechSynthesis" in window) || !window.SpeechSynthesisUtterance) { btn.hidden = true; return; }
+    const set = on => { btn.setAttribute("aria-pressed", String(on)); btn.innerHTML = on ? `${I.stop}<span>Ferma</span>` : `${I.ear}<span>Ascolta</span>`; };
+    btn.onclick = () => {
+      const on = btn.getAttribute("aria-pressed") === "true";
+      $$(".mn-say[aria-pressed=true]").forEach(b => b._stop && b._stop());
+      if (on) return;
+      let live = true, i = 0; set(true); vib(10); speechSynthesis.cancel();
+      btn._stop = () => { live = false; speechSynthesis.cancel(); set(false); };
+      const next = () => {
+        if (!live) return; if (i >= parts.length) return btn._stop();
+        const u = new SpeechSynthesisUtterance(parts[i++]); u.lang = "it-IT"; u.rate = .96; const v = voceIt(); if (v) u.voice = v;
+        u.onend = () => setTimeout(next, 140); u.onerror = e => { if (e.error !== "interrupted" && e.error !== "canceled") setTimeout(next, 140); };
+        speechSynthesis.speak(u);
+      };
+      next();
+    };
+    set(false);
+  }
+  const manIcon = (st, i) => st[i] === 1 ? I.check : st[i] === 0 ? I.flip : i + 1;
+  function tabManuale(body, t, sub) {
+    const id = t.id, mm = manMem(id);
+    body.innerHTML = `<p class="mn-wait" role="status">Apro il manuale…</p>`;
+    loadMan(id).then(M => { if (body.isConnected) draw(M); }).catch(() => { if (body.isConnected) body.innerHTML = `<div class="empty">Non riesco ad aprire il manuale. Controlla la connessione e riprova.<br><button class="btn small" style="margin-top:14px" type="button" onclick="location.reload()">Riprova</button></div>`; });
+    function draw(M) {
+      const n = M.cap.length, link = k => `#/argomento/${k}${MN[k] ? "/manuale" : ""}`;
+      body.innerHTML = `<div class="mn">
+        <nav class="mn-idx" aria-label="Capitoli del manuale"><b class="mn-ih">Capitoli</b><ol>${M.cap.map((c, i) => `<li><button type="button" data-c="${i}"><span class="mn-i"></span>${esc(c.h)}</button></li>`).join("")}<li><button type="button" data-c="fine"><span class="mn-i">${I.target}</span>Per l'interrogazione</button></li></ol>
+          <a class="btn small ghost" href="#/stampa/${id}/manuale">${I.print} Stampa o PDF</a></nav>
+        <article class="mn-sheet">
+          <header class="mn-q"><p class="mn-l">Domanda guida</p><h2>${esc(M.domanda)}</h2><p>${inl(M.perche)}</p>
+            <label for="mnA">Prima di leggere, scrivi la tua idea. Alla fine la confronterai.</label>
+            <textarea id="mnA" rows="2" placeholder="Secondo me…">${esc(mm.a || "")}</textarea>
+            ${M.prima.length ? `<p class="mn-pre">Ti aiuta sapere già: ${M.prima.map(k => `<a href="${link(k)}">${esc(byId[k].titolo)}</a>`).join(", ")}.</p>` : ""}</header>
+          ${M.cap.map((c, i) => `<section class="mn-c" id="mnc${i}"><div class="mn-h"><h3>${capT(c.h)}</h3><button class="mn-say" type="button"></button></div>
+            ${c.b.map(manBlock).join("")}
+            <div class="mn-stop" data-i="${i}"><b>Fermati e rispondi</b><p>${inl(c.q)}</p>
+              <button class="btn small mn-show" type="button" aria-expanded="false">Mostra la risposta</button>
+              <div class="mn-ans" hidden><p>${inl(c.a)}</p><div class="mn-rate" role="group" aria-label="Com'è andata?"><button type="button" data-v="1">${I.check} La sapevo</button><button type="button" data-v="0">${I.flip} Da rivedere</button></div></div></div></section>`).join("")}
+          <section class="mn-c mn-end" id="mncfine"><div class="mn-h"><h3>Gli errori più comuni:</h3></div>
+            <dl class="mn-err">${M.errori.map(([a, b]) => `<div><dt>«${inl(a.replace(/\.$/, ""))}»</dt><dd>${inl(b)}</dd></div>`).join("")}</dl>
+            <div class="mn-h"><h3>Spiegalo in un minuto:</h3></div>
+            <p>Chiudi gli occhi e prova a esporre tutto l'argomento a voce, come all'interrogazione. Poi confronta con questo esempio.</p>
+            <details class="mn-voce"><summary>Leggi l'esempio</summary>${M.voce.map(x => `<p>${inl(x)}</p>`).join("")}<button class="mn-say" type="button"></button></details>
+            <div class="mn-h"><h3>Torna alla domanda guida:</h3></div>
+            <p class="mn-dg">${esc(M.domanda)}</p>
+            <p class="mn-was"${mm.a ? "" : " hidden"}>All'inizio avevi scritto: <em id="mnWas">${esc(mm.a || "")}</em></p>
+            <label for="mnB">E adesso, come risponderesti?</label>
+            <textarea id="mnB" rows="4" placeholder="Ora penso che…">${esc(mm.b || "")}</textarea>
+            <button class="btn small mn-conf" type="button" aria-expanded="false">Confronta con una risposta</button>
+            <p class="mn-ris" hidden>${inl(M.risposta)}</p>
+            <div class="mn-h"><h3>Collega:</h3></div>
+            <ul class="mn-col">${M.collega.filter(([k]) => byId[k]).map(([k, x]) => `<li><a href="${link(k)}">${esc(byId[k].titolo)}</a>: ${inl(x)}</li>`).join("")}</ul>
+            <div class="mn-h"><h3>Per approfondire:</h3></div>
+            <ul class="mn-fon">${M.fonti.map(x => `<li>${inl(x)}</li>`).join("")}</ul></section>
+        </article></div>
+        <div class="mn-next" id="mnNext" aria-live="polite"></div>`;
+      const go = i => { const el = $("#mnc" + i, body); if (el) el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }); };
+      const upd = () => {
+        const s = manSt(id);
+        $$(".mn-idx [data-c]", body).forEach(b => { const i = b.dataset.c; if (i === "fine") return; $(".mn-i", b).innerHTML = manIcon(mm.s, +i); b.className = mm.s[i] === 1 ? "ok" : mm.s[i] === 0 ? "bad" : ""; b.setAttribute("aria-label", M.cap[i].h + (mm.s[i] === 1 ? ", lo sai" : mm.s[i] === 0 ? ", da rivedere" : "")); });
+        $("#mnNext", body).innerHTML = `<div><b>${s.done < n ? `Capitoli controllati: ${s.done} di ${n}` : s.bad.length ? `Hai finito. Da rivedere: ${s.bad.length} ${s.bad.length === 1 ? "capitolo" : "capitoli"}` : "Hai finito e sapevi tutte le risposte"}</b>
+          <span>${s.done < n ? "Rispondi alla domanda in fondo a ogni capitolo: è lì che si impara davvero." : s.bad.length ? "Rileggili domani, non subito: ricordare dopo una notte vale di più." : "Rifallo tra tre giorni per essere sicuro che resti."}</span></div>
+          <div class="cta-row">${s.bad.slice(0, 3).map(i => `<button class="btn small ghost" type="button" data-c="${i}">${I.flip} ${esc(M.cap[i].h)}</button>`).join("")}${t.evidenza ? "" : `<a class="btn small white" href="#/argomento/${id}/schemi">${I.map} Passa agli schemi</a><a class="btn small ghost" href="#/argomento/${id}/gioca/quiz">${I.quiz} Fai il quiz</a>`}</div>`;
+        $$("[data-c]", body).forEach(b => { b.onclick = () => { sfx("tap"); go(b.dataset.c); }; });
+      };
+      $$(".mn-stop", body).forEach(el => {
+        const i = +el.dataset.i, ans = $(".mn-ans", el), bt = $(".mn-show", el);
+        const mark = () => $$("[data-v]", el).forEach(b => b.setAttribute("aria-pressed", String(mm.s[i] === +b.dataset.v)));
+        const open = () => { ans.hidden = false; bt.hidden = true; mark(); };
+        bt.onclick = () => { open(); sfx("flip"); const f = $("[data-v]", el); if (f) f.focus({ preventScroll: true }); };
+        $$("[data-v]", el).forEach(b => b.onclick = () => { mm.s[i] = +b.dataset.v; mm.d = today(); save(); mark(); vib(10); sfx(b.dataset.v === "1" ? "ok" : "tap"); upd(); if (manSt(id).done === n) markStep(id, "manuale"); });
+        if (mm.s[i] != null) mark();
+      });
+      $("#mnA", body).oninput = e => { mm.a = e.target.value; save(); $("#mnWas", body).textContent = mm.a; $(".mn-was", body).hidden = !mm.a.trim(); };
+      $("#mnB", body).oninput = e => { mm.b = e.target.value; save(); };
+      $(".mn-conf", body).onclick = e => { $(".mn-ris", body).hidden = false; e.currentTarget.hidden = true; sfx("flip"); };
+      $$(".mn-c", body).forEach((c, i) => { if (M.cap[i]) bindSay($(".mn-say", c), manText(M.cap[i])); });
+      bindSay($(".mn-voce .mn-say", body), M.voce.flatMap(x => x.split(/(?<=\.) /)).map(plain));
+      const hush = () => $$(".mn-say[aria-pressed=true]", body).forEach(b => b._stop()); stopOnLeave(hush);
+      if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const k = e.target.id.slice(3); $$(".mn-idx [data-c]", body).forEach(b => b.toggleAttribute("aria-current", b.dataset.c === k)); if (k !== "fine") { mm.p = +k; save(); } }), { rootMargin: "-30% 0px -60%" });
+        $$(".mn-c", body).forEach(c => io.observe(c)); stopOnLeave(() => io.disconnect());
+      }
+      upd();
+      const m = /^c(\d+)$/.exec(sub || ""); if (m) setTimeout(() => { const el = $("#mnc" + (m[1] - 1), body); if (el) el.scrollIntoView({ block: "start" }); }, 80);
+    }
+  }
+  /* scaffale: tutti i mini manuali, classe per classe */
+  const manRow = id => { const s = manSt(id), t = byId[id]; return `<a class="mn-row${s.done === s.n ? " ok" : ""}" href="#/argomento/${id}/manuale${s.done && s.done < s.n ? "/c" + (((mem._man[id] || {}).p || 0) + 1) : ""}"><span><b>${esc(t.titolo)}</b><span>${esc(MN[id].q)}</span></span><small>${s.done === s.n ? (s.bad.length ? `${s.bad.length} da rivedere` : "Completato") : s.done ? `${s.done} di ${s.n} capitoli` : `${manMin(id)} min`}</small></a>`; };
+  function pageManuali(c) {
+    c = Number(c); setK(C[c] ? c : 0);
+    const cl = C[c] ? [c] : [1, 2, 3, 4, 5], met = "metodo-di-studio";
+    app.innerHTML = `
+      <section class="band"><div class="wrap"><a class="crumb" href="${C[c] ? `#/classe/${c}` : "#/"}">${I.back}${C[c] ? PLC[c] : "Home"}</a>
+        <h1>Mini manuali${C[c] ? ` delle ${PL[c]}` : ""}<em>Per studiare a casa: spiegazioni, esempi svolti, errori comuni e domande di controllo</em></h1></div></section>
+      <section class="wrap section mn-lib">
+        ${MN[met] ? `<div class="mn-shelf"><div class="mn-sh"><h2>Comincia da qui</h2></div>${manRow(met)}</div>` : ""}
+        ${cl.map(k => `<div class="mn-shelf" style="${kVars(k)}"><div class="mn-sh"><h2>${C[c] ? "I manuali del programma" : `Classi ${PL[k]}`}</h2><a class="btn small ghost" href="docs/mini-manuali-${PL[k]}.pdf" target="_blank" rel="noopener">${I.doc} Tutti in PDF</a></div>${C[k].temi.filter(id => MN[id]).map(manRow).join("")}</div>`).join("")}
+        ${C[c] ? `<a class="btn ghost full" href="#/manuali">Vedi i manuali di tutte le classi</a>` : ""}
+      </section>`;
+  }
+  const manBanner = () => { const ids = Object.keys(MN); if (!ids.length) return ""; const c = lastClass; return `<a class="mn-ban" href="#/manuali${c ? "/" + c : ""}"><span class="mn-bi">${I.read}</span><span><b>Mini manuali di studio</b><span>${c ? `${C[c].temi.filter(id => MN[id]).length} per le ${PL[c]}: ` : ""}spiegazioni complete, esempi svolti, errori comuni e domande per controllare se hai capito.</span></span>${I.arr}</a>`; };
+
+  /* versione da stampare: le risposte sono in fondo, così ci si può mettere alla prova sulla carta */
+  function manPrint(t, M) {
+    return `<section class="mp"><header class="sh-h"><p>Scienze motorie e sportive · Mini manuale · ${esc(classLabel(t.classi))} · Prof. Andrea Bertelli · Liceo Galilei Verona</p><h1>${esc(t.titolo)}</h1></header>
+      <div class="sh-box"><h2>${esc(M.domanda)}</h2><p>${inl(M.perche)}</p></div>
+      ${M.cap.map((c, i) => `<section class="mp-c"><h2>${i + 1}. ${capT(c.h)}</h2>${c.b.map(manBlock).join("")}<p class="mp-q"><b>Fermati e rispondi.</b> ${inl(c.q)}</p></section>`).join("")}
+      <section class="mp-c"><h2>Gli errori più comuni:</h2><table><thead><tr><th>Si sente dire</th><th>In realtà</th></tr></thead><tbody>${M.errori.map(([a, b]) => `<tr><td>${inl(a)}</td><td>${inl(b)}</td></tr>`).join("")}</tbody></table></section>
+      <section class="mp-c"><h2>Spiegalo in un minuto:</h2>${M.voce.map(x => `<p>${inl(x)}</p>`).join("")}</section>
+      <section class="mp-c mp-r"><h2>Risposte:</h2><p><b>Domanda guida.</b> ${inl(M.risposta)}</p><ol>${M.cap.map(c => `<li>${inl(c.a)}</li>`).join("")}</ol></section>
+      <section class="mp-c sh-fonti"><h2>Per approfondire:</h2><ul>${M.fonti.map(x => `<li>${inl(x)}</li>`).join("")}</ul></section></section>`;
+  }
+  function pageStampaMan(ids, tit, back) {
+    app.innerHTML = `<section class="wrap pr-bar noprint"><a class="crumb" href="${back}">${I.back}Torna indietro</a>
+        <div class="pr-row"><button class="btn" id="prBtn" type="button">${I.print} Stampa o salva in PDF</button><p class="note">Nella finestra di stampa scegli <b>Salva come PDF</b> per tenerlo sul telefono o sul computer.</p></div></section>
+      <article class="sheet mp-s"><p class="mn-wait">Preparo le pagine…</p></article>`;
+    $("#prBtn").onclick = () => window.print();
+    Promise.all(ids.map(loadMan)).then(Ms => {
+      const el = $(".mp-s"); if (!el) return;
+      el.innerHTML = (tit ? `<section class="mp-cov"><img src="assets/logo-galilei.jpg" alt="Liceo Galilei Verona"><h1>${esc(tit)}</h1><p>Mini manuali di Scienze motorie e sportive</p><ol>${ids.map((id, i) => `<li><b>${esc(byId[id].titolo)}</b><span>${esc(Ms[i].domanda)}</span></li>`).join("")}</ol><p class="mp-by">Prof. Andrea Bertelli, Liceo Statale «Galileo Galilei», Verona</p></section>` : "") + ids.map((id, i) => manPrint(byId[id], Ms[i])).join("") + `<footer class="sh-foot">Studiare Scienze Motorie e Sportive · studiarescienzemotorie.vercel.app</footer>`;
+      el.dataset.ready = "1";
+    }).catch(() => { const el = $(".mp-s"); if (el) el.innerHTML = "<p>Non riesco a caricare i manuali. Controlla la connessione e riprova.</p>"; });
   }
 
   /* ================= Router ================= */
@@ -2128,13 +2326,14 @@
     else if (a === "orale") { pageOrale(b); navKey = "classi"; }
     else if (a === "fitness" && window.pageFitness) { setK(0); window.pageFitness(app); navKey = ""; if (b === "vo2") setTimeout(() => { const v = $(".fit-vo2"); if (v) { v.classList.add("in"); v.scrollIntoView({ behavior: "smooth", block: "start" }); } }, 150); }
     else if (a === "privacy") { pagePrivacy(); navKey = ""; }
-    else if (a === "stampa") { pageStampa(b); navKey = "classi"; }
+    else if (a === "stampa") { const cs = /^classe-([1-5])$/.exec(b || ""); if (cs) { setK(+cs[1]); pageStampaMan(C[cs[1]].temi.filter(id => MN[id]), "Classi " + PL[cs[1]], "#/manuali/" + cs[1]); } else if (c === "manuale" && MN[b] && byId[b]) { setK(topicClass(byId[b])); pageStampaMan([b], "", `#/argomento/${b}/manuale`); } else pageStampa(b); navKey = "classi"; }
+    else if (a === "manuali") { pageManuali(b); navKey = "classi"; }
     else if (a === "ripasso") { pageRipasso(); navKey = ""; }
     else if (a === "piano") { pagePiano(b); navKey = ""; }
     else if (a === "glossario") { pageGlossario(b, c); navKey = ""; }
     else if (a === "interrogazione") { pageInterrogazione(b); navKey = ""; }
     else pageHome();
-    const cl = a === "classe" ? Number(b) : (a === "argomento" || a === "stampa") && byId[b] ? topicClass(byId[b]) : a === "orale" ? 5 : 0;
+    const cl = a === "classe" || a === "manuali" ? Number(b) : (a === "argomento" || a === "stampa") && byId[b] ? topicClass(byId[b]) : a === "orale" ? 5 : 0;
     root.classList.toggle("printing", a === "stampa");
     $$(".bnav [data-nav]").forEach(x => x.classList.toggle("on", x.dataset.nav === navKey));
     if (window.syncOpts) window.syncOpts();

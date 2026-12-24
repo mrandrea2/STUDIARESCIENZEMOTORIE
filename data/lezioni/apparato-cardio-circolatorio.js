@@ -15,7 +15,7 @@ LEZIONI["apparato-cardio-circolatorio"] = {
 
     { t: "steps", kicker: "Il quadro generale", title: "Un impianto idraulico in tre parti", steps: [
       { h: "La pompa", p: "Il cuore spinge il sangue con circa 70 battiti al minuto a riposo." },
-      { h: "I tubi", p: "Arterie, capillari e vene: circa 100.000 km di vasi." },
+      { h: "I tubi", p: "Arterie, capillari e vene: una rete lunga migliaia di chilometri." },
       { h: "Il liquido", p: "Circa 5 litri di sangue che portano O₂, nutrienti e calore e riportano scorie." }
     ] },
 

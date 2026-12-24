@@ -4,7 +4,7 @@
    aggiornata (e la salva); senza rete, o se la rete è troppo lenta,
    risponde con la copia salvata.
    Se cambi molti file e vuoi forzare l'aggiornamento, aumenta VERSIONE. */
-const VERSIONE = "ssm-v31";
+const VERSIONE = "ssm-v32";
 const EXTRA = ["./", "index.html", "manifest.webmanifest", "assets/favicon.svg", "assets/icon-192.png", "assets/icon-512.png", "assets/icon-maskable-512.png", "assets/icon-180.png", "assets/logo-galilei.jpg", "acrosport.html", "assets/fonts/fonts.css", "assets/fonts/archivo-latin-wdth-normal.woff2", "assets/fonts/archivo-latin-ext-wdth-normal.woff2", "assets/fonts/oswald-latin-wght-normal.woff2", "assets/fonts/source-serif-4-latin-opsz-italic.woff2", "assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2", "assets/fonts/atkinson-hyperlegible-latin-700-normal.woff2", "assets/fonts/inter-latin-wght-normal.woff2", "assets/fonts/source-serif-4-latin-opsz-normal.woff2"];
 
 self.addEventListener("install", e => {
@@ -14,7 +14,8 @@ self.addEventListener("install", e => {
     try {
       const html = await (await fetch("index.html", { cache: "no-cache" })).text();
       const found = [...html.matchAll(/(?:src|href)="([^"#:]+\.(?:js|css|jpg|png|svg|webmanifest))"/g)].map(m => m[1]);
-      files = Array.from(new Set(files.concat(found)));
+      const man = await (await fetch("data/manuali.js", { cache: "no-cache" })).text(); /* i testi dei mini manuali, per leggerli senza rete */
+      files = Array.from(new Set(files.concat(found, [...man.matchAll(/"([a-z0-9-]+)":\{"q"/g)].map(m => `data/manuali/${m[1]}.md`))));
     } catch (err) { /* offline al primo avvio: si salva quello che si può */ }
     await Promise.all(files.map(f => cache.add(new Request(f, { cache: "no-cache" })).catch(() => null)));
     self.skipWaiting();

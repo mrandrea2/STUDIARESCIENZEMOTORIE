@@ -59,7 +59,7 @@ LEZIONI["le-articolazioni"] = {
     { t: "cards", kicker: "Prevenzione", title: "Proteggere le articolazioni", bg: "blue", grid: 2, cards: [
       { h: "Riscaldamento", p: "Il liquido sinoviale diventa più fluido e la cartilagine si prepara al carico." },
       { h: "Forza muscolare", p: "Muscoli forti stabilizzano spalla, ginocchio e caviglia." },
-      { h: "Propriocezione", p: "Esercizi di equilibrio insegnano ai legamenti a reagire in fretta." },
+      { h: "Propriocezione", p: "Esercizi di equilibrio insegnano ai muscoli a reagire in fretta." },
       { h: "Mobilità", p: "Allungare ed escursioni complete mantengono l'ampiezza dei movimenti.", dark: true }
     ] },
 

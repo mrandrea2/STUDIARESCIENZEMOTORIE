@@ -32,9 +32,9 @@ LEZIONI["la-salute-dinamica"] = {
       { h: "Il dato", p: "Il rischio più basso si osserva intorno ai 24 minuti al giorno di attività moderata o vigorosa negli adulti.", dark: true }
     ] },
 
-    { t: "stats", kicker: "Le malattie non trasmissibili", title: "Il 71% delle morti nel mondo", stats: [
-      { big: "41 mln", h: "Morti ogni anno", p: "Per malattie croniche non trasmissibili (OMS).", blue: true },
-      { big: "17,9 mln", h: "Cuore e vasi", p: "Le malattie cardiovascolari sono la prima causa." },
+    { t: "stats", kicker: "Le malattie non trasmissibili", title: "Quasi tre morti su quattro nel mondo", stats: [
+      { big: "45 mln", h: "Morti ogni anno", p: "Per malattie croniche non trasmissibili: il 74% del totale (OMS, dati 2023).", blue: true },
+      { big: "20 mln", h: "Cuore e vasi", p: "Le malattie cardiovascolari sono la prima causa." },
       { big: "4 fattori", h: "Di rischio modificabili", p: "Fumo, inattività fisica, alcol e alimentazione scorretta.", dark: true }
     ] },
 

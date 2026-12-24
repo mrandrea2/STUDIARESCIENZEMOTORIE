@@ -55,14 +55,14 @@ GAMES["metodo-di-studio"] = {
 
 GAMES["la-salute-dinamica"] = {
   quiz: [
-    ["Quanta attività fisica raccomanda l'OMS a bambini e adolescenti?", ["30 minuti a settimana", "Almeno 60 minuti al giorno", "2 ore al mese", "Solo nei giorni di scuola"], 1, "Almeno 60 minuti al giorno di attività moderata-vigorosa, in media."],
-    ["Per un adulto l'OMS raccomanda almeno…", ["150 minuti a settimana di attività moderata", "20 minuti al mese", "1 ora al giorno di corsa intensa", "Nessuna attività"], 0, "150–300 minuti a settimana di attività moderata, oppure 75–150 di vigorosa."],
-    ["Secondo l'OMS la salute è…", ["Assenza di malattia", "Uno stato di completo benessere fisico, mentale e sociale", "Avere muscoli forti", "Non prendere farmaci"], 1, "La definizione del 1948 va oltre la semplice assenza di malattia."],
-    ["Quale di questi è un comportamento sedentario?", ["Andare a scuola in bici", "Stare seduti al videogioco per ore", "Fare le scale", "Giocare a pallavolo"], 1, "Lunghi periodi seduti, soprattutto davanti a schermi, sono sedentarietà."],
-    ["Come riconosci un'intensità moderata?", ["Non riesci a parlare", "Respiri più forte ma riesci a parlare", "Sei completamente a riposo", "Hai dolore muscolare"], 1, "È il test del parlato: a intensità moderata parli, ma non canti."],
+    ["Quanta attività fisica raccomanda l'OMS a bambini e adolescenti?", ["Almeno 60 minuti a settimana", "Almeno 20 minuti al giorno", "Almeno 150 minuti al giorno", "Almeno 60 minuti al giorno"], 3, "Almeno 60 minuti al giorno di attività moderata-vigorosa, in media."],
+    ["Per un adulto l'OMS raccomanda almeno…", ["60 minuti a settimana di attività moderata", "150 minuti al mese di attività vigorosa", "150 minuti a settimana di attività moderata", "30 minuti a settimana di attività vigorosa"], 2, "150–300 minuti a settimana di attività moderata, oppure 75–150 di vigorosa."],
+    ["Secondo l'OMS la salute è…", ["La semplice assenza di malattie e di dolore", "Uno stato di completo benessere fisico, mentale e sociale", "La capacità di sostenere sforzi fisici intensi e prolungati", "Uno stato fisico che dipende solo dalla genetica"], 1, "La definizione del 1948 va oltre la semplice assenza di malattia."],
+    ["Quale di questi è un comportamento sedentario?", ["Stare seduti al videogioco per ore", "Camminare lentamente per ore al museo", "Stare in piedi a cucinare per un'ora", "Fare le scale a passo tranquillo"], 0, "Lunghi periodi seduti, soprattutto davanti a schermi, sono sedentarietà."],
+    ["Come riconosci un'intensità moderata?", ["Respiri normalmente e riesci a cantare", "Respiri a fatica e dici solo poche parole", "Ti devi fermare spesso per riprendere fiato", "Respiri più forte ma riesci a parlare"], 3, "È il test del parlato: a intensità moderata parli, ma non canti."],
     ["Quante ore dovrebbe dormire un adolescente?", ["4–5 ore", "8–10 ore", "12–14 ore", "Basta riposare nel weekend"], 1, "Il sonno adeguato sostiene crescita, umore, memoria e prestazione."],
-    ["Muoversi a piedi o in bici per andare a scuola…", ["Non conta come attività fisica", "Fa bene alla salute e all'ambiente", "È pericoloso sempre", "Fa perdere tempo di studio"], 1, "Ogni movimento conta e si riducono traffico e inquinamento."],
-    ["Il rafforzamento muscolare per i ragazzi andrebbe fatto…", ["Mai prima dei 18 anni", "Almeno 3 volte a settimana", "Solo in palestra con pesi", "Una volta all'anno"], 1, "Anche giochi, salti e arrampicate rinforzano muscoli e ossa."]
+    ["Muoversi a piedi o in bici per andare a scuola…", ["Conta solo se superi i 10.000 passi", "Non conta, perché non è un allenamento", "Fa bene alla salute e all'ambiente", "È utile all'ambiente ma non alla salute"], 2, "Ogni movimento conta e si riducono traffico e inquinamento."],
+    ["Il rafforzamento muscolare per i ragazzi andrebbe fatto…", ["Al massimo una volta a settimana", "Almeno 3 volte a settimana", "Solo dopo la fine della crescita", "Tutti i giorni con carichi pesanti"], 1, "Anche giochi, salti e arrampicate rinforzano muscoli e ossa."]
   ],
   vf: [
     ["Anche pochi minuti di movimento sono meglio di niente.", true, "Il messaggio dell'OMS è: ogni movimento conta."],
@@ -102,10 +102,10 @@ GAMES["sistema-scheletrico"] = {
   quiz: [
     ["Quante ossa ha in media lo scheletro di un adulto?", ["106", "206", "306", "406"], 1, "Alla nascita sono di più: molte poi si fondono."],
     ["Quale cellula costruisce nuovo tessuto osseo?", ["Osteoclasto", "Osteoblasto", "Osteocita", "Condrocita"], 1, "Osteoblasti costruiscono, osteoclasti riassorbono, osteociti mantengono."],
-    ["Dove si producono le cellule del sangue?", ["Nel periostio", "Nel midollo osseo rosso", "Nella cartilagine", "Nei legamenti"], 1, "Questa funzione si chiama emopoiesi."],
+    ["Dove si producono le cellule del sangue?", ["Nel midollo osseo rosso", "Nel midollo osseo giallo", "Nel periostio esterno", "Nella cartilagine articolare"], 0, "Questa funzione si chiama emopoiesi."],
     ["Quante sono le vertebre cervicali?", ["5", "7", "12", "4"], 1, "7 cervicali, 12 toraciche (dorsali), 5 lombari, poi sacro e coccige."],
     ["La curva della colonna a livello dorsale si chiama…", ["Lordosi", "Cifosi", "Scoliosi", "Artrosi"], 1, "Lordosi cervicale e lombare, cifosi dorsale e sacrale."],
-    ["La scoliosi è…", ["Un'esagerazione della curva lombare", "Una deviazione laterale della colonna con rotazione delle vertebre", "Una frattura", "Una malattia del ginocchio"], 1, "Si osserva guardando la schiena da dietro o con il test di flessione in avanti."],
+    ["La scoliosi è…", ["Un aumento della curva lombare in avanti, senza rotazione", "Un aumento della curva dorsale, che porta le spalle avanti", "Uno schiacciamento dei dischi tra le vertebre lombari", "Una deviazione laterale della colonna con rotazione delle vertebre"], 3, "Si osserva guardando la schiena da dietro o con il test di flessione in avanti."],
     ["Il femore è un esempio di osso…", ["Piatto", "Corto", "Lungo", "Irregolare"], 2, "Ha una diafisi (corpo) e due epifisi (estremità)."],
     ["Qual è l'unico osso mobile del cranio?", ["Il frontale", "L'occipitale", "La mandibola", "Il temporale"], 2, "Si articola con il temporale e permette di masticare e parlare."]
   ],
@@ -147,12 +147,12 @@ GAMES["le-articolazioni"] = {
   quiz: [
     ["Le articolazioni mobili si chiamano…", ["Sinartrosi", "Anfiartrosi", "Diartrosi", "Suture"], 2, "Sono le articolazioni sinoviali, come spalla e ginocchio."],
     ["Le suture del cranio sono…", ["Diartrosi", "Sinartrosi", "Anfiartrosi", "Enartrosi"], 1, "Sono articolazioni fisse."],
-    ["Quale liquido lubrifica le articolazioni mobili?", ["Linfa", "Liquido sinoviale", "Plasma", "Bile"], 1, "È prodotto dalla membrana sinoviale e riduce l'attrito."],
+    ["Quale liquido lubrifica le articolazioni mobili?", ["Liquido pleurico", "Liquido sinoviale", "Liquido cerebrospinale", "Plasma sanguigno"], 1, "È prodotto dalla membrana sinoviale e riduce l'attrito."],
     ["I muscoli della cuffia dei rotatori stabilizzano…", ["L'anca", "Il ginocchio", "La spalla", "La caviglia"], 2, "Sovraspinato, sottospinato, piccolo rotondo e sottoscapolare."],
     ["Quali ossa formano il ginocchio?", ["Femore, tibia e rotula", "Omero, radio e ulna", "Tibia, perone e astragalo", "Femore e bacino"], 0, "Il perone non partecipa all'articolazione del ginocchio."],
     ["La prono-supinazione avviene tra…", ["Omero e scapola", "Radio e ulna", "Tibia e femore", "Femore e anca"], 1, "Il radio ruota attorno all'ulna: girare il palmo in alto o in basso."],
     ["La distorsione di caviglia più frequente avviene in…", ["Eversione", "Inversione", "Flessione dorsale", "Estensione"], 1, "Il piede si gira verso l'interno e si stirano i legamenti laterali."],
-    ["L'anca è un'enartrosi: cosa significa?", ["Permette solo flessione", "È una sfera in una cavità, con movimenti su tutti i piani", "È immobile", "È una sutura"], 1, "La testa del femore si inserisce nell'acetabolo del bacino."]
+    ["L'anca è un'enartrosi: cosa significa?", ["È una sfera in una cavità, con movimenti su tutti i piani", "È una cerniera, con movimenti di flessione ed estensione", "È un perno, con sola rotazione attorno al proprio asse", "È una superficie piatta, con piccoli scivolamenti"], 0, "La testa del femore si inserisce nell'acetabolo del bacino."]
   ],
   vf: [
     ["I menischi del ginocchio ammortizzano e stabilizzano l'articolazione.", true, "Sono due cuscinetti di fibrocartilagine: mediale e laterale."],
@@ -190,13 +190,13 @@ GAMES["le-articolazioni"] = {
 
 GAMES["sistema-muscolare"] = {
   quiz: [
-    ["Quale tessuto muscolare è striato e volontario?", ["Liscio", "Cardiaco", "Scheletrico", "Nessuno"], 2, "Il cardiaco è striato ma involontario, il liscio è involontario."],
-    ["L'unità contrattile del muscolo è…", ["Il sarcomero", "Il tendine", "L'osteone", "Il neurone"], 0, "Contiene i filamenti di actina e miosina."],
+    ["Quale tessuto muscolare è striato e volontario?", ["Cardiaco", "Scheletrico", "Liscio", "Sia cardiaco sia liscio"], 1, "Il cardiaco è striato ma involontario, il liscio è involontario."],
+    ["L'unità contrattile del muscolo è…", ["Il sarcomero", "Il sarcolemma", "La miofibrilla", "Il perimisio"], 0, "Contiene i filamenti di actina e miosina."],
     ["Quale ione avvia la contrazione nella fibra muscolare?", ["Sodio", "Calcio", "Ferro", "Potassio"], 1, "Viene liberato dal reticolo sarcoplasmatico."],
-    ["L'unità motoria è formata da…", ["Un muscolo e un tendine", "Un motoneurone e le fibre che innerva", "Due muscoli antagonisti", "Un osso e un muscolo"], 1, "Unità piccole per i movimenti fini, grandi per quelli di forza."],
-    ["Le fibre di tipo I sono…", ["Rapide e affaticabili", "Lente, ossidative e resistenti alla fatica", "Prive di mitocondri", "Presenti solo nei velocisti"], 1, "Sono le fibre rosse, tipiche degli sforzi di lunga durata."],
+    ["L'unità motoria è formata da…", ["Un muscolo e il tendine che lo collega", "Un sarcomero e i suoi filamenti", "Due muscoli che lavorano in coppia", "Un motoneurone e le fibre che innerva"], 3, "Unità piccole per i movimenti fini, grandi per quelli di forza."],
+    ["Le fibre di tipo I sono…", ["Veloci, glicolitiche e potenti", "Veloci, ossidative e intermedie", "Lente, ossidative e resistenti alla fatica", "Lente, glicolitiche e poco resistenti"], 2, "Sono le fibre rosse, tipiche degli sforzi di lunga durata."],
     ["Durante una discesa delle scale il quadricipite lavora in modo…", ["Concentrico", "Eccentrico", "Isometrico", "Passivo"], 1, "Si allunga mentre è in tensione e frena il movimento."],
-    ["Nel curl con manubrio il muscolo antagonista è…", ["Bicipite brachiale", "Tricipite brachiale", "Deltoide", "Trapezio"], 1, "Il bicipite flette il gomito (agonista), il tricipite lo estende."],
+    ["Nel curl con manubrio il muscolo antagonista è…", ["Bicipite brachiale", "Tricipite brachiale", "Brachioradiale", "Deltoide anteriore"], 1, "Il bicipite flette il gomito (agonista), il tricipite lo estende."],
     ["Secondo il principio della dimensione (Henneman) si reclutano prima…", ["Le unità motorie grandi e rapide", "Le unità motorie piccole e lente", "Tutte insieme", "A caso"], 1, "All'aumentare della forza richiesta si aggiungono le unità più grandi."]
   ],
   vf: [

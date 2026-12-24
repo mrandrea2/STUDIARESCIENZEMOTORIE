@@ -7,12 +7,12 @@ GAMES["apparato-cardio-circolatorio"] = {
   quiz: [
     ["Quale ventricolo spinge il sangue nella circolazione sistemica (grande circolo)?", ["Destro", "Sinistro", "Entrambi", "Nessuno, lo fanno gli atri"], 1, "Il ventricolo sinistro ha la parete più spessa perché pompa il sangue in tutto il corpo."],
     ["Le arterie polmonari trasportano sangue…", ["Ricco di ossigeno", "Povero di ossigeno", "Senza globuli rossi", "Solo durante lo sport"], 1, "Le arterie si definiscono per la direzione (dal cuore), non per l'ossigeno."],
-    ["La gittata cardiaca si calcola come…", ["FC × gittata sistolica", "FC + pressione", "Volume corrente × FC", "Pressione ÷ FC"], 0, "A riposo è circa 5 litri al minuto."],
+    ["La gittata cardiaca si calcola come…", ["FC × pressione arteriosa", "Gittata sistolica ÷ FC", "FC × volume corrente", "FC × gittata sistolica"], 3, "A riposo è circa 5 litri al minuto."],
     ["Il pacemaker naturale del cuore è…", ["Il nodo atrio-ventricolare", "Il nodo seno-atriale", "La valvola mitrale", "Il fascio di His"], 1, "Si trova nell'atrio destro e genera l'impulso di ogni battito."],
     ["La fase in cui i ventricoli si contraggono si chiama…", ["Diastole", "Sistole", "Inspirazione", "Ripolarizzazione"], 1, "In diastole il cuore si rilassa e si riempie."],
     ["Una formula semplice per stimare la FC massima è…", ["100 + età", "220 − età", "180 − peso", "FC riposo × 2"], 1, "È una stima: le differenze tra persone possono essere grandi."],
     ["Dove avvengono gli scambi tra sangue e tessuti?", ["Nelle arterie", "Nelle vene", "Nei capillari", "Nell'aorta"], 2, "Le pareti sottilissime dei capillari permettono il passaggio di gas e nutrienti."],
-    ["Cosa caratterizza il \"cuore d'atleta\" negli sport di resistenza?", ["FC a riposo più alta", "Cavità più ampie e FC a riposo più bassa", "Valvole più piccole", "Pressione sempre alta"], 1, "Ogni battito spinge più sangue, quindi servono meno battiti (bradicardia)."]
+    ["Cosa caratterizza il \"cuore d'atleta\" negli sport di resistenza?", ["Cavità più piccole e FC a riposo più bassa", "Cavità più ampie e FC a riposo più alta", "Cavità più ampie e FC a riposo più bassa", "Pareti più sottili e pressione più alta"], 2, "Ogni battito spinge più sangue, quindi servono meno battiti (bradicardia)."]
   ],
   vf: [
     ["Le vene riportano il sangue al cuore.", true, "Hanno valvole a nido di rondine che impediscono il reflusso."],
@@ -54,10 +54,10 @@ GAMES["apparato-respiratorio"] = {
     ["Dove avvengono gli scambi gassosi nei polmoni?", ["Nei bronchi", "Negli alveoli", "Nella trachea", "Nella laringe"], 1, "Ossigeno e anidride carbonica passano per diffusione tra alveoli e capillari."],
     ["Come viene trasportato la maggior parte dell'ossigeno nel sangue?", ["Disciolto nel plasma", "Legato all'emoglobina", "Legato ai globuli bianchi", "Come bicarbonato"], 1, "Circa il 98% viaggia legato all'emoglobina dei globuli rossi."],
     ["La CO₂ viaggia nel sangue soprattutto…", ["Legata all'emoglobina", "Come ione bicarbonato", "Disciolta nella linfa", "Dentro le piastrine"], 1, "Circa il 70% viene trasportata come bicarbonato."],
-    ["Cosa stimola di più la frequenza respiratoria?", ["Il calo di CO₂", "L'aumento di CO₂ nel sangue", "La luce", "La digestione"], 1, "I chemocettori sono molto sensibili a CO₂ e acidità del sangue."],
-    ["La ventilazione polmonare al minuto è…", ["Frequenza respiratoria × volume corrente", "Capacità vitale ÷ 2", "FC × gittata", "Volume residuo + spazio morto"], 0, "A riposo circa 6 L/min, in un atleta allo sforzo massimo oltre 100 L/min."],
-    ["Il volume corrente a riposo è circa…", ["50 ml", "500 ml", "5 litri", "15 litri"], 1, "È l'aria che entra ed esce in un respiro tranquillo."],
-    ["Dove si trovano i centri che regolano il respiro?", ["Nel cervelletto", "Nel tronco encefalico (bulbo e ponte)", "Nel midollo osseo", "Nella corteccia visiva"], 1, "Funzionano in automatico, anche quando dormi."]
+    ["Cosa stimola di più la frequenza respiratoria?", ["La diminuzione di CO₂ nel sangue", "Un lieve calo di O₂ nel sangue", "L'aumento di O₂ nel sangue", "L'aumento di CO₂ nel sangue"], 3, "I chemocettori sono molto sensibili a CO₂ e acidità del sangue."],
+    ["La ventilazione polmonare al minuto è…", ["Capacità vitale × volume residuo", "Frequenza respiratoria × capacità vitale", "Frequenza respiratoria × volume corrente", "Volume corrente × frequenza cardiaca"], 2, "A riposo circa 6 L/min, in un atleta allo sforzo massimo oltre 100 L/min."],
+    ["Il volume corrente a riposo è circa…", ["150 ml", "500 ml", "1500 ml", "4600 ml"], 1, "È l'aria che entra ed esce in un respiro tranquillo."],
+    ["Dove si trovano i centri che regolano il respiro?", ["Nel tronco encefalico (bulbo e ponte)", "Nel cervelletto e nei gangli della base", "Nel midollo spinale a livello lombare", "Nella corteccia motoria del lobo frontale"], 0, "Funzionano in automatico, anche quando dormi."]
   ],
   vf: [
     ["A riposo l'espirazione è un processo passivo.", true, "I muscoli si rilassano e i polmoni ritornano elastici al volume iniziale."],
@@ -96,20 +96,20 @@ GAMES["apparato-respiratorio"] = {
 GAMES["i-metabolismi-energetici"] = {
   quiz: [
     ["Qual è la molecola che fornisce direttamente energia al muscolo?", ["Glucosio", "ATP", "Lattato", "Ossigeno"], 1, "Tutti i sistemi energetici servono a ricostruire ATP."],
-    ["Quale sistema domina in uno sprint di 100 m?", ["Aerobico", "Anaerobico lattacido", "Anaerobico alattacido", "Lipidico"], 2, "Usa ATP e fosfocreatina già presenti nel muscolo."],
-    ["Il sistema alattacido fornisce energia al massimo per circa…", ["1–2 secondi", "8–10 secondi", "2 minuti", "1 ora"], 1, "Le scorte di fosfocreatina si esauriscono in fretta."],
-    ["La glicolisi anaerobica produce…", ["Lattato e ioni idrogeno", "Solo acqua", "Grassi", "Proteine"], 0, "È l'accumulo di ioni H⁺ (acidosi) a far calare la prestazione."],
+    ["Quale sistema domina in uno sprint di 100 m?", ["Anaerobico lattacido", "Anaerobico alattacido", "Aerobico glucidico", "Aerobico lipidico"], 1, "Usa ATP e fosfocreatina già presenti nel muscolo."],
+    ["Il sistema alattacido fornisce energia al massimo per circa…", ["8–10 secondi", "1–2 secondi", "40–60 secondi", "2–3 minuti"], 0, "Le scorte di fosfocreatina si esauriscono in fretta."],
+    ["La glicolisi anaerobica produce…", ["Acqua e anidride carbonica", "Fosfocreatina e ossigeno", "Acidi grassi e glicerolo", "Lattato e ioni idrogeno"], 3, "È l'accumulo di ioni H⁺ (acidosi) a far calare la prestazione."],
     ["Quale prova dipende soprattutto dal sistema lattacido?", ["Maratona", "400 m piani", "Salto in alto", "Passeggiata"], 1, "Sforzi massimali tra circa 20 secondi e 2 minuti."],
     ["Dove avviene il metabolismo aerobico?", ["Nel citoplasma", "Nei mitocondri", "Nel nucleo", "Nel plasma"], 1, "Ciclo di Krebs e catena respiratoria avvengono nei mitocondri."],
-    ["Quale combustibile usa il sistema aerobico?", ["Solo fosfocreatina", "Carboidrati e grassi (e in piccola parte proteine)", "Solo lattato", "Solo ossigeno"], 1, "Con l'allenamento si impara a usare di più i grassi."],
-    ["Quanto tempo serve per ricaricare in gran parte la fosfocreatina?", ["5 secondi", "2–3 minuti", "2 ore", "Un giorno"], 1, "Per questo tra sprint massimali servono recuperi lunghi."]
+    ["Quale combustibile usa il sistema aerobico?", ["Solo i grassi, perché i carboidrati servono agli scatti", "Fosfocreatina e glucosio, senza bisogno di ossigeno", "Carboidrati e grassi (e in piccola parte proteine)", "Soprattutto proteine, prese direttamente dai muscoli"], 2, "Con l'allenamento si impara a usare di più i grassi."],
+    ["Quanto tempo serve per ricaricare in gran parte la fosfocreatina?", ["10–15 secondi", "2–3 minuti", "20–30 minuti", "2–3 ore"], 1, "Per questo tra sprint massimali servono recuperi lunghi."]
   ],
   vf: [
     ["I tre sistemi energetici lavorano sempre insieme, con proporzioni diverse.", true, "Si parla di continuum energetico."],
     ["Il sistema aerobico ha la potenza più alta ma dura poco.", false, "Ha la capacità più alta (dura a lungo) ma la potenza più bassa."],
     ["Il lattato è solo uno scarto inutile.", false, "Viene riutilizzato come combustibile da cuore, fegato e muscoli."],
     ["La glicolisi avviene nel citoplasma della cellula.", true, "Non ha bisogno di ossigeno."],
-    ["Dal glucosio il sistema aerobico ricava molto più ATP della glicolisi anaerobica.", true, "Circa 36–38 ATP contro 2."],
+    ["Dal glucosio il sistema aerobico ricava molto più ATP della glicolisi anaerobica.", true, "Circa 30–32 ATP contro 2."],
     ["In una maratona prevale il sistema alattacido.", false, "Prevale il sistema aerobico."]
   ],
   flash: [
@@ -140,14 +140,14 @@ GAMES["i-metabolismi-energetici"] = {
 
 GAMES["teoria-dellallenamento"] = {
   quiz: [
-    ["Cosa si intende per carico esterno?", ["La risposta del corpo allo sforzo", "Il lavoro proposto: volume, intensità, densità", "Il peso dello zaino", "La fatica percepita"], 1, "Il carico interno invece è come il tuo corpo reagisce a quel lavoro."],
-    ["Quale di questi misura il carico interno?", ["Chilometri percorsi", "Numero di ripetizioni", "Frequenza cardiaca e RPE", "Peso sollevato"], 2, "La fatica percepita (RPE) e la FC dicono quanto ti è costato il lavoro."],
-    ["La supercompensazione è…", ["Il calo di prestazione dopo una gara", "Il recupero oltre il livello di partenza dopo un carico adeguato", "Allenarsi due volte al giorno", "Un integratore"], 1, "Se il nuovo stimolo arriva in questa fase, la condizione migliora."],
-    ["Cosa succede se il nuovo allenamento arriva troppo presto, senza recupero?", ["Si migliora più in fretta", "Si accumula fatica fino al sovrallenamento", "Non succede niente", "Si dimagrisce"], 1, "Carico e recupero devono alternarsi."],
+    ["Cosa si intende per carico esterno?", ["Il lavoro proposto: volume, intensità, densità", "La risposta del corpo: battito, respiro, fatica", "Il lavoro mentale richiesto da un esercizio", "Il peso sollevato, senza contare le ripetizioni"], 0, "Il carico interno invece è come il tuo corpo reagisce a quel lavoro."],
+    ["Quale di questi misura il carico interno?", ["Chilometri e dislivello", "Serie e ripetizioni", "Chili sollevati", "Frequenza cardiaca e RPE"], 3, "La fatica percepita (RPE) e la FC dicono quanto ti è costato il lavoro."],
+    ["La supercompensazione è…", ["Il calo di prestazione subito dopo un carico molto intenso", "Il mantenimento dello stesso livello con carichi sempre uguali", "Il recupero oltre il livello di partenza dopo un carico adeguato", "L'aumento del carico senza giorni di riposo"], 2, "Se il nuovo stimolo arriva in questa fase, la condizione migliora."],
+    ["Cosa succede se il nuovo allenamento arriva troppo presto, senza recupero?", ["Si arriva prima alla supercompensazione", "Si accumula fatica fino al sovrallenamento", "Si perdono gli adattamenti già ottenuti", "Si mantiene lo stesso livello senza rischi"], 1, "Carico e recupero devono alternarsi."],
     ["Quale NON è un segnale di overtraining?", ["Calo di prestazione che dura settimane", "Sonno disturbato e irritabilità", "Migliore umore e più energia", "FC a riposo alterata"], 2, "L'overtraining peggiora umore, sonno e prestazione."],
-    ["Il principio di specificità dice che…", ["Ci si allena sempre allo stesso modo", "Si migliora soprattutto in ciò che si allena", "Bisogna fare tutti gli sport", "Conta solo la quantità"], 1, "Per migliorare lo sprint devi allenare lo sprint."],
-    ["Un buon riscaldamento serve a…", ["Stancarsi prima della gara", "Alzare temperatura muscolare e FC, preparare il gesto e ridurre il rischio di infortuni", "Fare stretching statico di 5 minuti per muscolo", "Solo a chiacchierare"], 1, "Si fa una parte generale e poi una parte specifica per lo sport."],
-    ["Il modello LTAD riguarda…", ["La dieta degli atleti", "Lo sviluppo dell'atleta a lungo termine per fasi di età", "Il doping", "Le regole della pallavolo"], 1, "Long-Term Athlete Development: prima le basi e il divertimento, poi la specializzazione."]
+    ["Il principio di specificità dice che…", ["Si migliora soprattutto in ciò che si allena", "Il carico va aumentato un po' alla volta", "Ogni persona ha bisogno di un carico diverso", "Conviene cambiare spesso gli esercizi"], 0, "Per migliorare lo sprint devi allenare lo sprint."],
+    ["Un buon riscaldamento serve a…", ["Raggiungere la fatica massima, così il corpo è già attivo quando inizia la gara", "Allungare a lungo i muscoli da fermi, per aumentare la forza esplosiva subito dopo", "Consumare il glicogeno dei muscoli, in modo da usare prima i grassi", "Alzare temperatura muscolare e FC, preparare il gesto e ridurre il rischio di infortuni"], 3, "Si fa una parte generale e poi una parte specifica per lo sport."],
+    ["Il modello LTAD riguarda…", ["La periodizzazione di una stagione in macrocicli e mesocicli", "Il calcolo del carico settimanale con la fatica percepita", "Lo sviluppo dell'atleta a lungo termine per fasi di età", "La scelta precoce di un solo sport fin dall'infanzia"], 2, "Long-Term Athlete Development: prima le basi e il divertimento, poi la specializzazione."]
   ],
   vf: [
     ["Il recupero fa parte dell'allenamento.", true, "È durante il recupero che avvengono gli adattamenti."],
@@ -185,14 +185,14 @@ GAMES["teoria-dellallenamento"] = {
 
 GAMES["le-capacita-condizionali"] = {
   quiz: [
-    ["Quali sono le capacità condizionali?", ["Equilibrio, ritmo, orientamento", "Forza, resistenza, velocità (e flessibilità)", "Tecnica e tattica", "Attenzione e memoria"], 1, "Dipendono soprattutto da muscoli e metabolismi; le coordinative dal sistema nervoso."],
-    ["Cosa significa 1RM?", ["Una ripetizione al minuto", "Il carico massimo sollevabile per una sola ripetizione", "Un recupero di 1 minuto", "1 metro di salto"], 1, "Serve a dosare i carichi in percentuale."],
-    ["Per allenare la forza massima si usano in genere carichi…", ["Sotto il 40% di 1RM", "Tra 85% e 100% di 1RM, con poche ripetizioni", "Senza pesi", "Il 60% per 30 ripetizioni"], 1, "Poche ripetizioni (1–5) e recuperi lunghi."],
-    ["Il fartlek è un metodo…", ["Di forza", "Di resistenza con variazioni libere di ritmo", "Di flessibilità", "Di velocità di reazione"], 1, "Nasce in Svezia: significa \"gioco di velocità\"."],
-    ["Nel riscaldamento prima di uno sforzo esplosivo è meglio…", ["Stretching statico lungo", "Stretching dinamico e mobilità", "Nessun movimento", "Massaggio"], 1, "Lo statico prolungato può ridurre per poco tempo la forza esplosiva."],
-    ["La velocità di reazione è…", ["Il tempo tra uno stimolo e l'inizio della risposta", "La velocità massima di corsa", "La resistenza alla velocità", "La forza del primo passo"], 0, "Esempio: la partenza dai blocchi allo sparo."],
-    ["Quale fattore conta di più per la velocità massima?", ["Fibre lente e grasso corporeo", "Fibre rapide e sistema nervoso efficiente", "Altezza e peso", "Solo la scarpa"], 1, "La velocità è molto legata a qualità genetiche e neuromuscolari."],
-    ["L'interval training alterna…", ["Studio e sport", "Fasi di lavoro intenso e fasi di recupero", "Corsa e nuoto", "Forza e stretching"], 1, "Permette di lavorare più a lungo ad alta intensità."]
+    ["Quali sono le capacità condizionali?", ["Forza, resistenza, velocità (e flessibilità)", "Equilibrio, ritmo, orientamento (e reazione)", "Apprendimento, controllo, adattamento", "Forza, coordinazione, equilibrio, destrezza"], 0, "Dipendono soprattutto da muscoli e metabolismi; le coordinative dal sistema nervoso."],
+    ["Cosa significa 1RM?", ["Il carico con cui si completa una serie da dieci", "Il recupero di un minuto tra due serie pesanti", "La prima ripetizione di ogni serie di riscaldamento", "Il carico massimo sollevabile per una sola ripetizione"], 3, "Serve a dosare i carichi in percentuale."],
+    ["Per allenare la forza massima si usano in genere carichi…", ["Tra 30% e 50% di 1RM, con molte ripetizioni", "Tra 60% e 70% di 1RM, con 15–20 ripetizioni", "Tra 85% e 100% di 1RM, con poche ripetizioni", "Sotto il 30% di 1RM, alla massima velocità"], 2, "Poche ripetizioni (1–5) e recuperi lunghi."],
+    ["Il fartlek è un metodo…", ["Di resistenza a ritmo sempre costante", "Di resistenza con variazioni libere di ritmo", "Di velocità con recuperi completi", "Di forza con stazioni in circuito"], 1, "Nasce in Svezia: significa \"gioco di velocità\"."],
+    ["Nel riscaldamento prima di uno sforzo esplosivo è meglio…", ["Stretching dinamico e mobilità", "Stretching statico di due minuti", "Riposo completo da seduti", "Stretching passivo con un compagno"], 0, "Lo statico prolungato può ridurre per poco tempo la forza esplosiva."],
+    ["La velocità di reazione è…", ["Il tempo necessario per percorrere trenta metri", "La velocità massima raggiunta in uno sprint", "La rapidità con cui si ripete un movimento", "Il tempo tra uno stimolo e l'inizio della risposta"], 3, "Esempio: la partenza dai blocchi allo sparo."],
+    ["Quale fattore conta di più per la velocità massima?", ["Fibre lente e tanti capillari", "Volume corrente e capacità vitale", "Fibre rapide e sistema nervoso efficiente", "Statura e lunghezza delle gambe"], 2, "La velocità è molto legata a qualità genetiche e neuromuscolari."],
+    ["L'interval training alterna…", ["Corsa a ritmo costante e camminata finale", "Fasi di lavoro intenso e fasi di recupero", "Esercizi diversi senza nessuna pausa", "Giorni di carico e settimane di scarico"], 1, "Permette di lavorare più a lungo ad alta intensità."]
   ],
   vf: [
     ["La forza esplosiva è la capacità di produrre molta forza in pochissimo tempo.", true, "Serve nei salti, nei lanci e negli scatti."],
@@ -230,14 +230,14 @@ GAMES["le-capacita-condizionali"] = {
 
 GAMES["dal-gioco-allo-sport"] = {
   quiz: [
-    ["Cosa distingue lo sport dal gioco?", ["Lo sport non ha regole", "Lo sport ha regole codificate e una struttura organizzata", "Il gioco è sempre competitivo", "Non c'è differenza"], 1, "Nello sport le regole sono stabilite da federazioni e valgono per tutti."],
-    ["Una open skill si esegue in un ambiente…", ["Stabile e prevedibile", "Variabile e imprevedibile", "Sempre al chiuso", "Senza avversari"], 1, "Bisogna leggere la situazione e decidere in fretta."],
+    ["Cosa distingue lo sport dal gioco?", ["Lo sport ha regole codificate e una struttura organizzata", "Lo sport è divertente, il gioco è sempre un impegno serio", "Il gioco non ha nessuna regola, lo sport ne ha alcune", "Il gioco è individuale, lo sport è sempre di squadra"], 0, "Nello sport le regole sono stabilite da federazioni e valgono per tutti."],
+    ["Una open skill si esegue in un ambiente…", ["Stabile e prevedibile", "Sempre uguale per tutti", "Privo di avversari", "Variabile e imprevedibile"], 3, "Bisogna leggere la situazione e decidere in fretta."],
     ["Quale di questi è un esempio di closed skill?", ["Un dribbling nel calcio", "Un tuffo dal trampolino", "Un attacco a muro nella pallavolo", "Una parata del portiere"], 1, "L'ambiente non cambia: conta la precisione del gesto."],
     ["Nelle open skills è fondamentale…", ["Ripetere sempre lo stesso identico gesto", "Anticipazione e capacità di decisione", "Non guardare l'avversario", "La lentezza"], 1, "Il gesto va adattato a ciò che succede."],
-    ["Il servizio nella pallavolo è…", ["Un'abilità aperta", "Un'abilità più chiusa", "Un gioco presportivo", "Non è un'abilità"], 1, "Lo decidi tu quando partire e l'ambiente è stabile; lo scambio che segue è aperto."],
-    ["Come si allena meglio un'abilità aperta?", ["Solo ripetizioni identiche", "Con pratica variabile e situazioni di gioco", "Solo teoria", "Solo con la forza"], 1, "Partite a campo ridotto e situazioni reali allenano le decisioni."],
+    ["Il servizio nella pallavolo è…", ["Un'abilità aperta", "Un'abilità continua", "Un'abilità più chiusa", "Un'abilità ciclica"], 2, "Lo decidi tu quando partire e l'ambiente è stabile; lo scambio che segue è aperto."],
+    ["Come si allena meglio un'abilità aperta?", ["Con molte ripetizioni identiche del gesto", "Con pratica variabile e situazioni di gioco", "Con esercizi di forza al massimale", "Con prove da fermi senza avversari"], 1, "Partite a campo ridotto e situazioni reali allenano le decisioni."],
     ["Il lancio del peso è un'abilità…", ["Chiusa e discreta", "Aperta e continua", "Seriale e aperta", "Cooperativa"], 0, "Ha un inizio e una fine precisi e si esegue in ambiente stabile."],
-    ["Un gioco presportivo è…", ["Uno sport olimpico", "Un gioco semplificato che prepara a uno sport", "Una gara ufficiale", "Un riscaldamento senza regole"], 1, "Ad esempio la palla rilanciata come avviamento alla pallavolo."]
+    ["Un gioco presportivo è…", ["Un gioco semplificato che prepara a uno sport", "Una gara ufficiale riservata ai più giovani", "Un gioco senza regole per il riscaldamento", "Uno sport non ancora riconosciuto dal CIO"], 0, "Ad esempio la palla rilanciata come avviamento alla pallavolo."]
   ],
   vf: [
     ["Nel gioco i partecipanti possono modificare le regole.", true, "Il gioco è libero e flessibile."],
@@ -280,8 +280,8 @@ GAMES["apparato-digerente"] = {
     ["Cosa fa la bile?", ["Digerisce le proteine", "Emulsiona i grassi", "Produce insulina", "Assorbe l'acqua"], 1, "Divide i grassi in goccioline, così la lipasi lavora meglio."],
     ["Dove viene prodotta la bile?", ["Nella cistifellea", "Nel fegato", "Nel pancreas", "Nello stomaco"], 1, "La cistifellea la conserva e la rilascia quando serve."],
     ["Nello stomaco inizia la digestione…", ["Dei grassi", "Delle proteine", "Delle fibre", "Delle vitamine"], 1, "Grazie ad acido cloridrico e pepsina."],
-    ["La peristalsi è…", ["Un enzima", "Un'onda di contrazione che spinge il cibo", "Una ghiandola", "Una malattia"], 1, "È prodotta dalla muscolatura liscia del tubo digerente."],
-    ["Cosa assorbe soprattutto l'intestino crasso?", ["Proteine", "Acqua e sali minerali", "Grassi", "Glucosio"], 1, "Ospita anche il microbiota intestinale."],
+    ["La peristalsi è…", ["Un'onda di contrazione che spinge il cibo", "Un rimescolamento che non fa avanzare il cibo", "Un enzima che scompone le proteine", "Una valvola tra esofago e stomaco"], 0, "È prodotta dalla muscolatura liscia del tubo digerente."],
+    ["Cosa assorbe soprattutto l'intestino crasso?", ["Glucosio e aminoacidi", "Grassi e vitamine liposolubili", "Proteine intere", "Acqua e sali minerali"], 3, "Ospita anche il microbiota intestinale."],
     ["Quando conviene fare un pasto completo prima di una gara?", ["Subito prima", "3–4 ore prima", "Durante il riscaldamento", "Non si mangia mai"], 1, "La digestione richiede tempo e sangue che durante lo sforzo va ai muscoli."]
   ],
   vf: [
@@ -321,13 +321,13 @@ GAMES["apparato-digerente"] = {
 GAMES["test-motori"] = {
   quiz: [
     ["Quanto dura il test di Cooper?", ["6 minuti", "12 minuti", "20 minuti", "1 ora"], 1, "Si corre la distanza massima possibile in 12 minuti."],
-    ["Cosa stima il test di Cooper?", ["La forza massima", "Il VO₂max (potenza aerobica)", "La flessibilità", "La velocità di reazione"], 1, "Più metri percorri, più alto è il VO₂max stimato."],
-    ["Nel beep test la velocità…", ["È sempre uguale", "Aumenta a ogni livello, circa ogni minuto", "Diminuisce", "La decidi tu"], 1, "È un test incrementale fino all'esaurimento."],
+    ["Cosa stima il test di Cooper?", ["La forza esplosiva delle gambe", "La potenza anaerobica alattacida", "La velocità massima di corsa", "Il VO₂max (potenza aerobica)"], 3, "Più metri percorri, più alto è il VO₂max stimato."],
+    ["Nel beep test la velocità…", ["Resta costante per tutta la durata del test", "Aumenta a ogni navetta, circa ogni 5 secondi", "Aumenta a ogni livello, circa ogni minuto", "Diminuisce man mano che ci si stanca"], 2, "È un test incrementale fino all'esaurimento."],
     ["Quanto è lunga ogni navetta del beep test?", ["10 m", "20 m", "50 m", "100 m"], 1, "Devi arrivare alla linea prima del segnale."],
     ["Il Bronco test prevede navette a…", ["10, 20, 30 m", "20, 40, 60 m", "50, 100, 150 m", "5, 10, 15 m"], 1, "Un giro completo si ripete 5 volte, per 1200 m totali."],
-    ["L'Illinois agility test valuta…", ["La forza delle braccia", "L'agilità e i cambi di direzione", "La resistenza aerobica", "La flessibilità"], 1, "Si parte sdraiati a pancia in giù e si percorre uno slalom tra i coni."],
-    ["Perché si fa sempre lo stesso riscaldamento prima di un test?", ["Per perdere tempo", "Per rendere i risultati confrontabili nel tempo", "Per stancarsi", "Non serve"], 1, "Condizioni uguali = test ripetibile e affidabile."],
-    ["Cosa fai se durante un test di resistenza ti senti male (vertigini, dolore al petto)?", ["Continui fino alla fine", "Ti fermi subito e avvisi l'insegnante", "Acceleri", "Bevi e riparti"], 1, "La sicurezza viene prima del risultato."]
+    ["L'Illinois agility test valuta…", ["La velocità massima in linea retta", "L'agilità e i cambi di direzione", "La resistenza di lunga durata", "L'equilibrio su una gamba"], 1, "Si parte sdraiati a pancia in giù e si percorre uno slalom tra i coni."],
+    ["Perché si fa sempre lo stesso riscaldamento prima di un test?", ["Per rendere i risultati confrontabili nel tempo", "Per arrivare già affaticati alla prova", "Per risparmiare tempo nell'organizzazione", "Per alzare il risultato rispetto agli altri"], 0, "Condizioni uguali = test ripetibile e affidabile."],
+    ["Cosa fai se durante un test di resistenza ti senti male (vertigini, dolore al petto)?", ["Rallenti e provi a finire il test", "Bevi un sorso d'acqua e riparti", "Finisci e lo dici alla fine dell'ora", "Ti fermi subito e avvisi l'insegnante"], 3, "La sicurezza viene prima del risultato."]
   ],
   vf: [
     ["Un test è affidabile se, ripetuto nelle stesse condizioni, dà risultati simili.", true, "Si chiama ripetibilità o affidabilità."],
@@ -366,13 +366,13 @@ GAMES["test-motori"] = {
 GAMES["principi-per-una-sana-alimentazione"] = {
   quiz: [
     ["Quanti pasti al giorno sono consigliati?", ["1", "2", "5", "8"], 2, "Colazione, spuntino, pranzo, merenda e cena."],
-    ["Quale percentuale di energia dovrebbe fornire la colazione?", ["5%", "15–20%", "50%", "70%"], 1, "È un pasto principale che dà energia e concentrazione."],
+    ["Quale percentuale di energia dovrebbe fornire la colazione?", ["3–5%", "15–20%", "35–40%", "50–60%"], 1, "È un pasto principale che dà energia e concentrazione."],
     ["Quante porzioni di frutta e verdura al giorno?", ["1", "5", "10", "Solo nel weekend"], 1, "Meglio se di colori diversi e di stagione."],
-    ["Qual è il condimento principale della dieta mediterranea?", ["Burro", "Olio extravergine di oliva", "Strutto", "Margarina"], 1, "È ricco di grassi monoinsaturi e antiossidanti."],
+    ["Qual è il condimento principale della dieta mediterranea?", ["Olio extravergine di oliva", "Burro di latte vaccino", "Olio di semi di palma", "Margarina vegetale"], 0, "È ricco di grassi monoinsaturi e antiossidanti."],
     ["Quanti bicchieri d'acqua al giorno, in media?", ["1–2", "6–8", "15", "Solo quando si ha sete forte"], 1, "Di più se fai sport o fa caldo."],
-    ["Nella lista degli ingredienti di un'etichetta, il primo ingrediente è…", ["Quello presente in quantità maggiore", "Il più costoso", "Quello naturale", "A caso"], 0, "Gli ingredienti sono elencati in ordine decrescente di peso."],
+    ["Nella lista degli ingredienti di un'etichetta, il primo ingrediente è…", ["Quello con più calorie per grammo", "Quello più importante per la salute", "Quello aggiunto per primo in lavorazione", "Quello presente in quantità maggiore"], 3, "Gli ingredienti sono elencati in ordine decrescente di peso."],
     ["Quante calorie forniscono 1 g di grassi?", ["4 kcal", "7 kcal", "9 kcal", "0 kcal"], 2, "Carboidrati e proteine ne forniscono circa 4 per grammo."],
-    ["Cosa significa mangiare in modo sostenibile?", ["Mangiare solo carne", "Scegliere prodotti di stagione, sprecare meno, ridurre la carne rossa", "Comprare cibi in tanta plastica", "Saltare i pasti"], 1, "Fa bene alla salute e al pianeta."]
+    ["Cosa significa mangiare in modo sostenibile?", ["Comprare solo prodotti confezionati, così durano di più", "Eliminare tutti i cereali e mangiare più proteine animali", "Scegliere prodotti di stagione, sprecare meno, ridurre la carne rossa", "Scegliere frutta esotica, perché ha più vitamine tutto l'anno"], 2, "Fa bene alla salute e al pianeta."]
   ],
   vf: [
     ["Saltare la colazione aiuta a concentrarsi meglio a scuola.", false, "La colazione sostiene attenzione e memoria nella mattinata."],

@@ -9,10 +9,10 @@ window.GAMES = window.GAMES || {};
 
   X["la-salute-dinamica"] = {
     quiz: [
-      ["Quale abitudine aiuta di più a interrompere la sedentarietà a scuola?", ["Restare seduti tutta la mattina", "Alzarsi e muoversi durante le pause", "Mangiare la merenda al banco", "Usare il telefono in ricreazione"], 1, "Anche pochi minuti di movimento ogni ora fanno bene a corpo e attenzione."],
-      ["Cosa migliora l'attività fisica regolare, oltre ai muscoli?", ["Solo il peso", "Umore, sonno e concentrazione", "Nulla", "Solo la vista"], 1, "Il movimento libera sostanze che migliorano umore e capacità di attenzione."],
-      ["Qual è un'attività vigorosa?", ["Leggere", "Camminare piano", "Correre una partita di calcio", "Stare in piedi"], 2, "Con l'intensità vigorosa riesci a dire solo poche parole."],
-      ["Gli schermi la sera prima di dormire…", ["Aiutano ad addormentarsi", "Possono peggiorare la qualità del sonno", "Non hanno effetti", "Aumentano le ore di sonno"], 1, "La luce degli schermi ritarda la melatonina."],
+      ["Quale abitudine aiuta di più a interrompere la sedentarietà a scuola?", ["Alzarsi e muoversi durante le pause", "Fare sport solo nel fine settimana", "Stare seduti con la schiena dritta", "Cambiare banco a ogni ora di lezione"], 0, "Anche pochi minuti di movimento ogni ora fanno bene a corpo e attenzione."],
+      ["Cosa migliora l'attività fisica regolare, oltre ai muscoli?", ["Solo la forza e la velocità", "Solo il peso corporeo", "Umore, ma non il sonno", "Umore, sonno e concentrazione"], 3, "Il movimento libera sostanze che migliorano umore e capacità di attenzione."],
+      ["Qual è un'attività vigorosa?", ["Camminare a passo svelto", "Fare stretching a terra", "Correre una partita di calcio", "Passeggiare in bicicletta"], 2, "Con l'intensità vigorosa riesci a dire solo poche parole."],
+      ["Gli schermi la sera prima di dormire…", ["Aiutano a produrre più melatonina", "Possono peggiorare la qualità del sonno", "Rilassano e allungano il sonno profondo", "Disturbano solo chi ha già l'insonnia"], 1, "La luce degli schermi ritarda la melatonina."],
       ["Quale scelta è sia salutare sia sostenibile?", ["Farsi accompagnare in auto per 500 m", "Andare a scuola a piedi o in bici", "Prendere sempre l'ascensore", "Restare a casa"], 1, "Mobilità attiva: movimento per te, meno inquinamento per tutti."]
     ],
     vf: [
@@ -47,7 +47,7 @@ window.GAMES = window.GAMES || {};
       ["Come si chiama il corpo centrale di un osso lungo?", ["Epifisi", "Diafisi", "Periostio", "Midollo"], 1, "Le estremità si chiamano epifisi."],
       ["Quale membrana riveste l'esterno dell'osso?", ["Pleura", "Periostio", "Pericardio", "Meninge"], 1, "Il periostio contiene vasi e nervi e serve alla crescita in spessore."],
       ["Quante paia di coste ha l'essere umano?", ["10", "12", "14", "24"], 1, "7 vere, 3 false e 2 fluttuanti."],
-      ["Quale minerale è il più importante per le ossa?", ["Ferro", "Calcio", "Sodio", "Iodio"], 1, "Insieme al fosforo dà durezza all'osso; la vitamina D ne favorisce l'assorbimento."],
+      ["Quale minerale è il più importante per le ossa?", ["Ferro", "Potassio", "Calcio", "Magnesio"], 2, "Insieme al fosforo dà durezza all'osso; la vitamina D ne favorisce l'assorbimento."],
       ["Cosa protegge la gabbia toracica?", ["Stomaco e fegato", "Cuore e polmoni", "Cervello", "Reni"], 1, "È formata da coste, sterno e vertebre toraciche."]
     ],
     vf: [
@@ -83,9 +83,9 @@ window.GAMES = window.GAMES || {};
     quiz: [
       ["Quale articolazione permette i movimenti più ampi?", ["Ginocchio", "Spalla", "Gomito", "Caviglia"], 1, "Per questo è anche la più soggetta a lussazioni."],
       ["La rotula si trova davanti…", ["Al gomito", "Al ginocchio", "All'anca", "Alla caviglia"], 1, "È un osso sesamoide dentro il tendine del quadricipite."],
-      ["Il gomito permette soprattutto…", ["Rotazioni complete", "Flessione ed estensione", "Abduzione", "Circonduzione"], 1, "Tra radio e ulna avviene la prono-supinazione."],
+      ["Il gomito permette soprattutto…", ["Abduzione e adduzione", "Circonduzione completa", "Rotazione su tutti i piani", "Flessione ed estensione"], 3, "Tra radio e ulna avviene la prono-supinazione."],
       ["Cosa unisce un muscolo a un osso?", ["Legamento", "Tendine", "Menisco", "Capsula"], 1, "I legamenti invece uniscono osso a osso."],
-      ["Qual è un modo per prevenire le distorsioni di caviglia?", ["Non scaldarsi", "Esercizi di equilibrio e propriocezione", "Correre sempre su terreni sconnessi", "Usare scarpe slacciate"], 1, "Allenare l'equilibrio rende la caviglia più reattiva."]
+      ["Qual è un modo per prevenire le distorsioni di caviglia?", ["Stretching statico lungo prima della gara", "Riposo assoluto tra un allenamento e l'altro", "Esercizi di equilibrio e propriocezione", "Fasciatura stretta a ogni allenamento"], 2, "Allenare l'equilibrio rende la caviglia più reattiva."]
     ],
     vf: [
       ["La circonduzione combina più movimenti in un cerchio.", true, "Esempio: i cerchi con le braccia."],
@@ -119,7 +119,7 @@ window.GAMES = window.GAMES || {};
     quiz: [
       ["Quale muscolo estende il ginocchio?", ["Bicipite femorale", "Quadricipite", "Gastrocnemio", "Gluteo"], 1, "Gli ischiocrurali, dietro la coscia, lo flettono."],
       ["Il deltoide si trova…", ["Sulla spalla", "Sul petto", "Sulla coscia", "Sulla schiena bassa"], 0, "Solleva il braccio in avanti, di lato e indietro."],
-      ["Il muscolo più importante per respirare è…", ["Il deltoide", "Il diaframma", "Il bicipite", "Il trapezio"], 1, "Separa torace e addome."],
+      ["Il muscolo più importante per respirare è…", ["Il diaframma", "Il grande pettorale", "Il retto dell'addome", "Il gran dorsale"], 0, "Separa torace e addome."],
       ["Cosa serve alla miosina per staccarsi dall'actina?", ["Ossigeno", "ATP", "Acqua", "Sodio"], 1, "Senza ATP il muscolo resta contratto."],
       ["Quale esercizio è soprattutto isometrico?", ["Squat", "Plank", "Salto", "Corsa"], 1, "La lunghezza del muscolo non cambia."]
     ],
@@ -154,10 +154,10 @@ window.GAMES = window.GAMES || {};
   X["apparato-cardio-circolatorio"] = {
     quiz: [
       ["Quante cavità ha il cuore?", ["2", "3", "4", "6"], 2, "Due atri e due ventricoli."],
-      ["Le vene polmonari portano sangue…", ["Povero di ossigeno al cuore", "Ricco di ossigeno all'atrio sinistro", "Ai polmoni", "Al fegato"], 1, "È l'eccezione: vene con sangue ossigenato."],
+      ["Le vene polmonari portano sangue…", ["Povero di ossigeno all'atrio destro", "Ricco di ossigeno all'atrio sinistro", "Ricco di ossigeno all'atrio destro", "Povero di ossigeno ai polmoni"], 1, "È l'eccezione: vene con sangue ossigenato."],
       ["Quale cellula del sangue trasporta l'ossigeno?", ["Globulo bianco", "Globulo rosso", "Piastrina", "Linfocita"], 1, "Contiene l'emoglobina."],
       ["Le piastrine servono a…", ["Trasportare ossigeno", "Coagulare il sangue", "Combattere i virus", "Digerire"], 1, "Fermano le emorragie."],
-      ["Dove si misura facilmente la frequenza cardiaca?", ["Al gomito", "Al polso o al collo", "Alla caviglia", "Sulla fronte"], 1, "Arteria radiale al polso, carotide al collo."]
+      ["Dove si misura facilmente la frequenza cardiaca?", ["Al polso o al collo", "Al gomito o alla spalla", "Sul petto a destra", "Alla caviglia o al ginocchio"], 0, "Arteria radiale al polso, carotide al collo."]
     ],
     vf: [
       ["Il cuore è un muscolo involontario.", true, "Batte senza che tu lo decida."],
@@ -188,11 +188,11 @@ window.GAMES = window.GAMES || {};
 
   X["apparato-respiratorio"] = {
     quiz: [
-      ["Quale gas espiriamo in quantità maggiore rispetto all'aria inspirata?", ["Ossigeno", "Anidride carbonica", "Azoto", "Elio"], 1, "La CO₂ è il prodotto di scarto del metabolismo."],
+      ["Quale gas espiriamo in quantità maggiore rispetto all'aria inspirata?", ["Ossigeno", "Azoto", "Argon", "Anidride carbonica"], 3, "La CO₂ è il prodotto di scarto del metabolismo."],
       ["Come si chiamano le membrane che avvolgono i polmoni?", ["Meningi", "Pleure", "Pericardio", "Periostio"], 1, "Il liquido tra le pleure permette ai polmoni di scorrere."],
-      ["Perché è meglio inspirare dal naso?", ["Per fare rumore", "Filtra, scalda e umidifica l'aria", "Entra più CO₂", "Non c'è differenza"], 1, "Peli e muco trattengono le particelle."],
+      ["Perché è meglio inspirare dal naso?", ["Fa entrare più aria della bocca", "Aumenta la percentuale di ossigeno", "Filtra, scalda e umidifica l'aria", "Riposa del tutto il diaframma"], 2, "Peli e muco trattengono le particelle."],
       ["Quale muscolo aiuta l'espirazione forzata?", ["Bicipite", "Addominali", "Quadricipite", "Deltoide"], 1, "Spingono il diaframma verso l'alto."],
-      ["L'asma provoca…", ["Bronchi più larghi", "Restringimento dei bronchi", "Più alveoli", "Polmoni più grandi"], 1, "Con le giuste cure si può fare sport normalmente."]
+      ["L'asma provoca…", ["Rottura degli alveoli", "Restringimento dei bronchi", "Paralisi del diaframma", "Infezione delle pleure"], 1, "Con le giuste cure si può fare sport normalmente."]
     ],
     vf: [
       ["Il polmone destro ha tre lobi.", true, "Il sinistro ne ha due, per fare spazio al cuore."],
@@ -224,11 +224,11 @@ window.GAMES = window.GAMES || {};
 
   X["i-metabolismi-energetici"] = {
     quiz: [
-      ["Quale sport alterna di più i tre sistemi energetici?", ["Maratona", "Pallavolo o calcio", "Lancio del peso", "100 m"], 1, "Gli sport di squadra alternano sforzi brevi e intensi a fasi più lente."],
-      ["Dove è immagazzinato il glicogeno?", ["Nelle ossa", "Nei muscoli e nel fegato", "Nel sangue", "Nel cervello"], 1, "È la riserva di carboidrati."],
+      ["Quale sport alterna di più i tre sistemi energetici?", ["Pallavolo o calcio", "Maratona o marcia", "Lancio del peso", "Salto in alto"], 0, "Gli sport di squadra alternano sforzi brevi e intensi a fasi più lente."],
+      ["Dove è immagazzinato il glicogeno?", ["Nel sangue e nel cervello", "Nel tessuto adiposo", "Nel fegato e nel pancreas", "Nei muscoli e nel fegato"], 3, "È la riserva di carboidrati."],
       ["Quale nutriente fornisce più energia per grammo?", ["Carboidrati", "Proteine", "Grassi", "Acqua"], 2, "9 kcal contro le 4 di carboidrati e proteine."],
-      ["Cosa fa calare la prestazione nel sistema lattacido?", ["La mancanza di acqua", "L'accumulo di ioni idrogeno (acidosi)", "Il troppo ossigeno", "Il freddo"], 1, "L'acidità ostacola la contrazione."],
-      ["Uno sforzo di 30 secondi al massimo usa soprattutto…", ["Il sistema aerobico", "Il sistema lattacido", "Solo i grassi", "Nessun sistema"], 1, "Tra circa 20 secondi e 2 minuti domina il lattacido."]
+      ["Cosa fa calare la prestazione nel sistema lattacido?", ["L'esaurimento dei grassi di riserva", "La mancanza di acqua nelle cellule", "L'accumulo di ioni idrogeno (acidosi)", "Il troppo ossigeno nei mitocondri"], 2, "L'acidità ostacola la contrazione."],
+      ["Uno sforzo di 30 secondi al massimo usa soprattutto…", ["Il sistema aerobico", "Il sistema lattacido", "Il sistema alattacido", "Il metabolismo dei grassi"], 1, "Tra circa 20 secondi e 2 minuti domina il lattacido."]
     ],
     vf: [
       ["A riposo il corpo usa soprattutto il sistema aerobico.", true, "C'è tutto il tempo per usare l'ossigeno."],
@@ -261,11 +261,11 @@ window.GAMES = window.GAMES || {};
 
   X["teoria-dellallenamento"] = {
     quiz: [
-      ["Cosa misura la scala RPE?", ["La velocità", "La fatica percepita", "Il peso", "La FC"], 1, "Di solito da 0 (riposo) a 10 (sforzo massimo)."],
-      ["Quale di questi è un mezzo di allenamento?", ["La scarpa", "Un esercizio come la corsa o lo squat", "Il campo", "L'arbitro"], 1, "I mezzi sono gli esercizi usati per allenare."],
+      ["Cosa misura la scala RPE?", ["La frequenza cardiaca", "La fatica percepita", "Il consumo di ossigeno", "La velocità media"], 1, "Di solito da 0 (riposo) a 10 (sforzo massimo)."],
+      ["Quale di questi è un mezzo di allenamento?", ["Un esercizio come la corsa o lo squat", "L'obiettivo di aumentare la forza", "Il numero di serie e i recuperi", "L'organizzazione a circuito"], 0, "I mezzi sono gli esercizi usati per allenare."],
       ["Quale fase viene dopo la fase centrale della seduta?", ["Riscaldamento", "Defaticamento", "Gara", "Nessuna"], 1, "Serve a tornare gradualmente alla calma."],
-      ["Un allenamento sempre uguale per mesi…", ["Fa migliorare sempre", "Smette di far migliorare", "Raddoppia la forza", "Evita il recupero"], 1, "Serve aumentare il carico in modo progressivo."],
-      ["Cosa significa densità del carico?", ["Il peso dell'attrezzo", "Il rapporto tra lavoro e pausa", "Il numero di atleti", "L'altezza"], 1, "Più pause brevi = densità più alta."]
+      ["Un allenamento sempre uguale per mesi…", ["Continua a far migliorare", "Porta subito al sovrallenamento", "Migliora tutte le capacità", "Smette di far migliorare"], 3, "Serve aumentare il carico in modo progressivo."],
+      ["Cosa significa densità del carico?", ["La quantità totale di lavoro", "La velocità di esecuzione", "Il rapporto tra lavoro e pausa", "Il numero di sedute al mese"], 2, "Più pause brevi = densità più alta."]
     ],
     vf: [
       ["Dormire bene fa parte del recupero.", true, "Durante il sonno avvengono riparazione e adattamenti."],
@@ -297,11 +297,11 @@ window.GAMES = window.GAMES || {};
 
   X["le-capacita-condizionali"] = {
     quiz: [
-      ["Le capacità coordinative dipendono soprattutto…", ["Dai muscoli", "Dal sistema nervoso", "Dalle ossa", "Dal cuore"], 1, "Equilibrio, ritmo, orientamento sono coordinative."],
-      ["Quale test misura la forza esplosiva degli arti inferiori?", ["Sit and reach", "Salto in lungo da fermo", "Cooper", "Plank"], 1, "Anche lo squat jump e il counter movement jump."],
-      ["Lo stretching statico si mantiene per circa…", ["2 secondi", "20–30 secondi", "5 minuti", "Un'ora"], 1, "Senza molleggiare e senza dolore."],
-      ["La velocità di reazione dipende soprattutto…", ["Dal peso", "Dalla rapidità del sistema nervoso", "Dalla flessibilità", "Dall'alimentazione"], 1, "Si migliora con stimoli sonori, visivi e tattili."],
-      ["Quale capacità serve di più in un 400 m?", ["Flessibilità", "Resistenza alla velocità", "Forza massima", "Equilibrio"], 1, "Mantenere un'alta velocità mentre arriva la fatica."]
+      ["Le capacità coordinative dipendono soprattutto…", ["Dal sistema nervoso", "Dai sistemi energetici", "Dalla massa muscolare", "Dalla capacità polmonare"], 0, "Equilibrio, ritmo, orientamento sono coordinative."],
+      ["Quale test misura la forza esplosiva degli arti inferiori?", ["Test di Cooper", "Sit and reach", "Navetta 20 metri", "Salto in lungo da fermo"], 3, "Anche lo squat jump e il counter movement jump."],
+      ["Lo stretching statico si mantiene per circa…", ["3–5 secondi", "4–5 minuti", "20–30 secondi", "10–15 minuti"], 2, "Senza molleggiare e senza dolore."],
+      ["La velocità di reazione dipende soprattutto…", ["Dalla quantità di glicogeno", "Dalla rapidità del sistema nervoso", "Dalla lunghezza delle gambe", "Dalla capacità polmonare"], 1, "Si migliora con stimoli sonori, visivi e tattili."],
+      ["Quale capacità serve di più in un 400 m?", ["Resistenza alla velocità", "Forza massima", "Resistenza di lunga durata", "Velocità di reazione"], 0, "Mantenere un'alta velocità mentre arriva la fatica."]
     ],
     vf: [
       ["La flessibilità tende a diminuire con l'età se non la si allena.", true, "Va allenata con regolarità."],
@@ -334,11 +334,11 @@ window.GAMES = window.GAMES || {};
 
   X["dal-gioco-allo-sport"] = {
     quiz: [
-      ["Chi stabilisce le regole ufficiali di uno sport?", ["I giocatori", "Le federazioni sportive", "Il pubblico", "L'allenatore"], 1, "Ad esempio la FIPAV per la pallavolo."],
+      ["Chi stabilisce le regole ufficiali di uno sport?", ["Gli arbitri di ogni partita", "Le squadre iscritte", "I ministeri dello sport", "Le federazioni sportive"], 3, "Ad esempio la FIPAV per la pallavolo."],
       ["Qual è un'abilità continua?", ["Un tiro a canestro", "Nuotare", "Un salto in alto", "Un servizio"], 1, "Non ha un inizio e una fine ben definiti."],
       ["La ricezione nella pallavolo è…", ["Chiusa", "Aperta", "Solo continua", "Non è un'abilità"], 1, "Dipende dalla battuta avversaria, sempre diversa."],
-      ["Il fair play significa…", ["Vincere a ogni costo", "Rispettare regole, avversari e arbitri", "Giocare senza regole", "Non giocare"], 1, "È il gioco leale."],
-      ["Per allenare un'abilità chiusa conviene…", ["Solo partite", "Ripetere il gesto con attenzione alla tecnica", "Non allenarla", "Cambiare sport"], 1, "Ripetizione e feedback rendono il gesto stabile."]
+      ["Il fair play significa…", ["Rispettare le regole solo se c'è l'arbitro", "Evitare ogni tipo di contatto fisico", "Rispettare regole, avversari e arbitri", "Lasciar vincere gli avversari più deboli"], 2, "È il gioco leale."],
+      ["Per allenare un'abilità chiusa conviene…", ["Cambiare avversario a ogni prova", "Ripetere il gesto con attenzione alla tecnica", "Giocare soltanto partite intere", "Decidere all'ultimo istante che cosa fare"], 1, "Ripetizione e feedback rendono il gesto stabile."]
     ],
     vf: [
       ["Nel gioco libero le regole possono cambiare.", true, "Le decidono i giocatori."],
@@ -370,10 +370,10 @@ window.GAMES = window.GAMES || {};
 
   X["apparato-digerente"] = {
     quiz: [
-      ["Quanto è lungo circa l'intestino tenue?", ["50 cm", "6–7 metri", "20 metri", "1 metro"], 1, "È ripiegato su se stesso nell'addome."],
-      ["Cos'è il bolo?", ["Un enzima", "Il cibo masticato e impastato con la saliva", "Un organo", "Un ormone"], 1, "Nello stomaco diventa chimo."],
-      ["Quale organo conserva la bile?", ["Fegato", "Cistifellea", "Pancreas", "Milza"], 1, "Il fegato la produce, la cistifellea la conserva."],
-      ["Il fegato, oltre alla bile…", ["Non fa altro", "Immagazzina glicogeno e filtra le sostanze tossiche", "Produce saliva", "Digerisce il cibo in bocca"], 1, "È l'organo interno più grande."],
+      ["Quanto è lungo circa l'intestino tenue?", ["1–2 metri", "15–20 metri", "6–7 metri", "50–70 centimetri"], 2, "È ripiegato su se stesso nell'addome."],
+      ["Cos'è il bolo?", ["Il cibo mescolato ai succhi acidi dello stomaco", "Il cibo masticato e impastato con la saliva", "Il residuo che arriva nell'intestino crasso", "La goccia di grasso emulsionata dalla bile"], 1, "Nello stomaco diventa chimo."],
+      ["Quale organo conserva la bile?", ["Cistifellea", "Fegato", "Pancreas", "Duodeno"], 0, "Il fegato la produce, la cistifellea la conserva."],
+      ["Il fegato, oltre alla bile…", ["Produce insulina e regola la glicemia da solo", "Assorbe i nutrienti direttamente dal cibo", "Secerne acido cloridrico e pepsina", "Immagazzina glicogeno e filtra le sostanze tossiche"], 3, "È l'organo interno più grande."],
       ["Dove inizia la digestione delle proteine?", ["Bocca", "Stomaco", "Intestino crasso", "Esofago"], 1, "Grazie a pepsina e acido cloridrico."]
     ],
     vf: [
@@ -407,11 +407,11 @@ window.GAMES = window.GAMES || {};
 
   X["test-motori"] = {
     quiz: [
-      ["Il sit and reach misura…", ["La forza", "La flessibilità di schiena e muscoli posteriori della coscia", "La velocità", "La resistenza"], 1, "Seduti, gambe tese, si spinge in avanti."],
-      ["Quale test misura la forza esplosiva delle gambe?", ["Cooper", "Salto in lungo da fermo", "Sit and reach", "Beep test"], 1, "Si misura la distanza dal punto di stacco."],
-      ["Perché si ripete un test a distanza di mesi?", ["Per noia", "Per vedere i propri progressi", "Per cambiare voto", "Non serve"], 1, "Il confronto con se stessi motiva."],
-      ["Un test è «valido» se…", ["È facile", "Misura davvero la capacità che deve misurare", "Dura poco", "Lo fanno tutti"], 1, "Validità e affidabilità sono le due qualità di un buon test."],
-      ["Nel beep test, quando ci si ferma?", ["Dopo 5 minuti", "Quando non si riesce più a raggiungere la linea in tempo", "Al primo segnale", "Quando si vuole"], 1, "Di solito dopo due segnali mancati."]
+      ["Il sit and reach misura…", ["La forza dei muscoli addominali e dei flessori dell'anca", "La mobilità delle spalle e della parte alta della schiena", "La flessibilità di schiena e muscoli posteriori della coscia", "La lunghezza delle gambe rispetto a quella del busto"], 2, "Seduti, gambe tese, si spinge in avanti."],
+      ["Quale test misura la forza esplosiva delle gambe?", ["Test di Cooper", "Salto in lungo da fermo", "Sit and reach", "Equilibrio flamingo"], 1, "Si misura la distanza dal punto di stacco."],
+      ["Perché si ripete un test a distanza di mesi?", ["Per vedere i propri progressi", "Per fare una classifica della classe", "Per abituarsi alla fatica", "Per correggere il voto precedente"], 0, "Il confronto con se stessi motiva."],
+      ["Un test è «valido» se…", ["Dà sempre lo stesso numero se lo si ripete", "Non cambia se cambia la persona che misura", "Si può fare in poco tempo con pochi attrezzi", "Misura davvero la capacità che deve misurare"], 3, "Validità e affidabilità sono le due qualità di un buon test."],
+      ["Nel beep test, quando ci si ferma?", ["Dopo dodici minuti esatti dall'inizio della prova", "Quando tutti gli altri compagni si sono fermati", "Quando non si riesce più a raggiungere la linea in tempo", "Quando la frequenza cardiaca arriva a 180 battiti"], 2, "Di solito dopo due segnali mancati."]
     ],
     vf: [
       ["Prima di un test serve sempre un riscaldamento.", true, "Per sicurezza e per dare il meglio."],
@@ -444,10 +444,10 @@ window.GAMES = window.GAMES || {};
 
   X["principi-per-una-sana-alimentazione"] = {
     quiz: [
-      ["Quale colazione è più completa?", ["Solo un caffè", "Latte o yogurt, pane o cereali, frutta", "Una brioche e una bibita", "Niente"], 1, "Carboidrati, proteine, vitamine e liquidi."],
-      ["Cosa indica la data «da consumarsi preferibilmente entro»?", ["Dopo quella data il cibo è pericoloso", "Dopo quella data può perdere qualità ma spesso è ancora sicuro", "Il giorno di produzione", "Il prezzo"], 1, "Diverso da «da consumarsi entro», che è una scadenza vera."],
-      ["Quali alimenti sono legumi?", ["Pasta e riso", "Ceci, lenticchie, fagioli", "Mele e pere", "Formaggi"], 1, "Ottima fonte di proteine vegetali e fibre."],
-      ["Perché scegliere prodotti di stagione?", ["Costano di più", "Sono più saporiti e hanno meno impatto ambientale", "Durano per sempre", "Non hanno vitamine"], 1, "Viaggiano meno e maturano in modo naturale."],
+      ["Quale colazione è più completa?", ["Succo di frutta, biscotti e marmellata", "Latte o yogurt, pane o cereali, frutta", "Caffè zuccherato e una brioche", "Solo frutta, per restare leggeri"], 1, "Carboidrati, proteine, vitamine e liquidi."],
+      ["Cosa indica la data «da consumarsi preferibilmente entro»?", ["Dopo quella data può perdere qualità ma spesso è ancora sicuro", "Dopo quella data è pericoloso e va sempre buttato", "È il giorno in cui l'alimento è stato confezionato", "È il termine entro cui il negozio può venderlo a prezzo pieno"], 0, "Diverso da «da consumarsi entro», che è una scadenza vera."],
+      ["Quali alimenti sono legumi?", ["Riso, farro, orzo", "Zucchine, carote, spinaci", "Noci, mandorle, nocciole", "Ceci, lenticchie, fagioli"], 3, "Ottima fonte di proteine vegetali e fibre."],
+      ["Perché scegliere prodotti di stagione?", ["Contengono più zuccheri e danno più energia", "Si conservano più a lungo senza frigorifero", "Sono più saporiti e hanno meno impatto ambientale", "Costano di più e quindi sono migliori"], 2, "Viaggiano meno e maturano in modo naturale."],
       ["Quale bevanda è la migliore per idratarsi?", ["Bibita zuccherata", "Acqua", "Energy drink", "Succo con zucchero aggiunto"], 1, "Non ha calorie e idrata."]
     ],
     vf: [
@@ -480,10 +480,10 @@ window.GAMES = window.GAMES || {};
 
   X["il-sistema-nervoso"] = {
     quiz: [
-      ["Quale parte del neurone riceve i segnali?", ["Assone", "Dendriti", "Mielina", "Sinapsi"], 1, "L'assone invece trasmette il segnale ad altre cellule."],
-      ["Il midollo spinale è protetto…", ["Dal cranio", "Dalla colonna vertebrale", "Dalle coste", "Dal bacino"], 1, "Corre dentro il canale vertebrale."],
-      ["Quale lobo elabora la vista?", ["Frontale", "Occipitale", "Temporale", "Parietale"], 1, "Si trova nella parte posteriore del cervello."],
-      ["Cos'è un arco riflesso?", ["Un movimento volontario", "Una risposta automatica che passa dal midollo spinale", "Un esercizio di stretching", "Un ormone"], 1, "Ad esempio togliere la mano da qualcosa che scotta."],
+      ["Quale parte del neurone riceve i segnali?", ["Dendriti", "Assone", "Guaina mielinica", "Terminali sinaptici"], 0, "L'assone invece trasmette il segnale ad altre cellule."],
+      ["Il midollo spinale è protetto…", ["Dalla gabbia toracica", "Dalla scatola cranica", "Dalle ossa del bacino", "Dalla colonna vertebrale"], 3, "Corre dentro il canale vertebrale."],
+      ["Quale lobo elabora la vista?", ["Frontale", "Temporale", "Occipitale", "Parietale"], 2, "Si trova nella parte posteriore del cervello."],
+      ["Cos'è un arco riflesso?", ["Una risposta volontaria decisa dalla corteccia", "Una risposta automatica che passa dal midollo spinale", "Un movimento appreso con molte ripetizioni", "Un segnale ormonale diretto ai muscoli"], 1, "Ad esempio togliere la mano da qualcosa che scotta."],
       ["L'ippocampo è importante per…", ["La vista", "La memoria", "La digestione", "Il battito"], 1, "Aiuta a formare nuovi ricordi."]
     ],
     vf: [
@@ -518,7 +518,7 @@ window.GAMES = window.GAMES || {};
     quiz: [
       ["Dove si trova la tiroide?", ["Nel cervello", "Nel collo", "Nell'addome", "Sopra i reni"], 1, "Davanti alla trachea, a forma di farfalla."],
       ["Dove si trovano i surreni?", ["Sopra i reni", "Nel collo", "Nel cervello", "Vicino al cuore"], 0, "Il nome dice tutto: sopra i reni."],
-      ["Cosa succede se il pancreas non produce insulina?", ["Niente", "Diabete di tipo 1", "Ipertiroidismo", "Asma"], 1, "La glicemia resta alta: serve l'insulina dall'esterno."],
+      ["Cosa succede se il pancreas non produce insulina?", ["Diabete di tipo 2", "Ipotiroidismo", "Diabete di tipo 1", "Ipoglicemia continua"], 2, "La glicemia resta alta: serve l'insulina dall'esterno."],
       ["Quale ormone prepara il corpo all'azione in pochi secondi?", ["Melatonina", "Adrenalina", "Insulina", "Tiroxina"], 1, "Battito e glicemia salgono subito."],
       ["Gli ormoni viaggiano…", ["Nei nervi", "Nel sangue", "Nell'aria", "Nella linfa soltanto"], 1, "Raggiungono gli organi bersaglio con la circolazione."]
     ],
@@ -553,11 +553,11 @@ window.GAMES = window.GAMES || {};
 
   X["il-sistema-immunitario"] = {
     quiz: [
-      ["Quali sono gli organi linfoidi primari?", ["Milza e tonsille", "Midollo osseo e timo", "Fegato e reni", "Cuore e polmoni"], 1, "Qui nascono e maturano i linfociti."],
-      ["Cos'è un'allergia?", ["Una risposta esagerata a sostanze innocue", "Un'infezione da batteri", "Una vitamina", "Un vaccino"], 0, "Ad esempio a pollini o acari."],
-      ["Lavarsi spesso le mani serve a…", ["Nulla", "Ridurre la diffusione dei microrganismi", "Aumentare la febbre", "Produrre anticorpi"], 1, "È una delle prime regole di prevenzione."],
-      ["L'immunità di gregge si ottiene quando…", ["Nessuno si vaccina", "Una grande parte della popolazione è immune", "Si prendono antibiotici", "Si fa sport"], 1, "Protegge anche chi non può vaccinarsi."],
-      ["La milza…", ["Produce bile", "Filtra il sangue e ospita linfociti", "Produce insulina", "Digerisce i grassi"], 1, "È un organo linfoide secondario."]
+      ["Quali sono gli organi linfoidi primari?", ["Midollo osseo e timo", "Milza e linfonodi", "Tonsille e appendice", "Fegato e milza"], 0, "Qui nascono e maturano i linfociti."],
+      ["Cos'è un'allergia?", ["Un'infezione causata da un allergene", "Una mancanza di anticorpi nel sangue", "Un attacco delle difese contro i propri organi", "Una risposta esagerata a sostanze innocue"], 3, "Ad esempio a pollini o acari."],
+      ["Lavarsi spesso le mani serve a…", ["Stimolare la produzione di anticorpi", "Eliminare per sempre i batteri dalla pelle", "Ridurre la diffusione dei microrganismi", "Rinforzare la barriera dello stomaco"], 2, "È una delle prime regole di prevenzione."],
+      ["L'immunità di gregge si ottiene quando…", ["Tutti prendono antibiotici nello stesso periodo", "Una grande parte della popolazione è immune", "Ogni persona ha già avuto almeno un'influenza", "Le persone malate restano tutte in casa"], 1, "Protegge anche chi non può vaccinarsi."],
+      ["La milza…", ["Filtra il sangue e ospita linfociti", "Produce la bile e la conserva", "Fa maturare i linfociti T", "Produce insulina e glucagone"], 0, "È un organo linfoide secondario."]
     ],
     vf: [
       ["I globuli bianchi fanno parte del sistema immunitario.", true, "Ne esistono diversi tipi: neutrofili, linfociti, monociti…"],
@@ -590,9 +590,9 @@ window.GAMES = window.GAMES || {};
     quiz: [
       ["Quale di questi riduce lo stress?", ["Dormire poco", "Attività fisica regolare", "Saltare i pasti", "Restare sempre al telefono"], 1, "Il movimento abbassa il cortisolo nel tempo."],
       ["Quante ore di sonno servono a un adolescente?", ["5–6", "8–10", "12–14", "Dipende dal meteo"], 1, "Sonno e memoria sono legati."],
-      ["La respirazione lenta agisce soprattutto su…", ["Sistema simpatico", "Sistema parasimpatico", "Ossa", "Tiroide"], 1, "Calma il sistema nervoso e rallenta il cuore."],
-      ["Cosa significa «infiammazione cronica di basso grado»?", ["Una febbre alta", "Un'infiammazione lieve ma continua, legata allo stile di vita", "Una frattura", "Un'allergia"], 1, "È collegata a sedentarietà, cattiva alimentazione e stress."],
-      ["Quale alimento ha effetti antinfiammatori?", ["Bibite zuccherate", "Olio extravergine di oliva", "Fritti", "Merendine"], 1, "È ricco di polifenoli."]
+      ["La respirazione lenta agisce soprattutto su…", ["Sistema simpatico", "Sistema parasimpatico", "Sistema somatico", "Sistema linfatico"], 1, "Calma il sistema nervoso e rallenta il cuore."],
+      ["Cosa significa «infiammazione cronica di basso grado»?", ["Un'infiammazione lieve ma continua, legata allo stile di vita", "Una risposta intensa ma breve, dovuta a una ferita", "Un'infezione nascosta che passa con gli antibiotici", "Una febbre leggera che dura qualche giorno"], 0, "È collegata a sedentarietà, cattiva alimentazione e stress."],
+      ["Quale alimento ha effetti antinfiammatori?", ["Burro e formaggi stagionati", "Bevande zuccherate", "Carni lavorate e salumi", "Olio extravergine di oliva"], 3, "È ricco di polifenoli."]
     ],
     vf: [
       ["Le emozioni possono influenzare le difese immunitarie.", true, "È uno dei principi della PNEI."],
@@ -624,10 +624,10 @@ window.GAMES = window.GAMES || {};
 
   X["adattamenti-in-quota-e-in-profondita"] = {
     quiz: [
-      ["Cos'è il mal di montagna?", ["Un'allergia", "Un malessere dovuto a una salita troppo rapida in quota", "Un infortunio", "Una vitamina"], 1, "Mal di testa, nausea, insonnia: si previene salendo con gradualità."],
-      ["Perché gli atleti si allenano in quota?", ["Per il panorama", "Per aumentare i globuli rossi", "Per perdere muscoli", "Per dormire meno"], 1, "Più globuli rossi = più ossigeno ai muscoli."],
-      ["In apnea, il riflesso d'immersione…", ["Aumenta la FC", "Rallenta il cuore per risparmiare ossigeno", "Fa sudare", "Non esiste"], 1, "Si attiva soprattutto con il viso in acqua fredda."],
-      ["Cosa fa un subacqueo per evitare la malattia da decompressione?", ["Risale velocemente", "Risale lentamente e fa soste", "Trattiene il fiato", "Scende di più"], 1, "Così l'azoto viene eliminato gradualmente."],
+      ["Cos'è il mal di montagna?", ["Un malessere dovuto a una salita troppo rapida in quota", "Una malattia dovuta al freddo intenso in quota", "Un disturbo che colpisce solo chi non è allenato", "Un'infezione respiratoria tipica della montagna"], 0, "Mal di testa, nausea, insonnia: si previene salendo con gradualità."],
+      ["Perché gli atleti si allenano in quota?", ["Per aumentare la massa muscolare", "Per respirare aria con più ossigeno", "Per abbassare la frequenza massima", "Per aumentare i globuli rossi"], 3, "Più globuli rossi = più ossigeno ai muscoli."],
+      ["In apnea, il riflesso d'immersione…", ["Accelera il cuore per distribuire ossigeno", "Dilata i vasi di braccia e gambe", "Rallenta il cuore per risparmiare ossigeno", "Aumenta la produzione di calore"], 2, "Si attiva soprattutto con il viso in acqua fredda."],
+      ["Cosa fa un subacqueo per evitare la malattia da decompressione?", ["Risale in fretta trattenendo il fiato", "Risale lentamente e fa soste", "Respira più volte prima di scendere", "Resta più a lungo in profondità"], 1, "Così l'azoto viene eliminato gradualmente."],
       ["A quale profondità la pressione è di 3 atmosfere?", ["10 m", "20 m", "30 m", "5 m"], 1, "1 atm in superficie + 1 ogni 10 m."]
     ],
     vf: [
@@ -660,11 +660,11 @@ window.GAMES = window.GAMES || {};
 
   X["psicologia-dello-sport"] = {
     quiz: [
-      ["Qual è un esempio di self-talk positivo?", ["«Sbaglierò sicuramente»", "«Calma, spingi sulle gambe»", "«Non ce la faccio»", "«È tutto inutile»"], 1, "Frasi brevi, al presente, orientate all'azione."],
-      ["La concentrazione «ampia ed esterna» serve per…", ["Visualizzare un gesto", "Leggere il campo e i movimenti degli avversari", "Rilassarsi", "Dormire"], 1, "Nel modello di Nideffer l'attenzione varia per ampiezza e direzione."],
-      ["Cos'è l'ansia cognitiva?", ["Mani sudate", "Pensieri e preoccupazioni sulla prestazione", "Battito veloce", "Crampi"], 1, "L'ansia somatica riguarda i sintomi fisici."],
-      ["Quale obiettivo è SMART?", ["«Voglio migliorare»", "«Correre 1000 m in meno di 4 minuti entro maggio»", "«Essere il migliore»", "«Allenarmi un po'»"], 1, "Specifico, misurabile, raggiungibile, rilevante, con scadenza."],
-      ["Lo stato di «flow» è…", ["Un momento di noia", "Una piena immersione nell'attività, con concentrazione e piacere", "Un infortunio", "Una dieta"], 1, "Arriva quando la sfida è adatta alle tue capacità."]
+      ["Qual è un esempio di self-talk positivo?", ["«Calma, spingi sulle gambe»", "«Non devo sbagliare»", "«Se perdo è finita»", "«Speriamo che vada bene»"], 0, "Frasi brevi, al presente, orientate all'azione."],
+      ["La concentrazione «ampia ed esterna» serve per…", ["Sentire la tensione dei propri muscoli", "Fissare il ferro prima di un tiro libero", "Ripassare mentalmente lo schema d'attacco", "Leggere il campo e i movimenti degli avversari"], 3, "Nel modello di Nideffer l'attenzione varia per ampiezza e direzione."],
+      ["Cos'è l'ansia cognitiva?", ["Battito accelerato e mani sudate", "Tensione muscolare e stomaco chiuso", "Pensieri e preoccupazioni sulla prestazione", "Stanchezza dopo una gara lunga"], 2, "L'ansia somatica riguarda i sintomi fisici."],
+      ["Quale obiettivo è SMART?", ["«Diventare il mezzofondista più forte della scuola»", "«Correre 1000 m in meno di 4 minuti entro maggio»", "«Allenarmi di più e con maggiore impegno»", "«Migliorare molto la mia resistenza quest'anno»"], 1, "Specifico, misurabile, raggiungibile, rilevante, con scadenza."],
+      ["Lo stato di «flow» è…", ["Una piena immersione nell'attività, con concentrazione e piacere", "Uno stato di rilassamento completo prima di dormire", "Un'eccitazione molto alta che precede la gara", "Una fase di noia dovuta a un compito troppo facile"], 0, "Arriva quando la sfida è adatta alle tue capacità."]
     ],
     vf: [
       ["L'ansia cognitiva riguarda i pensieri.", true, "Preoccupazioni e dubbi."],
@@ -696,10 +696,10 @@ window.GAMES = window.GAMES || {};
   X["adattamenti-fisiologici-allallenamento"] = {
     quiz: [
       ["Dopo mesi di allenamento aerobico la FC a riposo…", ["Aumenta", "Diminuisce", "Non cambia", "Si azzera"], 1, "Il cuore spinge più sangue a ogni battito."],
-      ["Cosa aumenta nei muscoli con l'allenamento di resistenza?", ["Il grasso", "Capillari e mitocondri", "Le ossa", "Il lattato a riposo"], 1, "Arriva e si usa più ossigeno."],
-      ["Quale adattamento porta l'allenamento della forza ai tendini?", ["Diventano più fragili", "Diventano più resistenti", "Si accorciano", "Nessuno"], 1, "I tendini si adattano più lentamente dei muscoli."],
+      ["Cosa aumenta nei muscoli con l'allenamento di resistenza?", ["Miofibrille e fibre IIx", "Capillari e mitocondri", "Grasso e acqua", "Lattato a riposo"], 1, "Arriva e si usa più ossigeno."],
+      ["Quale adattamento porta l'allenamento della forza ai tendini?", ["Diventano più resistenti", "Diventano più corti", "Diventano più sottili", "Restano sempre uguali"], 0, "I tendini si adattano più lentamente dei muscoli."],
       ["La soglia anaerobica di un atleta allenato…", ["È più bassa", "Si sposta più in alto", "Scompare", "È uguale a quella di un sedentario"], 1, "Può sostenere intensità più alte senza accumulare lattato."],
-      ["Perché nello sport serve un modello prestativo?", ["Per scegliere la maglia", "Per allenare le capacità che quello sport richiede", "Per vincere sempre", "Non serve"], 1, "Ogni sport ha richieste diverse."]
+      ["Perché nello sport serve un modello prestativo?", ["Per allenare tutte le capacità nella stessa misura", "Per scegliere gli atleti solo in base alla statura", "Per evitare di fare test durante la stagione", "Per allenare le capacità che quello sport richiede"], 3, "Ogni sport ha richieste diverse."]
     ],
     vf: [
       ["I tendini si adattano più lentamente dei muscoli.", true, "Per questo i carichi vanno aumentati con gradualità."],
@@ -730,10 +730,10 @@ window.GAMES = window.GAMES || {};
 
   X["alimentazione-e-sport-integratori-e-doping"] = {
     quiz: [
-      ["Come capisci quanto liquido hai perso in allenamento?", ["Guardando l'orologio", "Pesandoti prima e dopo", "Contando i passi", "Non si può"], 1, "Ogni chilo perso è circa un litro di liquidi."],
-      ["Le bevande sportive servono soprattutto…", ["Sempre, anche a riposo", "Negli sforzi lunghi oltre l'ora", "Al posto della colazione", "Per dormire meglio"], 1, "Negli sforzi brevi basta l'acqua."],
-      ["Cos'è un'esenzione a fini terapeutici (TUE)?", ["Un integratore", "Il permesso di usare un farmaco vietato per una malattia certificata", "Un test fisico", "Una dieta"], 1, "Va richiesta prima, con documentazione medica."],
-      ["Le proteine dopo l'allenamento servono a…", ["Dare energia immediata", "Riparare e costruire i muscoli", "Idratare", "Aumentare il grasso"], 1, "Insieme ai carboidrati favoriscono il recupero."],
+      ["Come capisci quanto liquido hai perso in allenamento?", ["Contando i bicchieri bevuti", "Misurando il battito a riposo", "Guardando quanto è bagnata la maglia", "Pesandoti prima e dopo"], 3, "Ogni chilo perso è circa un litro di liquidi."],
+      ["Le bevande sportive servono soprattutto…", ["In ogni allenamento, anche breve", "A riposo, durante la giornata", "Negli sforzi lunghi oltre l'ora", "Solo negli sport di forza"], 2, "Negli sforzi brevi basta l'acqua."],
+      ["Cos'è un'esenzione a fini terapeutici (TUE)?", ["Il certificato medico che autorizza a praticare sport agonistico", "Il permesso di usare un farmaco vietato per una malattia certificata", "Il documento che garantisce che un integratore è sicuro", "Il rinvio di un controllo antidoping per motivi di salute"], 1, "Va richiesta prima, con documentazione medica."],
+      ["Le proteine dopo l'allenamento servono a…", ["Riparare e costruire i muscoli", "Dare energia immediata", "Ricaricare il glicogeno", "Reintegrare acqua e sali"], 0, "Insieme ai carboidrati favoriscono il recupero."],
       ["Qual è il primo segnale di disidratazione?", ["Febbre", "Sete", "Fame", "Sonno"], 1, "Quando hai sete hai già perso liquidi."]
     ],
     vf: [
@@ -766,10 +766,10 @@ window.GAMES = window.GAMES || {};
   X["disabilita-e-sport-le-paralimpiadi"] = {
     quiz: [
       ["Quale sport paralimpico si gioca con una palla sonora?", ["Sitting volley", "Goalball", "Basket in carrozzina", "Tiro con l'arco"], 1, "È pensato per atleti con disabilità visiva."],
-      ["Nel sitting volley gli atleti…", ["Giocano in piedi", "Giocano seduti a terra", "Usano due palloni", "Giocano in acqua"], 1, "La rete è più bassa e il campo più piccolo."],
-      ["Chi accompagna un corridore cieco in pista?", ["L'allenatore", "Una guida legata con un cordino", "Un arbitro", "Nessuno"], 1, "Atleta e guida corrono insieme."],
-      ["Cosa sono le barriere architettoniche?", ["Muri antirumore", "Ostacoli che impediscono a tutti di usare spazi e servizi", "Recinzioni del campo", "Regole sportive"], 1, "Esempio: scale senza rampa."],
-      ["Cosa significa «inclusione» nello sport?", ["Far giocare solo i più bravi", "Permettere a tutti di partecipare, adattando regole e spazi", "Separare le persone", "Eliminare le gare"], 1, "Lo sport è di tutti."]
+      ["Nel sitting volley gli atleti…", ["Giocano in carrozzina", "Giocano in piedi con una guida", "Giocano seduti a terra", "Giocano bendati"], 2, "La rete è più bassa e il campo più piccolo."],
+      ["Chi accompagna un corridore cieco in pista?", ["Un cane addestrato per la gara", "Una guida legata con un cordino", "Un compagno che corre dietro", "Un segnale acustico al traguardo"], 1, "Atleta e guida corrono insieme."],
+      ["Cosa sono le barriere architettoniche?", ["Ostacoli che impediscono a tutti di usare spazi e servizi", "Strutture che proteggono gli spettatori durante le gare", "Regole che limitano il numero di iscritti a una società", "Segnali che indicano le uscite di sicurezza"], 0, "Esempio: scale senza rampa."],
+      ["Cosa significa «inclusione» nello sport?", ["Far assistere tutti alla partita, anche chi non può giocare", "Creare gruppi separati, divisi per livello e per condizione", "Usare le stesse identiche regole per tutti, senza eccezioni", "Permettere a tutti di partecipare, adattando regole e spazi"], 3, "Lo sport è di tutti."]
     ],
     vf: [
       ["Il goalball si gioca con una palla che contiene sonagli.", true, "Gli atleti la localizzano con l'udito."],

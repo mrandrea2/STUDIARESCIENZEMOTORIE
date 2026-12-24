@@ -9,20 +9,20 @@
 /* ---------------- METODOLOGIA DELL'ALLENAMENTO ---------------- */
 const NEW_G_MET = {
   quiz: [
-    ["Nel linguaggio della metodologia, che cos'è la «dose»?", ["L'esercizio scelto", "Il cambiamento desiderato", "La quantità di lavoro: durata, ripetizioni, intensità, recuperi", "Il modo di organizzare l'esercizio"], 2, "Obiettivo = cambiamento, mezzo = esercizio, metodo = organizzazione, dose = quantità."],
+    ["Nel linguaggio della metodologia, che cos'è la «dose»?", ["Il cambiamento che si vuole ottenere con il programma", "La quantità di lavoro: durata, ripetizioni, intensità, recuperi", "L'esercizio scelto: corsa, salti, squat, una situazione di gioco", "Il modo di organizzare il lavoro: continuo, a circuito, a intervalli"], 1, "Obiettivo = cambiamento, mezzo = esercizio, metodo = organizzazione, dose = quantità."],
     ["Dopo tre rampe di scale salgono frequenza cardiaca e ventilazione. È…", ["Un adattamento", "Una risposta acuta", "Una supercompensazione", "Un sovrallenamento"], 1, "L'adattamento è il cambiamento stabile che si osserva dopo settimane."],
-    ["Nel modello fitness-fatica la prestazione è…", ["La somma di fitness e fatica", "Base + effetto favorevole − fatica", "Solo l'effetto favorevole", "Il VO₂max"], 1, "La fatica sale e scende più in fretta dell'effetto favorevole."],
+    ["Nel modello fitness-fatica la prestazione è…", ["Base + effetto favorevole − fatica", "Base + fatica − effetto favorevole", "Effetto favorevole × fatica", "Base − effetto favorevole"], 0, "La fatica sale e scende più in fretta dell'effetto favorevole."],
     ["60 minuti di allenamento con RPE 5 valgono…", ["65 UA", "120 UA", "300 UA", "600 UA"], 2, "Session-RPE: RPE × minuti = 5 × 60 = 300 unità arbitrarie."],
     ["Settimana da 1240 UA, media delle quattro precedenti 1000 UA. Il rapporto acuto:cronico è…", ["0,81", "1,24", "2,24", "240"], 1, "1240 ÷ 1000 = 1,24. Ma il rapporto non prevede chi si farà male."],
     ["Con una 1RM di 80 kg, 60 kg corrispondono al…", ["60%", "70%", "75%", "80%"], 2, "60 ÷ 80 = 0,75."],
-    ["Che cosa indica la RIR?", ["Il recupero tra le serie", "Le ripetizioni ancora possibili a fine serie, stimate", "La ripetizione più lenta", "Il carico massimo"], 1, "È una stima, non una garanzia."],
-    ["Secondo il principio di Fick, il consumo di ossigeno è…", ["FC × pressione", "Gittata cardiaca × differenza artero-venosa di O₂", "Ventilazione × FC", "Lattato × tempo"], 1, "V̇O₂ = Q × (CaO₂ − CvO₂), con Q = FC × gittata sistolica."],
+    ["Che cosa indica la RIR?", ["Il recupero in minuti tra una serie e la successiva", "La percentuale del massimale usata nella serie", "Le ripetizioni totali svolte in una seduta", "Le ripetizioni ancora possibili a fine serie, stimate"], 3, "È una stima, non una garanzia."],
+    ["Secondo il principio di Fick, il consumo di ossigeno è…", ["Frequenza cardiaca × pressione arteriosa media", "Ventilazione × quantità di O₂ nell'aria", "Gittata cardiaca × differenza artero-venosa di O₂", "Gittata sistolica × volume corrente"], 2, "V̇O₂ = Q × (CaO₂ − CvO₂), con Q = FC × gittata sistolica."],
     ["Due atleti con lo stesso VO₂max corrono a 12 km/h consumando 40 e 45 mL/kg/min. Chi è più economico?", ["Quello che consuma 45", "Quello che consuma 40", "Sono uguali", "Non si può dire nulla"], 1, "Usa una frazione minore del suo massimo (67% contro 75%)."],
-    ["Che cosa misura l'impulso?", ["Il picco di forza", "L'area sotto la curva forza-tempo", "La velocità massima", "Il tempo di reazione"], 1, "A parità di picco, una spinta più lunga dà più impulso."],
-    ["Nel tapering di solito…", ["Si aumenta il volume", "Si riduce il volume e si mantiene l'intensità", "Si smette di allenarsi", "Si fa solo lavoro intenso"], 1, "Circa due settimane, volume ridotto del 41–60%, intensità e frequenza invariate."],
-    ["Con un tempo di volo di 0,50 s l'altezza del salto è circa…", ["15 cm", "30,7 cm", "50 cm", "61 cm"], 1, "h = g × t² / 8 = 9,81 × 0,25 / 8 ≈ 0,307 m."],
-    ["Una misura è «affidabile» quando…", ["È pertinente allo scopo", "A parità di condizioni si ripete", "Coglie variazioni utili", "Dà sempre lo stesso voto"], 1, "Validità = pertinenza; sensibilità = cogliere cambiamenti importanti."],
-    ["Nel modello STEP la «T» sta per…", ["Tempo", "Tecnica", "Compito (task)", "Terreno"], 2, "Spazio, compito (task), attrezzatura (equipment), persone."]
+    ["Che cosa misura l'impulso?", ["Il punto più alto della curva di forza", "L'area sotto la curva forza-tempo", "La pendenza iniziale della curva", "La durata della fase di volo"], 1, "A parità di picco, una spinta più lunga dà più impulso."],
+    ["Nel tapering di solito…", ["Si riduce il volume e si mantiene l'intensità", "Si riduce l'intensità e si aumenta il volume", "Si aumentano insieme volume e intensità", "Si interrompe l'allenamento per due settimane"], 0, "Circa due settimane, volume ridotto del 41–60%, intensità e frequenza invariate."],
+    ["Con un tempo di volo di 0,50 s l'altezza del salto è circa…", ["12,3 cm", "50,0 cm", "61,3 cm", "30,7 cm"], 3, "h = g × t² / 8 = 9,81 × 0,25 / 8 ≈ 0,307 m."],
+    ["Una misura è «affidabile» quando…", ["Misura proprio ciò che dichiara", "Coglie anche le piccole variazioni", "A parità di condizioni si ripete", "Non dipende da chi la esegue"], 2, "Validità = pertinenza; sensibilità = cogliere cambiamenti importanti."],
+    ["Nel modello STEP la «T» sta per…", ["Tempo (time)", "Compito (task)", "Terreno (turf)", "Tecnica (technique)"], 1, "Spazio, compito (task), attrezzatura (equipment), persone."]
   ],
   vf: [
     ["Lo stesso mezzo, la corsa, può servire a obiettivi diversi.", true, "Con pause brevi si accumula lavoro, con pause ampie si protegge la qualità."],
@@ -111,17 +111,17 @@ const NEW_G_DIG = {
     ["Quale struttura ha al suo interno un capillare linfatico?", ["Microvillo", "Villo", "Mucina", "Giunzione stretta"], 1, "Il villo contiene capillari e un vaso linfatico centrale; il microvillo è parte di una sola cellula."],
     ["Dopo l'arrivo di chimo acido, quale segnale stimola il bicarbonato pancreatico?", ["Gastrina", "Insulina", "Secretina", "Glucagone"], 2, "La secretina viene liberata dal duodeno quando arriva chimo acido."],
     ["Quale processo consuma ATP direttamente?", ["Diffusione tramite GLUT5", "Diffusione tramite GLUT2", "Osmosi", "Pompa Na⁺/K⁺"], 3, "La pompa espelle 3 Na⁺ e introduce 2 K⁺ usando ATP."],
-    ["Che cosa distingue un chilomicrone da una micella?", ["Il chilomicrone si forma nell'enterocita", "Il chilomicrone si forma nel lume", "La micella va nella linfa", "Sono la stessa cosa"], 0, "Le micelle portano i lipidi ai microvilli; nell'enterocita si assemblano i chilomicroni."],
-    ["Quale evento aumenta la captazione di glucosio nel muscolo durante lo sforzo?", ["Secrezione di bile", "Traslocazione di GLUT4", "Chiusura del piloro", "Riduzione dei villi"], 1, "La contrazione sposta GLUT4 verso la membrana della fibra."],
-    ["La bile è…", ["Un enzima che digerisce i grassi", "Una secrezione che disperde i grassi in goccioline", "Un ormone", "Prodotta dal pancreas"], 1, "I sali biliari aumentano la superficie su cui lavora la lipasi."],
-    ["Se il pH scende da 5 a 2, gli ioni H⁺…", ["Triplicano", "Aumentano di 100 volte", "Aumentano di 1000 volte", "Diminuiscono"], 2, "Tre unità di pH = 10³."],
+    ["Che cosa distingue un chilomicrone da una micella?", ["Il chilomicrone si forma nel lume intestinale", "La micella entra nella linfa e il chilomicrone no", "Il chilomicrone si forma nell'enterocita", "Il chilomicrone trasporta solo zuccheri"], 2, "Le micelle portano i lipidi ai microvilli; nell'enterocita si assemblano i chilomicroni."],
+    ["Quale evento aumenta la captazione di glucosio nel muscolo durante lo sforzo?", ["Aumento della secrezione di bile", "Traslocazione di GLUT4", "Apertura di SGLT1", "Rilascio di secretina"], 1, "La contrazione sposta GLUT4 verso la membrana della fibra."],
+    ["La bile è…", ["Una secrezione che disperde i grassi in goccioline", "Un enzima che spezza i legami dei grassi", "Un ormone che stimola il pancreas", "Un succo acido che uccide i batteri"], 0, "I sali biliari aumentano la superficie su cui lavora la lipasi."],
+    ["Se il pH scende da 5 a 2, gli ioni H⁺…", ["Aumentano di 3 volte", "Aumentano di 30 volte", "Diminuiscono di 1000 volte", "Aumentano di 1000 volte"], 3, "Tre unità di pH = 10³."],
     ["Il fruttosio entra nell'enterocita soprattutto tramite…", ["SGLT1", "GLUT5", "GLUT4", "PEPT1"], 1, "Glucosio e galattosio usano SGLT1 con il sodio."],
-    ["Il glicogeno muscolare…", ["Mantiene la glicemia", "Serve soprattutto alla fibra che lo ha accumulato", "Viene ceduto al fegato", "Si trova nello stomaco"], 1, "Il muscolo non può liberare direttamente glucosio nel sangue."],
+    ["Il glicogeno muscolare…", ["Viene ceduto al sangue per sostenere la glicemia", "Passa da un muscolo all'altro secondo il bisogno", "Serve soprattutto alla fibra che lo ha accumulato", "Torna al fegato alla fine dello sforzo"], 2, "Il muscolo non può liberare direttamente glucosio nel sangue."],
     ["500 mL di bevanda al 6% contengono…", ["6 g", "30 g", "60 g", "300 g"], 1, "6 g ogni 100 mL × 5 = 30 g di carboidrati."],
     ["Un'atleta perde 0,6 kg, beve 0,55 L e produce 0,10 L di urina in 90 minuti. Il sudore è circa…", ["0,45 L", "0,70 L/h", "1,25 L/h", "0,25 L"], 1, "0,60 + 0,55 − 0,10 = 1,05 L in 1,5 h = 0,70 L/h."],
-    ["L'aumento di I-FABP dopo una gara indica…", ["Nausea certa", "Stress degli enterociti, anche senza sintomi", "Un'infezione", "Disidratazione"], 1, "Un marcatore non misura un sintomo."],
+    ["L'aumento di I-FABP dopo una gara indica…", ["La presenza certa di nausea e vomito", "Stress degli enterociti, anche senza sintomi", "Un'infezione batterica dell'intestino", "Un assorbimento più rapido dei nutrienti"], 1, "Un marcatore non misura un sintomo."],
     ["Bere troppa acqua rispetto alle perdite può causare…", ["Iperglicemia", "Iponatriemia", "Acidosi", "Ipertensione"], 1, "Il sodio del sangue si diluisce."],
-    ["I sali biliari vengono recuperati soprattutto…", ["Nello stomaco", "Nel duodeno", "Nell'ileo terminale", "Nel colon"], 2, "Nell'ileo terminale si recuperano sali biliari e vitamina B12."]
+    ["I sali biliari vengono recuperati soprattutto…", ["Nell'ileo terminale", "Nel duodeno", "Nello stomaco", "Nel colon sinistro"], 0, "Nell'ileo terminale si recuperano sali biliari e vitamina B12."]
   ],
   vf: [
     ["Il boccone passa dentro il fegato.", false, "Il fegato invia bile; i nutrienti assorbiti lo raggiungono con il sangue portale."],

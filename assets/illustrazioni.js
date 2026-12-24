@@ -690,13 +690,14 @@ window.ILL = (function () {
       ${lab(200, 266, "Ghiaccio mai a contatto diretto con la pelle", "sm", "middle")}
     `, "0 0 400 280"),
     pressione: S(`
-      <circle class="b3 sk" cx="200" cy="44" r="24"/>
-      <path class="b3 sk" d="M170 70 H230 L250 170 H150Z"/>
-      <path class="b3 sk" d="M170 76 L120 150 L108 220 M230 76 L280 150 L292 220" fill="none"/>
-      <path class="b3 sk" d="M160 170 L150 290 M240 170 L250 290" fill="none"/>
-      ${[[134, 128, "Omerale", 30, 120], [174, 186, "Femorale", 30, 214]].map(([x, y, t, lx, ly], k) => `<g class="fi" style="--k:${k}"><circle class="o" cx="${x}" cy="${y}" r="9"/>${lab(lx, ly, t)}</g>`).join("")}
-      <path class="lt" d="M126 128 L98 120 M166 186 L104 210"/>
-      ${lab(390, 100, "1. Premi sulla ferita", "", "end")}${lab(390, 118, "con garza e mano", "sm", "end")}${lab(390, 160, "2. Se non basta:", "", "end")}${lab(390, 178, "premi l'arteria contro", "sm", "end")}${lab(390, 194, "l'osso, a monte", "sm", "end")}
-    `, "0 0 400 300")
+      ${lab(200, 26, "Ferita che sanguina: due passi", "", "middle")}
+      <path class="b3 sk" d="M20 86 H250 Q290 86 300 104 L356 100 Q372 100 372 114 Q372 130 356 130 L300 134 Q290 150 250 150 H20"/>
+      <path class="o" d="M196 104 Q212 98 226 108 Q222 124 206 122 Q194 118 196 104Z"/>
+      <g class="fi" style="--k:0"><rect class="b sk" x="180" y="74" width="62" height="34" rx="8"/><path class="lo" d="M211 40 V66 M201 56 L211 67 L221 56"/></g>
+      <g class="fi" style="--k:1"><rect class="n" x="92" y="78" width="22" height="80" rx="4"/><path class="lt" d="M103 78 V60 M88 60 H118"/></g>
+      <path class="ld" d="M116 172 H180 M116 166 V178 M180 166 V178"/>${lab(148, 194, "5–7 cm", "sm", "middle")}
+      ${lab(230, 220, "1. Premi forte sulla ferita", "", "start")}${lab(230, 238, "con garza e mano, senza sollevare", "sm", "start")}
+      ${lab(14, 220, "2. Se non basta: laccio", "", "start")}${lab(14, 238, "solo su un arto, da chi sa usarlo", "sm", "start")}${lab(14, 256, "o con la guida del 112", "sm", "start")}
+    `, "0 0 440 270")
   };
 })();

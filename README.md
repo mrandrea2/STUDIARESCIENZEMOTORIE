@@ -172,3 +172,11 @@ Tutto resta salvato **solo sul dispositivo dello studente**, nel browser. Il sit
 - «Riprendi da dove eri» riapre la lezione alla slide lasciata; ogni slide ha un indirizzo (`#/argomento/<id>/lezione/s7`).
 - La ricerca trova le parole anche dentro le lezioni e porta alla slide giusta.
 - Argomento precedente e successivo in fondo a ogni pagina, schede con passi fatti e minuti che restano.
+
+## Mini manuali di studio (dicembre 2026)
+
+- 26 manuali brevi (uno per argomento, più «Metodo di studio») in `data/manuali/`: spiegazione, esempi svolti, applicazioni nello sport, domanda di controllo in ogni capitolo, errori comuni, esempio di esposizione.
+- Nuova scheda «Manuale» in ogni argomento, scaffale `#/manuali` e cinque PDF per classe in `docs/`.
+- «Lo so spiegare?»: gli obiettivi di ogni lezione sono diventati un'autovalutazione.
+- Riscritte le opzioni di 221 domande dei quiz; aggiornati i dati OMS, il primo soccorso (ERC 2025) e l'antidoping (Lista 2027).
+- `strumenti/indice-manuali.mjs` controlla i testi, `strumenti/pdf-manuali.py` rigenera i PDF.
