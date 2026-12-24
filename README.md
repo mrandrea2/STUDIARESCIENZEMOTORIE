@@ -22,6 +22,13 @@ data/approfondimenti.js  APPROFONDIMENTI: i laboratori esterni del prof. mostrat
 data/laboratori.js  LABORATORIO di ogni argomento: esperienze, strumenti, modelli 3D, link
 assets/lab.js       il funzionamento degli strumenti interattivi del laboratorio
 assets/illustrazioni.js  i disegni delle slide (SVG con etichette in italiano)
+data/uda.js         UNITÀ DI APPRENDIMENTO: due per classe, una per quadrimestre
+data/pratica.js     LABORATORIO PRATICO: test, esercitazioni con raccolta dati, circuiti pronti
+data/esercizi.js    gli esercizi con la figura, l'errore da evitare e le varianti
+data/sport-individuali.js, data/sport-squadra.js  gli SPORT (regole, progressioni, esercizi, percorsi, storia)
+assets/pratica.js   il funzionamento di queste tre sezioni (e il timer)
+assets/campi.js     i campi di gioco in scala · assets/figure.js le figure degli esercizi
+assets/sezioni.css  la grafica di queste tre sezioni
 ```
 
 ## Pubblicare: GitHub + Vercel
@@ -53,6 +60,12 @@ Apri `data/topics.js` su GitHub, clicca la matita e aggiungi una riga nell'elenc
 ## Approfondimenti (riquadri cliccabili)
 
 In `data/approfondimenti.js` ci sono i laboratori esterni del prof. («Metabolismo 3D», «Cellule in equilibrio»). Ogni blocco ha titolo, testo, indirizzo, l'elenco `classi` (le pagine di classe in cui compare: Metabolismo 3D in seconda e terza, Cellule in equilibrio in quarta e quinta) e l'elenco `temi` degli argomenti in cui deve comparire. Il sito li mostra come grandi riquadri colorati (mai come link scritti) nelle pagine di classe e nelle schede Lezione e Laboratorio. Per aggiungerne uno, copia un blocco e cambia i testi.
+
+## Unità di apprendimento, Laboratorio pratico, Sport
+
+- **Unità di apprendimento** (`#/uda`): dieci unità, due per classe, che insieme coprono tutti gli argomenti dell'anno. Ognuna ha domanda guida, aggancio, argomenti in ordine, piano settimana per settimana (aula, palestra, casa, controllo), una lezione tipo con i tempi, pratica, compito di realtà con ruoli, rubrica con autovalutazione, collegamenti e riflessione. In fondo alla pagina, otto modi di organizzare una lezione. Si stampano. I testi sono in `data/uda.js`.
+- **Laboratorio pratico** (`#/pratica`): 26 test con protocollo, calcolo e registro dei risultati; 37 esercizi disegnati; circuiti pronti o creati dallo studente, con timer a tutto schermo e segnali sonori; 10 esercitazioni con ipotesi, tabella dei dati, grafico e conclusione, anche da stampare. Testi in `data/pratica.js` ed `data/esercizi.js`.
+- **Sport** (`#/sport`): 12 individuali e 8 di squadra, senza indicare la classe. Per ognuno: campo in scala, regole essenziali e novità del regolamento, fondamentali, progressione in cinque tappe, esercizi, percorso a stazioni con timer, casi da arbitro, storia e spunti per le altre materie. Per aggiungerne uno copia un blocco in `data/sport-individuali.js` o `data/sport-squadra.js` e, se serve, disegna il campo in `assets/campi.js`.
 
 ## Strumenti per studiare
 

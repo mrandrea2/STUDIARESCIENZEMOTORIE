@@ -53,7 +53,7 @@ https://studiarescienzemotorie.vercel.app. Claude è autorizzato a fare commit e
   da esporre a voce con cronometro, poi risposta modello e punti chiave; `mem._int`).
 - Progressi degli studenti solo nel browser (`localStorage` `ssm-progressi-v1`, profilo fitness `ssm-fitness-v1`).
 - `sw.js` (app installabile e offline): rete prima, copia salvata se offline. **Aumentare `VERSIONE`**
-  (ora `ssm-v32`) a ogni modifica importante. `README.md` descrive le funzioni: aggiornarlo se cambiano.
+  (ora `ssm-v33`) a ogni modifica importante. `README.md` descrive le funzioni: aggiornarlo se cambiano.
 
 ## Mini manuali di studio (dicembre 2026)
 - Un manuale breve per ogni argomento, più «Metodo di studio»: testi in `data/manuali/<id>.md`, scheda **Manuale** di ogni argomento
@@ -66,12 +66,26 @@ https://studiarescienzemotorie.vercel.app. Claude è autorizzato a fare commit e
 - Lo studente scrive la prima idea e quella finale, segna i capitoli «La sapevo / Da rivedere» (`mem._man`) e gli obiettivi (`mem._ob`): tutto solo nel browser.
 - Quiz: le opzioni sbagliate devono essere **errori plausibili** e lunghe più o meno come quella giusta.
 - Fonti aggiornate: OMS (scheda malattie croniche dicembre 2026), linee guida ERC 2025 per il primo soccorso, Lista WADA 2027 (cambia ogni 1° gennaio).
-- Le UdA con compito di realtà (documento PROPOSTA_UdA_sito nel progetto) restano **in sospeso**: servono le risposte del prof.
+
+## Unità di apprendimento, Laboratorio pratico, Sport (dicembre 2026)
+- Tre sezioni separate dagli argomenti, volute dal prof. Codice in `assets/pratica.js` (`window.PRA`, riceve gli strumenti di `app.js` in `HP`),
+  grafica in `assets/sezioni.css`, disegni in `assets/campi.js` (campi in scala) e `assets/figure.js` (figure degli esercizi, fatte di angoli).
+- **UdA** `#/uda[/<classe>|/<id>]` (`data/uda.js`): **due per classe, una per quadrimestre** (id `1a`…`5b`). Insieme devono coprire tutti gli argomenti
+  della classe in `CLASSI`: se si sposta un argomento, aggiornare anche `temi` e `piano`. Ritmo: 2 ore di teoria e 1 di pratica a settimana.
+  Contengono esempi di organizzazione (piano settimanale, lezione tipo, otto modelli `UDA_MODELLI`, ruoli, rubrica). Stampa `#/stampa/uda-<id>`.
+- **Laboratorio pratico** `#/pratica` (`/test`, `/esercizi`, `/circuiti`, `/esercitazioni/<id>`, `/esperienze`): `data/pratica.js` e `data/esercizi.js`.
+  I calcoli dei test sono in `CALC`, le fasce con la fonte in `PRATICA.fasce`. Beep test sempre **in metri**. Stampa `#/stampa/lab-<id>`.
+- **Sport** `#/sport[/individuali|/squadra|/<id>]`: **mai indicare la classe o l'annualità**. Regole verificate a dicembre 2026
+  (basket FIBA ottobre 2026, badminton 3×15 dal 4 gennaio 2027, pallavolo 2025-2028, judo 2025-2028, pallamano luglio 2025, IFAB 2026/27): il campo `nov`
+  dice che cosa è cambiato, da ricontrollare ogni anno. A scuola niente placcaggi, leve o strangolamenti. Stampa `#/stampa/sport-<id>`.
+- Dati dello studente solo nel browser: `mem._tst` (test), `mem._esp` (esercitazioni), `mem._uda` (riflessioni, rubrica), `mem._sp` (tappe degli sport).
+- Menu: in alto 1ª-5ª, Unità, Pratica, Sport, Sfida; in basso sul telefono Home, Classi, Pratica, Sport, Cerca (Sfida e Trofei restano in home).
 
 ## Aspetto (dicembre 2026, «La pista»)
 - `assets/design.css` si carica dopo `style.css` e contiene il disegno attuale: modificare lì. Un colore pieno per classe,
   niente sfumature decorative, niente comparse allo scorrimento, etichette in minuscolo.
 - Home: titolo, «Riprendi da dove eri», **le classi come cinque corsie di pista** (`classTiles()`, `.track/.lane`, barra = percorso svolto),
+  i tre ingressi a Unità, Laboratorio pratico e Sport,
   poi profilo fisico e VO₂max, strumenti di memoria, accessibilità, domanda del giorno, metodo di studio. Non toglierne nessuno.
 - Lezione: `#/argomento/<id>/lezione/s<n>` apre la slide n; «Indice», titolo della slide dopo, frecce della tastiera.
 - `#/cerca` cerca anche dentro le slide (`slideIndex()`); tasto `/` da computer. In fondo a ogni argomento: precedente e successivo della classe.

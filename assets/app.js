@@ -373,6 +373,7 @@
         ${resumeHtml(lastT)}
       </div></section>
       ${classTiles()}
+      ${window.PRA.porte(HP)}
       ${MN["metodo-di-studio"] ? `<section class="wrap section mn-home">${manBanner()}</section>` : ""}
       <section class="wrap section fb-two">
         ${window.fitBanner ? window.fitBanner() : ""}
@@ -447,7 +448,7 @@
         <h1>Le classi<em>Scegli la tua corsia</em></h1>
       </div></section>
       ${classTiles()}
-      <section class="wrap section"><a class="btn ghost full rv" href="#/cerca">${I.search} Cerca un argomento</a></section>`;
+      <section class="wrap section"><a class="btn ghost full" href="#/uda">${I.map} Unità di apprendimento, due per classe</a><a class="btn ghost full" style="margin-top:10px" href="#/cerca">${I.search} Cerca un argomento</a></section>`;
   }
 
   function pageClasse(c) {
@@ -467,7 +468,7 @@
       </div></section>
       <section class="wrap section" style="padding-top:10px">
         <div class="grid">${ts.map((t, i) => topicCard(t, i, i + 1)).join("")}</div>
-      </section>${(() => { const l = APF.filter(a => (a.classi || []).includes(c)); return l.length ? `
+      </section>${window.PRA.udaClasse(HP, c)}${(() => { const l = APF.filter(a => (a.classi || []).includes(c)); return l.length ? `
       <section class="wrap section">
         <div class="section-head rv"><div><p class="kicker">Laboratorio del prof. · classi ${PL[c]}</p><h2>Esplora e <span class="gt">approfondisci</span>:</h2></div></div>
         <div class="apf-grid${l.length === 1 ? " one" : ""}">${l.map(apfTile).join("")}</div>
@@ -485,6 +486,8 @@
   const flat = x => x == null ? "" : typeof x === "string" ? x : Array.isArray(x) ? x.map(flat).join(" ") : typeof x === "object" ? Object.entries(x).filter(([k]) => !["t", "svg", "bg", "src", "fig", "credit"].includes(k)).map(([, v]) => flat(v)).join(" ") : "";
   const slideIndex = () => SIDX || (SIDX = T.filter(t => L[t.id]).flatMap(t => L[t.id].slides.map((s, i) => ({ t, i, s })).filter(x => !["cover", "fonti"].includes(x.s.t)).map(x => { const tx = flat([x.s.lead, x.s.big, x.s.cards, x.s.items, x.s.left, x.s.right, x.s.steps, x.s.stats, x.s.rows, x.s.defs, x.s.cols, x.s.note]).replace(/\s+/g, " ").trim(); return { t: x.t, i: x.i, h: x.s.title || "", tx, n: norm(tx), nh: norm(x.s.title || "") }; })));
   const cut = (tx, at, len) => { const a = Math.max(0, at - 45), b = Math.min(tx.length, at + len + 75); return (a ? "…" : "") + esc(tx.slice(a, at)) + "<mark>" + esc(tx.slice(at, at + len)) + "</mark>" + esc(tx.slice(at + len, b)) + (b < tx.length ? "…" : ""); };
+  let PIDX = null;
+  const praIndex = () => PIDX || (PIDX = window.PRA.indice().map(x => { const tx = x.tx.replace(/\s+/g, " ").trim(); return { ...x, tx, n: norm(tx), nh: norm(x.h) }; }));
   let MIDX = null;
   const manIndex = () => MIDX || (MIDX = Promise.all(Object.keys(MN).filter(id => byId[id]).map(id => loadMan(id).then(M => M.cap.map((c, i) => { const tx = manText(c).slice(1).join(" "); return { t: byId[id], i, h: c.h, nh: norm(c.h), tx, n: norm(tx) }; })).catch(() => []))).then(a => a.flat()));
   function pageCerca(q) {
@@ -514,12 +517,14 @@
         if (!out.length) res.innerHTML = "";
         res.insertAdjacentHTML(out.length > 3 ? "afterbegin" : "beforeend", `<section class="s-sl"><h2>Dentro le lezioni</h2><p class="muted">${sl.length} slide ne parlano${sl.length > 8 ? ", ecco le prime 8" : ""}.</p>${sl.slice(0, 8).map(x => { const at = x.n.length === x.tx.length ? x.n.indexOf(n) : -1; return `<a href="#/argomento/${x.t.id}/lezione/s${x.i + 1}" style="${kVars(topicClass(x.t))}"><b>${esc(x.h)}</b><small>${esc(x.t.titolo)}, slide ${x.i + 1}</small><span>${at >= 0 ? cut(x.tx, at, n.length) : esc(x.tx.slice(0, 120)) + "…"}</span></a>`; }).join("")}</section>`);
       }
+      const pr = n.length > 2 ? praIndex().filter(x => x.nh.includes(n) || x.n.includes(n)).sort((a, b) => b.nh.includes(n) - a.nh.includes(n)) : [];
+      if (pr.length) { if (!out.length && !sl.length) res.innerHTML = ""; res.insertAdjacentHTML(pr[0].nh.includes(n) ? "afterbegin" : "beforeend", `<section class="s-sl s-pr"><h2>Sport, pratica e unità</h2><p class="muted">${pr.length} ${pr.length === 1 ? "risultato" : "risultati"}${pr.length > 8 ? ", ecco i primi 8" : ""}.</p>${pr.slice(0, 8).map(x => { const at = x.n.length === x.tx.length ? x.n.indexOf(n) : -1; return `<a href="${x.u}" style="${kVars(0)}"><b>${esc(x.h)}</b><small>${esc(x.k)}</small>${at >= 0 ? `<span>${cut(x.tx, at, n.length)}</span>` : ""}</a>`; }).join("")}</section>`); }
       if (n.length > 2) manIndex().then(ix => {
         if (!res.isConnected || norm(inp.value.trim()) !== n || $(".s-mn", res)) return;
         const hit = ix.filter(x => x.n.includes(n)).sort((a, b) => b.nh.includes(n) - a.nh.includes(n)); if (!hit.length) return;
         const em = $(".empty", res); if (em) em.remove();
         const h = `<section class="s-sl s-mn"><h2>Nei mini manuali</h2><p class="muted">${hit.length} ${hit.length === 1 ? "capitolo ne parla" : "capitoli ne parlano"}${hit.length > 8 ? ", ecco i primi 8" : ""}.</p>${hit.slice(0, 8).map(x => { const at = x.n.length === x.tx.length ? x.n.indexOf(n) : -1; return `<a href="#/argomento/${x.t.id}/manuale/c${x.i + 1}" style="${kVars(topicClass(x.t))}"><b>${esc(x.h)}</b><small>${esc(x.t.titolo)}, capitolo ${x.i + 1}</small><span>${at >= 0 ? cut(x.tx, at, n.length) : esc(x.tx.slice(0, 120)) + "…"}</span></a>`; }).join("")}</section>`;
-        const sl = $(".s-sl", res); if (sl) sl.insertAdjacentHTML("beforebegin", h); else res.insertAdjacentHTML("beforeend", h);
+        const sl = $(".s-sl:not(.s-pr)", res); if (sl) sl.insertAdjacentHTML("beforebegin", h); else res.insertAdjacentHTML("beforeend", h);
       });
       const gw = GLO.filter(x => x.n.includes(norm(n)) || x.nb.includes(norm(n))).length;
       if (gw) res.insertAdjacentHTML("beforeend", `<a class="btn ghost full" style="margin-top:16px" href="#/glossario/tutte/${encodeURIComponent(inp.value.trim())}">${I.book} ${gw} ${gw === 1 ? "parola" : "parole"} nel glossario</a>`);
@@ -1071,6 +1076,7 @@
   function tabLab(body, t) {
     if (window.renderLab) window.renderLab(body, t, LAB[t.id], apfSection(t));
     $$(".lab-card", body).forEach((c, i) => c.classList.add("lc" + (i % 6 + 1)));
+    body.insertAdjacentHTML("beforeend", PRA.perTema(HP, t.id));
     reveal();
   }
 
@@ -1375,7 +1381,7 @@
 
         <div class="card rv"><h3>Che cosa resta sul tuo dispositivo</h3>
           <p>Per farti ritrovare i progressi, il sito usa la memoria locale del browser (<i>localStorage</i>) e, se lo installi, la memoria dell'app per funzionare offline (<i>service worker</i>). Vi salva:</p>
-          <ul><li>stelle, livello, giochi completati, percorso degli argomenti;</li><li>preferenze: classe, testo grande, alta leggibilità, suoni;</li><li>le risposte che scrivi alle domande aperte e nei mini manuali;</li><li>i capitoli e gli obiettivi che segni come saputi o da rivedere;</li><li>le domande da rivedere nel Ripasso mirato e le date delle verifiche che inserisci;</li><li>il numero e il risultato delle interrogazioni simulate (la voce non viene registrata né inviata);</li><li>i profili del Laboratorio fitness;</li><li>una copia delle pagine del sito, per aprirle senza rete.</li></ul>
+          <ul><li>stelle, livello, giochi completati, percorso degli argomenti;</li><li>preferenze: classe, testo grande, alta leggibilità, suoni;</li><li>le risposte che scrivi alle domande aperte e nei mini manuali;</li><li>i capitoli e gli obiettivi che segni come saputi o da rivedere;</li><li>le domande da rivedere nel Ripasso mirato e le date delle verifiche che inserisci;</li><li>il numero e il risultato delle interrogazioni simulate (la voce non viene registrata né inviata);</li><li>i profili del Laboratorio fitness;</li><li>i risultati dei test, i dati delle esercitazioni e le tappe degli sport che segni;</li><li>le riflessioni e l'autovalutazione che scrivi nelle unità di apprendimento;</li><li>una copia delle pagine del sito, per aprirle senza rete.</li></ul>
           <p>Questi dati non lasciano il dispositivo e il gestore del sito non può vederli. Sono strumenti tecnici necessari alle funzioni che usi tu: per questo, come prevedono l'art. 122 del Codice privacy e le Linee guida del Garante sui cookie (10 giugno 2021), non serve un banner di consenso.</p>
           <button class="btn ghost" id="wipe" type="button">Cancella tutti i dati di questo sito dal dispositivo</button>
           <p class="tnote" id="wipeMsg" aria-live="polite"></p>
@@ -2311,6 +2317,8 @@
   /* ================= Router ================= */
   let leaveFns = [];
   function stopOnLeave(fn) { leaveFns.push(fn); }
+  /* strumenti comuni passati alle sezioni di assets/pratica.js */
+  const PRA = window.PRA, HP = { root, I, byId, C, PL, PLC, LAB, mem, save, sfx, vib, today, setK, kVars, topicClass, topicCard, stopOnLeave };
 
   function route() {
     leaveFns.forEach(f => f()); leaveFns = [];
@@ -2326,12 +2334,14 @@
     else if (a === "orale") { pageOrale(b); navKey = "classi"; }
     else if (a === "fitness" && window.pageFitness) { setK(0); window.pageFitness(app); navKey = ""; if (b === "vo2") setTimeout(() => { const v = $(".fit-vo2"); if (v) { v.classList.add("in"); v.scrollIntoView({ behavior: "smooth", block: "start" }); } }, 150); }
     else if (a === "privacy") { pagePrivacy(); navKey = ""; }
+    else if (a === "stampa" && PRA.stampa(app, HP, b)) navKey = "";
     else if (a === "stampa") { const cs = /^classe-([1-5])$/.exec(b || ""); if (cs) { setK(+cs[1]); pageStampaMan(C[cs[1]].temi.filter(id => MN[id]), "Classi " + PL[cs[1]], "#/manuali/" + cs[1]); } else if (c === "manuale" && MN[b] && byId[b]) { setK(topicClass(byId[b])); pageStampaMan([b], "", `#/argomento/${b}/manuale`); } else pageStampa(b); navKey = "classi"; }
     else if (a === "manuali") { pageManuali(b); navKey = "classi"; }
     else if (a === "ripasso") { pageRipasso(); navKey = ""; }
     else if (a === "piano") { pagePiano(b); navKey = ""; }
     else if (a === "glossario") { pageGlossario(b, c); navKey = ""; }
     else if (a === "interrogazione") { pageInterrogazione(b); navKey = ""; }
+    else if (a === "sport" || a === "pratica" || a === "uda") { PRA[a](app, HP, b, c); navKey = a; }
     else pageHome();
     const cl = a === "classe" || a === "manuali" ? Number(b) : (a === "argomento" || a === "stampa") && byId[b] ? topicClass(byId[b]) : a === "orale" ? 5 : 0;
     root.classList.toggle("printing", a === "stampa");
@@ -2340,7 +2350,8 @@
     $$(".nav [data-nav]").forEach(x => x.classList.toggle("on", x.dataset.nav === navKey || (cl && x.dataset.nav === "c" + cl)));
     app.classList.remove("page"); void app.offsetWidth; app.classList.add("page");
     const t = (a === "argomento" || a === "stampa") && byId[b];
-    document.title = (t ? t.titolo + " · " : "") + "Studiare Scienze Motorie e Sportive";
+    const pt = PRA.titolo(a, b, c);
+    document.title = (t ? t.titolo + " · " : pt ? pt + " · " : "") + "Studiare Scienze Motorie e Sportive";
     const seg = a === "argomento" && c && c !== "studia" && $(".seg-wrap");
     if (seg && !(c === "gioca" && d) && c !== "ripassa") window.scrollTo(0, seg.offsetTop - 62); else window.scrollTo(0, 0);
     updateLvl(); reveal(); tilt();
