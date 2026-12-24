@@ -157,6 +157,47 @@ window.CAMPI = (function () {
     pesistica: campo(10, 5.4, d => {
       d.r(3, .7, 4, 4); d.l(3.9, 2.7, 6.1, 2.7, "cp-n"); [[3.72, .5], [6.1, .5]].forEach(([x]) => d.r(x, 2.05, .18, 1.3, "cp-b")); [[3.5], [6.32]].forEach(([x]) => d.r(x, 2.25, .18, .9, "cp-b"));
       d.t(5, 4.2, "pedana 4 × 4 m"); d.dot(1.4, 2.7, 5); d.dot(8.6, 2.7, 5); d.dot(5, .3, 5); d.t(1.4, 3.4, "giudice"); d.t(8.6, 3.4, "giudice"); d.t(5.4, .3, "capo giuria", "start");
-    }, { bw: "tre giudici: vale la maggioranza", bh: " " })
+    }, { bw: "tre giudici: vale la maggioranza", bh: " " }),
+    kungfu: campo(14, 8, d => {
+      d.r(0, 0, 14, 8); d.r(.25, .25, 13.5, 7.5, "cp-l cp-s");
+      d.raw(`<path class="cp-o" d="M${d.X(2)} ${d.Y(5.6)}L${d.X(6)} ${d.Y(5.6)}L${d.X(8.4)} ${d.Y(2.6)}L${d.X(12)} ${d.Y(2.6)}L${d.X(12)} ${d.Y(5.6)}L${d.X(8.6)} ${d.Y(5.6)}"/>`);
+      [[2, 5.6, 1], [6, 5.6, 2], [8.4, 2.6, 3], [12, 2.6, 4], [12, 5.6, 5]].forEach(([x, y, n]) => { d.c(x, y, .5, "cp-p"); d.t(x, y, n, "middle", "cp-t cp-k"); });
+      d.t(4.4, 2.2, "una forma è un tragitto"); d.t(4.4, 3, "con posizioni precise"); d.t(7, 7.1, "la giuria siede ai lati");
+    }),
+    kravmaga: campo(20, 11, d => {
+      d.c(6.6, 5.5, 5, "cp-l cp-h"); d.c(6.6, 5.5, 2.5, "cp-l cp-f"); d.dot(6.6, 5.5, 9); d.dot(10.6, 5.5, 9, "cp-b");
+      d.t(5.3, 5.5, "tu"); d.t(6.6, 7.15, "contatto"); d.t(6.6, 9.2, "sicurezza");
+      const X = d.X, Y = d.Y; d.raw(`<path class="cp-o" d="M${X(6.2)} ${Y(4.6)}Q${X(7)} ${Y(2)} ${X(15.6)} ${Y(2)}m-9 -6l9 6l-9 6"/>`);
+      d.r(16.2, .7, 3, 2.6, "cp-l cp-f"); d.t(17.7, 2, "uscita"); d.t(12.4, 5.2, "esci di lato,", "start"); d.t(12.4, 6.2, "non all'indietro", "start");
+    }, { bw: "prima la distanza, poi la via d'uscita", bh: " " }),
+    parkour: campo(30, 12, d => {
+      const X = d.X, Y = d.Y, S = d.S;
+      d.l(0, 10, 30, 10); d.r(4, 8.4, 3.4, 1.6, "cp-l cp-f"); d.r(10, 6.4, 2.2, 3.6, "cp-l cp-f"); d.r(16, 7.6, 1.1, 2.4, "cp-l cp-f"); d.r(19.4, 7.6, 1.1, 2.4, "cp-l cp-f"); d.r(23.4, 4.6, 2.6, 5.4, "cp-l cp-f");
+      d.raw(`<path class="cp-o" d="M${X(.8)} ${Y(9.4)}L${X(3.6)} ${Y(9.4)}Q${X(5.7)} ${Y(5.6)} ${X(8)} ${Y(9.2)}Q${X(9.2)} ${Y(5.2)} ${X(11.1)} ${Y(5.8)}Q${X(14)} ${Y(4.4)} ${X(16.5)} ${Y(7)}Q${X(18.2)} ${Y(4.6)} ${X(20)} ${Y(7)}Q${X(22)} ${Y(5)} ${X(24.4)} ${Y(4)}Q${X(27.4)} ${Y(3.6)} ${X(28.4)} ${Y(9.2)}"/>`);
+      d.t(5.7, 11.1, "passaggio"); d.t(11.1, 11.1, "salita"); d.t(18.2, 11.1, "precisione"); d.t(24.7, 11.1, "muro"); d.t(28.2, 2.4, "atterraggio", "end"); d.t(0, 6.9, "partenza", "start");
+    }, { bw: "una linea: il percorso lo scegli tu", bh: " " }),
+    calisthenics: campo(16, 8, d => {
+      d.l(0, 7.6, 16, 7.6);
+      [1, 4.6].forEach(x => d.l(x, 1.6, x, 7.6)); d.l(1, 1.6, 4.6, 1.6, "cp-n"); d.t(2.8, .8, "sbarra alta"); d.t(2.8, 5, "2,4 m");
+      [6.4, 9.6].forEach(x => d.l(x, 4.4, x, 7.6)); d.l(6.4, 4.4, 9.6, 4.4, "cp-n"); d.l(6.7, 4.05, 9.9, 4.05, "cp-l cp-s"); d.t(8, 3.3, "parallele"); d.t(8, 6.2, "1,2 m");
+      [11.4, 14.6].forEach(x => d.l(x, 5.4, x, 7.6)); d.l(11.4, 5.4, 14.6, 5.4, "cp-n"); d.t(13, 4.6, "sbarra bassa"); d.t(13, 6.7, "0,9 m");
+    }, { bw: "altezze indicative di un'area per esercizi", bh: " " }),
+    crossfit: campo(24, 11, d => {
+      const riga = (y, n, f) => { d.t(0, y + .8, n, "start"); f(y); };
+      riga(0, "AMRAP", y => { d.r(6, y, 17, 1.6, "cp-b"); d.t(14.5, y + .8, "lavoro continuo", "middle", "cp-t cp-k"); });
+      riga(2.9, "EMOM", y => { for (let i = 0; i < 5; i++) { d.r(6 + i * 3.4, y, 2.1, 1.6, "cp-b"); d.r(8.1 + i * 3.4, y, 1.3, 1.6, "cp-f"); } });
+      riga(5.8, "A tempo", y => { d.r(6, y, 11.6, 1.6, "cp-b"); d.t(11.8, y + .8, "finisci prima possibile", "middle", "cp-t cp-k"); d.l(23, y - .3, 23, y + 1.9, "cp-n"); d.t(20.3, y + .8, "limite"); });
+      riga(8.7, "Tabata", y => { for (let i = 0; i < 8; i++) d.r(6 + i * 2.13, y, 1.42, 1.6, "cp-b"); });
+    }, { bw: "giallo: lavoro · vuoto: recupero", bh: " " }),
+    nordicwalking: campo(24, 9, d => {
+      const X = d.X, Y = d.Y, piede = (x, y) => d.raw(`<ellipse class="cp-p" cx="${X(x)}" cy="${Y(y)}" rx="${n1(.95 * d.S)}" ry="${n1(.38 * d.S)}"/>`);
+      [[2, 5.5], [10, 5.5], [18, 5.5]].forEach(([x, y]) => piede(x, y)); [[6, 3.6], [14, 3.6], [22, 3.6]].forEach(([x, y]) => piede(x, y));
+      [[8, 1.6], [16, 1.6]].forEach(([x, y]) => { d.dot(x, y, 5, "cp-b"); }); [[4, 7.5], [12, 7.5], [20, 7.5]].forEach(([x, y]) => { d.dot(x, y, 5, "cp-b"); });
+      d.l(10, 5.1, 8, 1.9, "cp-l cp-h"); d.l(14, 4, 12, 7.2, "cp-l cp-h");
+      d.t(8, .5, "bastoncino sinistro"); d.t(12, 8.7, "bastoncino destro"); d.raw(`<path class="cp-l" d="M${X(19.6)} ${Y(1.4)}h30m-7 -5l7 5l-7 5"/>`);
+    }, { bw: "la punta si pianta tra i due piedi", bh: " " }),
+    rieducazione: campo(25, 12, d => {
+      ["Proteggi", "Muovi", "Rinforza", "Controlla", "Torna"].forEach((t, i) => { const h = 2.6 + i * 1.9; d.r(i * 5, 12 - h, 5, h, "cp-l cp-f"); d.t(i * 5 + 2.5, 12 - h + 1.1, t); d.c(i * 5 + 2.5, 12 - h - .95, .8, "cp-p"); d.t(i * 5 + 2.5, 12 - h - .95, i + 1, "middle", "cp-t cp-k"); });
+    }, { bw: "si sale quando superi i controlli, non a giorni", bh: " " })
   };
 })();

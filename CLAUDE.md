@@ -53,7 +53,7 @@ https://studiarescienzemotorie.vercel.app. Claude è autorizzato a fare commit e
   da esporre a voce con cronometro, poi risposta modello e punti chiave; `mem._int`).
 - Progressi degli studenti solo nel browser (`localStorage` `ssm-progressi-v1`, profilo fitness `ssm-fitness-v1`).
 - `sw.js` (app installabile e offline): rete prima, copia salvata se offline. **Aumentare `VERSIONE`**
-  (ora `ssm-v33`) a ogni modifica importante. `README.md` descrive le funzioni: aggiornarlo se cambiano.
+  (ora `ssm-v34`) a ogni modifica importante. `README.md` descrive le funzioni: aggiornarlo se cambiano.
 
 ## Mini manuali di studio (dicembre 2026)
 - Un manuale breve per ogni argomento, più «Metodo di studio»: testi in `data/manuali/<id>.md`, scheda **Manuale** di ogni argomento
@@ -75,9 +75,12 @@ https://studiarescienzemotorie.vercel.app. Claude è autorizzato a fare commit e
   Contengono esempi di organizzazione (piano settimanale, lezione tipo, otto modelli `UDA_MODELLI`, ruoli, rubrica). Stampa `#/stampa/uda-<id>`.
 - **Laboratorio pratico** `#/pratica` (`/test`, `/esercizi`, `/circuiti`, `/esercitazioni/<id>`, `/esperienze`): `data/pratica.js` e `data/esercizi.js`.
   I calcoli dei test sono in `CALC`, le fasce con la fonte in `PRATICA.fasce`. Beep test sempre **in metri**. Stampa `#/stampa/lab-<id>`.
-- **Sport** `#/sport[/individuali|/squadra|/<id>]`: **mai indicare la classe o l'annualità**. Regole verificate a dicembre 2026
+- **Sport** `#/sport[/individuali|/squadra|/<id>]`: 19 individuali in cinque famiglie (`GRUPPI` in `assets/pratica.js`) e 8 di squadra, presi dalla
+  programmazione di Discipline sportive 2026/27; **mai indicare la classe o l'annualità**. `et` cambia i titoli «Regole essenziali» e «Che cosa fischi?»
+  dove non c'è un arbitro (krav maga, rieducazione). Regole verificate a dicembre 2026
   (basket FIBA ottobre 2026, badminton 3×15 dal 4 gennaio 2027, pallavolo 2025-2028, judo 2025-2028, pallamano luglio 2025, IFAB 2026/27): il campo `nov`
-  dice che cosa è cambiato, da ricontrollare ogni anno. A scuola niente placcaggi, leve o strangolamenti. Stampa `#/stampa/sport-<id>`.
+  dice che cosa è cambiato, da ricontrollare ogni anno. A scuola niente placcaggi, leve, strangolamenti, colpi ai compagni o salti mortali;
+  la scheda di rieducazione serve a capire il percorso, non a curarsi da soli. Stampa `#/stampa/sport-<id>`.
 - Dati dello studente solo nel browser: `mem._tst` (test), `mem._esp` (esercitazioni), `mem._uda` (riflessioni, rubrica), `mem._sp` (tappe degli sport).
 - Menu: in alto 1ª-5ª, Unità, Pratica, Sport, Sfida; in basso sul telefono Home, Classi, Pratica, Sport, Cerca (Sfida e Trofei restano in home).
 

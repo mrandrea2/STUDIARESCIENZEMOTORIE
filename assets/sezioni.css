@@ -197,3 +197,4 @@ body.tm-on { overflow: hidden; }
 @media print { .tm { display: none !important; } }
 .pr-bs { display: flex; flex-wrap: wrap; gap: 10px; }
 .pr-tema { margin-top: 34px; } .pr-tema h2 { font-size: 1.5rem; margin: 0 0 12px; }
+.sp-gr { font-size: 1.3rem !important; margin: 26px 0 12px !important; } .pr-sub + .sp-gr { margin-top: 4px !important; }

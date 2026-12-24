@@ -27,7 +27,10 @@ window.PRA = (function () {
 
   /* =================== SPORT =================== */
   const sportTile = s => `<a class="sp-tile" style="--sc:${s.col}" href="#/sport/${s.id}">${CAMPI[s.campo]}<b>${esc(s.n)}</b><span>${esc(s.fr)}</span></a>`;
-  const TIPO = { i: ["individuali", "Sport individuali", "Dalla corsa alla scherma: tu contro il tempo, la misura o un avversario."], s: ["squadra", "Sport di squadra", "Spazio, compagni, avversari e una palla o un disco da gestire insieme."] };
+  const TIPO = { i: ["individuali", "Sport individuali", "Dalla corsa al parkour: tu contro il tempo, la misura, un avversario o i tuoi limiti di ieri."], s: ["squadra", "Sport di squadra", "Spazio, compagni, avversari e una palla o un disco da gestire insieme."] };
+  /* gli individuali sono tanti: si dividono in famiglie (l'ordine vale anche per precedente e successivo) */
+  const GRUPPI = [["Atletica e nuoto", ["corse", "salti", "lanci", "nuoto"]], ["Sport di racchetta", ["tennis", "badminton", "pickleball"]], ["Combattimento e difesa", ["judo", "scherma", "kungfu", "kravmaga"]], ["Corpo libero e forza", ["ginnastica", "parkour", "calisthenics", "pesistica", "crossfit"]], ["All'aperto e benessere", ["orienteering", "nordicwalking", "rieducazione"]]];
+  const inOrdine = t => t === "i" ? [...GRUPPI.flatMap(g => g[1]).map(id => by(S, id)).filter(Boolean), ...S.filter(x => x.tipo === "i" && !GRUPPI.some(g => g[1].includes(x.id)))] : S.filter(x => x.tipo === t);
   function pageSport(app, h, b) {
     H = h; const s = by(S, b);
     if (s) return pageUnoSport(app, s);
@@ -35,7 +38,7 @@ window.PRA = (function () {
     tinta("#2B7A1F");
     app.innerHTML = band({ back: ["#/", "Home"], t: tipi.length === 1 ? TIPO[tipi[0]][1] : "Sport", s: "Regole essenziali, progressioni didattiche, esercizi, percorsi e un po' di storia",
       cta: `<div class="pr-seg"><a href="#/sport"${tipi.length === 2 ? ' aria-current="page"' : ""}>Tutti</a><a href="#/sport/individuali"${b === "individuali" ? ' aria-current="page"' : ""}>Individuali</a><a href="#/sport/squadra"${b === "squadra" ? ' aria-current="page"' : ""}>Di squadra</a></div>` })
-      + tipi.map(t => `<section class="wrap section pr-sec"><h2>${TIPO[t][1]}</h2><p class="pr-sub">${TIPO[t][2]}</p><div class="sp-grid">${S.filter(x => x.tipo === t).map(sportTile).join("")}</div></section>`).join("");
+      + tipi.map(t => `<section class="wrap section pr-sec"><h2>${TIPO[t][1]}</h2><p class="pr-sub">${TIPO[t][2]}</p>${t === "i" ? GRUPPI.map(([g, l]) => `<h3 class="sp-gr">${g}</h3><div class="sp-grid">${l.map(id => sportTile(by(S, id))).join("")}</div>`).join("") : `<div class="sp-grid">${inOrdine(t).map(sportTile).join("")}</div>`}</section>`).join("");
   }
   const tempoCircuito = t => {
     let m = /(\d+) secondi di lavoro, (\d+) di recupero, (\d+) giri/.exec(t); if (m) return { l: +m[1], r: +m[2], g: +m[3] };
@@ -48,18 +51,20 @@ window.PRA = (function () {
     const fr = pos.map((p, i) => { const q = pos[(i + 1) % n]; if (Math.abs(q[0] - p[0]) < 2) { const o = i < top ? 1 : -1, x = p[0] + o * 54; return `<path class="cp-l cp-h" d="M${p[0] + o * 21} ${p[1]}H${x}V${q[1]}H${q[0] + o * 24}"/><path class="cp-d" d="M${q[0] + o * 18} ${q[1]}l${o * 10} -5v10Z"/>`; } const L = Math.hypot(q[0] - p[0], q[1] - p[1]), u = (q[0] - p[0]) / L, v = (q[1] - p[1]) / L, a = 21, ax = q[0] - u * a, ay = q[1] - v * a; return `<path class="cp-l cp-h" d="M${p[0] + u * a} ${p[1] + v * a}L${ax} ${ay}"/><path class="cp-d" d="M${ax + u * 3} ${ay + v * 3}L${ax - u * 7 - v * 5} ${ay - v * 7 + u * 5}L${ax - u * 7 + v * 5} ${ay - v * 7 - u * 5}Z"/>`; }).join("");
     return `<svg class="cp sp-map" viewBox="0 0 400 214" aria-hidden="true"><rect class="cp-l" x="2" y="2" width="396" height="210" rx="6"/>${fr}${pos.map((p, i) => `<circle class="cp-p" cx="${p[0]}" cy="${p[1]}" r="16"/><text class="cp-t cp-k" x="${p[0]}" y="${p[1] + 5}" text-anchor="middle">${i + 1}</text>${righe(st[i][0]).map((r, j) => `<text class="cp-t" x="${p[0]}" y="${p[1] + 33 + j * 14}" text-anchor="middle">${esc(r)}</text>`).join("")}`).join("")}</svg>`;
   }
+  const titoli = s => ({ reg: "Regole essenziali", casi: "Che cosa fischi?", casiS: "Sei l'arbitro. Decidi, poi apri e controlla.", ...s.et });
   function pageUnoSport(app, s) {
+    const et = titoli(s);
     tinta(s.col);
-    const sp = store("_sp"), t = TIPO[s.tipo], lista = S.filter(x => x.tipo === s.tipo), i = lista.indexOf(s), pr = lista[i - 1], nx = lista[i + 1], tc = tempoCircuito(s.per.tempo);
+    const sp = store("_sp"), t = TIPO[s.tipo], lista = inOrdine(s.tipo), i = lista.indexOf(s), pr = lista[i - 1], nx = lista[i + 1], tc = tempoCircuito(s.per.tempo);
     app.innerHTML = band({ back: ["#/sport/" + t[0], t[1]], t: s.n, s: s.fr, fig: CAMPI[s.campo], cta: `<div class="cta-row"><a class="btn white" href="#/stampa/sport-${s.id}">${H.I.print} Stampa la scheda</a></div>` })
-      + `<div class="wrap">${jump([["s-regole", "Regole"], ["s-fond", "Fondamentali"], ["s-prog", "Progressione"], ["s-ese", "Esercizi"], ["s-per", "Percorso"], ["s-casi", "Che cosa fischi?"], ["s-sto", "Storia"]])}</div>`
+      + `<div class="wrap">${jump([["s-regole", et.reg.split(" ")[0]], ["s-fond", "Fondamentali"], ["s-prog", "Progressione"], ["s-ese", "Esercizi"], ["s-per", "Percorso"], ["s-casi", et.casi], ["s-sto", "Storia"]])}</div>`
       + `<section class="wrap section pr-sec"><p class="sp-idea">${esc(s.idea)}</p><dl class="sp-num">${s.num.map(([v, l]) => `<div><dt>${esc(v)}</dt><dd>${esc(l)}</dd></div>`).join("")}</dl></section>`
-      + sec("s-regole", "Regole essenziali", `${s.nov ? `<p class="sp-nov"><b>Che cosa è cambiato.</b> ${esc(s.nov)}</p>` : ""}<dl class="sp-reg">${s.reg.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>`)
+      + sec("s-regole", et.reg, `${s.nov ? `<p class="sp-nov"><b>Che cosa è cambiato.</b> ${esc(s.nov)}</p>` : ""}<dl class="sp-reg">${s.reg.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>`)
       + sec("s-fond", "Fondamentali", `<div class="sp-fond">${s.fond.map(([a, b, c]) => `<div><h3>${esc(a)}</h3><p>${esc(b)}</p><p class="err"><b>Errore tipico:</b> ${esc(c)}</p></div>`).join("")}</div>`)
       + sec("s-prog", "Progressione didattica", `<ol class="sp-prog">${s.prog.map((p, k) => `<li class="${(sp[s.id] || 0) > k ? "ok" : ""}"><div class="pg-n" aria-hidden="true">${k + 1}</div><div><h3>${esc(p.t)}</h3><p class="pg-ob">${esc(p.ob)}</p><ul class="pg-e">${p.es.map(e => `<li>${esc(e)}</li>`).join("")}</ul><p class="pg-ok"><b>Vai avanti quando:</b> ${esc(p.ok.charAt(0).toLowerCase() + p.ok.slice(1))}</p><button class="btn small ghost" type="button" data-pg="${k + 1}" aria-pressed="${(sp[s.id] || 0) > k}">${(sp[s.id] || 0) > k ? "Tappa raggiunta" : "Ci sono arrivato"}</button></div></li>`).join("")}</ol>`, "Cinque tappe, dalla più semplice alla partita. Passa alla successiva solo quando riesci in quella che stai facendo.")
       + sec("s-ese", "Esercizi", `<div class="sp-ese pr-col">${s.ese.map(e => `<div class="pr-box"><h3>${esc(e.n)}</h3><p class="pr-meta">${esc(e.org)}, ${esc(e.q)}</p><p>${esc(e.c)}</p><dl class="fd"><div><dt>Più facile</dt><dd>${esc(e.f)}</dd></div><div><dt>Più difficile</dt><dd>${esc(e.d)}</dd></div></dl></div>`).join("")}</div>`)
       + sec("s-per", "Percorso a stazioni", `<div class="sp-per"><div class="sp-mapw">${mappa(s.per.st)}</div><div><h3>${esc(s.per.t)}</h3><p><b>Materiale:</b> ${esc(s.per.mat)}.</p><p><b>Tempi:</b> ${esc(s.per.tempo)}.</p><ol class="sp-st">${s.per.st.map(([a, b]) => `<li><b>${esc(a)}.</b> ${esc(b)}</li>`).join("")}</ol>${tc ? `<button class="btn grad" type="button" id="perGo">${H.I.play} Avvia il timer</button>` : ""}</div></div>`)
-      + sec("s-casi", "Che cosa fischi?", `<div class="sp-casi">${s.casi.map(([q, r]) => `<details><summary>${esc(q)}</summary><p>${esc(r)}</p></details>`).join("")}</div>`, "Sei l'arbitro. Decidi, poi apri e controlla.")
+      + sec("s-casi", et.casi, `<div class="sp-casi">${s.casi.map(([q, r]) => `<details><summary>${esc(q)}</summary><p>${esc(r)}</p></details>`).join("")}</div>`, et.casiS)
       + `<section class="wrap section pr-sec"><p class="sp-sic"><b>In sicurezza.</b> ${esc(s.sic)}</p></section>`
       + sec("s-sto", "Storia e collegamenti", `<div class="sp-sto"><ol>${s.sto.map(([a, b]) => `<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join("")}</ol><div class="sp-lega"><h3>Spunti per le altre materie</h3><dl>${s.lega.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl></div></div>`)
       + `<section class="wrap section pr-sec"><h2>Collega alla teoria</h2><div class="pr-tps">${topicLinks(s.temi)}</div><p class="pr-src"><b>Fonti:</b> ${s.fonti.map(esc).join("; ")}.</p>
@@ -352,12 +357,12 @@ window.PRA = (function () {
         + box("Collegamenti", `<p>${x.lega.map(([a, t]) => `<b>${esc(a)}:</b> ${esc(t)}`).join(". ")}. <b>Educazione civica:</b> ${esc(x.civ)} <b>Agenda 2030:</b> ${x.ag.map(([n, t]) => `${n}, ${esc(t)}`).join("; ")}. <b>Orientamento:</b> ${esc(x.ori)}</p>`)
         + box("Perché funzioni per tutti", `${window.UDA_INCLUDI.map(([a, t]) => `<p><b>${esc(a)}.</b> ${esc(t)}</p>`).join("")}`);
     } else if (k === "sport") {
-      back = "#/sport/" + id; c = testa(TIPO[x.tipo][1], x.n) + `<div class="sh-box pr-2"><p>${esc(x.idea)}</p><div class="pr-cm" style="--sc:${x.col}">${CAMPI[x.campo]}</div></div>` + box("Regole essenziali", `${x.nov ? `<p><b>Che cosa è cambiato.</b> ${esc(x.nov)}</p>` : ""}${x.reg.map(([a, t]) => `<p><b>${esc(a)}.</b> ${esc(t)}</p>`).join("")}`)
+      back = "#/sport/" + id; c = testa(TIPO[x.tipo][1], x.n) + `<div class="sh-box pr-2"><p>${esc(x.idea)}</p><div class="pr-cm" style="--sc:${x.col}">${CAMPI[x.campo]}</div></div>` + box(titoli(x).reg, `${x.nov ? `<p><b>Che cosa è cambiato.</b> ${esc(x.nov)}</p>` : ""}${x.reg.map(([a, t]) => `<p><b>${esc(a)}.</b> ${esc(t)}</p>`).join("")}`)
         + box("Fondamentali", `<table class="pr-tab"><thead><tr><th style="width:22%">Gesto</th><th>Come si fa</th><th>Errore tipico</th></tr></thead><tbody>${x.fond.map(f => `<tr><td><b>${esc(f[0])}</b></td><td>${esc(f[1])}</td><td>${esc(f[2])}</td></tr>`).join("")}</tbody></table>`)
         + box("Progressione didattica", `<table class="pr-tab"><thead><tr><th style="width:24%">Tappa</th><th>Esercizi</th><th style="width:28%">Vai avanti quando</th></tr></thead><tbody>${x.prog.map((p, i) => `<tr><td><b>${i + 1}. ${esc(p.t)}</b><br>${esc(p.ob)}</td><td>${p.es.map(esc).join("<br>")}</td><td>${esc(p.ok)}</td></tr>`).join("")}</tbody></table>`)
         + box("Esercizi", x.ese.map(e => `<p><b>${esc(e.n)}</b> (${esc(e.org)}, ${esc(e.q)}). ${esc(e.c)} <i>Più facile:</i> ${esc(e.f)} <i>Più difficile:</i> ${esc(e.d)}</p>`).join(""))
         + box(esc(x.per.t), `<p><b>Materiale:</b> ${esc(x.per.mat)}. <b>Tempi:</b> ${esc(x.per.tempo)}.</p><ol>${x.per.st.map(([a, t]) => `<li><b>${esc(a)}.</b> ${esc(t)}</li>`).join("")}</ol>`)
-        + box("Che cosa fischi?", `<ol>${x.casi.map(q => `<li>${esc(q[0])}</li>`).join("")}</ol>`) + box("Sicurezza", `<p>${esc(x.sic)}</p>`)
+        + box(titoli(x).casi, `<ol>${x.casi.map(q => `<li>${esc(q[0])}</li>`).join("")}</ol>`) + box("Sicurezza", `<p>${esc(x.sic)}</p>`)
         + box("Storia e collegamenti", `${x.sto.map(([a, t]) => `<p><b>${esc(a)}.</b> ${esc(t)}</p>`).join("")}${x.lega.map(([a, t]) => `<p><b>${esc(a)}:</b> ${esc(t)}</p>`).join("")}`)
         + box("Risposte ai casi", `<ol>${x.casi.map(q => `<li>${esc(q[1])}</li>`).join("")}</ol>`) + `<section class="mp-c sh-fonti"><h2>Fonti:</h2>${ul(x.fonti)}</section>`;
     } else {
