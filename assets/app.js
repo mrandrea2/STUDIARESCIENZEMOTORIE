@@ -1063,7 +1063,7 @@
     const paint = () => {
       bs.forEach(b => { const v = st[b.dataset.ob] || 0; b.dataset.v = v; b.setAttribute("aria-label", `${t.obiettivi[b.dataset.ob]}: ${L3[v]}`); });
       const ok = bs.filter(b => b.dataset.v === "2").length;
-      $(".ob-n", body).textContent = ok === bs.length ? "Sai spiegare tutto: prova la simulazione di verifica." : `Sai spiegare ${ok} punti su ${bs.length}.`;
+      $(".ob-n", body).textContent = ok === bs.length ? "Sai spiegare tutto: prova la simulazione di verifica." : `Sai spiegare ${ok} ${ok === 1 ? "punto" : "punti"} su ${bs.length}.`;
     };
     bs.forEach(b => b.onclick = () => { st[b.dataset.ob] = ((st[b.dataset.ob] || 0) + 1) % 3; save(); vib(8); sfx("tap"); paint(); });
     paint();
