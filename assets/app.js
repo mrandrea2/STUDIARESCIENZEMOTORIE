@@ -393,8 +393,9 @@
       w.focus({ preventScroll: true });
     };
     const orig = box.innerHTML;
-    $(".fl-go", box).onclick = () => vai(0);
-    $$(".fl-t button").forEach(b => b.onclick = () => { vai(Number(b.dataset.t)); const r = box.getBoundingClientRect(); if (r.top < 60 || r.bottom > innerHeight) box.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" }); });
+    const inVista = () => { const r = box.getBoundingClientRect(); if (r.top < 60 || r.bottom > innerHeight - (innerWidth < 900 ? 90 : 0)) box.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" }); };
+    $(".fl-go", box).onclick = () => { vai(0); inVista(); };
+    $$(".fl-t button").forEach(b => b.onclick = () => { vai(Number(b.dataset.t)); inVista(); });
   }
   function pageHome() {
     setK(0);
