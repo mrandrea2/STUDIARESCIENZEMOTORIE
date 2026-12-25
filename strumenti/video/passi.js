@@ -1,0 +1,1 @@
+const S=require("./scene"),o=[];let a=S.at(0);for(let t=1/480;t<65.5;t+=1/480){const b=S.at(t);if(Math.floor(b*2+1e-9)!==Math.floor(a*2+1e-9))o.push(+t.toFixed(3));a=b}require("fs").writeFileSync("passi.json",JSON.stringify(o));console.log(o.length,o.filter(t=>t>35.5&&t<48.5).join(" "))

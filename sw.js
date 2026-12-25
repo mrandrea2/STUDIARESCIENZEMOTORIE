@@ -4,7 +4,7 @@
    aggiornata (e la salva); senza rete, o se la rete è troppo lenta,
    risponde con la copia salvata.
    Se cambi molti file e vuoi forzare l'aggiornamento, aumenta VERSIONE. */
-const VERSIONE = "ssm-v34";
+const VERSIONE = "ssm-v35";
 const EXTRA = ["./", "index.html", "manifest.webmanifest", "assets/favicon.svg", "assets/icon-192.png", "assets/icon-512.png", "assets/icon-maskable-512.png", "assets/icon-180.png", "assets/logo-galilei.jpg", "acrosport.html", "assets/fonts/fonts.css", "assets/fonts/archivo-latin-wdth-normal.woff2", "assets/fonts/archivo-latin-ext-wdth-normal.woff2", "assets/fonts/oswald-latin-wght-normal.woff2", "assets/fonts/source-serif-4-latin-opsz-italic.woff2", "assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2", "assets/fonts/atkinson-hyperlegible-latin-700-normal.woff2", "assets/fonts/inter-latin-wght-normal.woff2", "assets/fonts/source-serif-4-latin-opsz-normal.woff2"];
 
 self.addEventListener("install", e => {
@@ -36,6 +36,7 @@ self.addEventListener("fetch", e => {
   const url = new URL(req.url);
 
   if (url.origin !== location.origin) return; /* video, PDF, modelli 3D: solo online */
+  if (req.headers.has("range") || /\.mp4$/.test(url.pathname)) return; /* film: lo scarica a pezzi il browser */
 
   e.respondWith((async () => {
     const cache = await caches.open(VERSIONE);

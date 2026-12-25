@@ -1,0 +1,6 @@
+// un file per scena, poi concat senza ricodifica
+const S = require("./scene"), { spawn } = require("child_process"), fs = require("fs");
+const amp = JSON.parse(fs.readFileSync("amp.json")), mx = Math.max(...amp.slice(480, 720)); S.setAmp(t => { const i = Math.round(t * 30); return Math.min(1, (amp[Math.min(amp.length - 1, Math.max(0, i))] || 0) / mx); });
+const [, , out, a, b, scala] = process.argv, f0 = Math.round(a * 30), f1 = Math.round(b * 30), cv = S.createCanvas(S.W, S.H), c = cv.getContext("2d"), tmp = out.replace(".mp4", ".tmp.mp4");
+const ff = spawn("ffmpeg", ["-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgba", "-s", `${S.W}x${S.H}`, "-r", "30", "-i", "-", "-an", "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p", "-c:v", "libx264", "-preset", "slow", "-crf", process.env.CRF || "23", "-profile:v", "high", "-g", "60", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", tmp], { stdio: ["pipe", "inherit", "inherit"] });
+(async () => { for (let f = f0; f < f1; f++) { S.frame(c, f / 30); if (!ff.stdin.write(Buffer.from(cv.data()))) await new Promise(r => ff.stdin.once("drain", r)); } ff.stdin.end(); ff.on("close", k => { if (k) process.exit(k); fs.renameSync(tmp, out); console.log(out, fs.statSync(out).size / 1e6); }); })();

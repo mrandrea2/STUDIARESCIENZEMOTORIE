@@ -53,7 +53,7 @@ https://studiarescienzemotorie.vercel.app. Claude è autorizzato a fare commit e
   da esporre a voce con cronometro, poi risposta modello e punti chiave; `mem._int`).
 - Progressi degli studenti solo nel browser (`localStorage` `ssm-progressi-v1`, profilo fitness `ssm-fitness-v1`).
 - `sw.js` (app installabile e offline): rete prima, copia salvata se offline. **Aumentare `VERSIONE`**
-  (ora `ssm-v34`) a ogni modifica importante. `README.md` descrive le funzioni: aggiornarlo se cambiano.
+  (ora `ssm-v35`) a ogni modifica importante. `README.md` descrive le funzioni: aggiornarlo se cambiano.
 
 ## Mini manuali di studio (dicembre 2026)
 - Un manuale breve per ogni argomento, più «Metodo di studio»: testi in `data/manuali/<id>.md`, scheda **Manuale** di ogni argomento
@@ -88,8 +88,11 @@ https://studiarescienzemotorie.vercel.app. Claude è autorizzato a fare commit e
 - `assets/design.css` si carica dopo `style.css` e contiene il disegno attuale: modificare lì. Un colore pieno per classe,
   niente sfumature decorative, niente comparse allo scorrimento, etichette in minuscolo.
 - Home: titolo, «Riprendi da dove eri», **le classi come cinque corsie di pista** (`classTiles()`, `.track/.lane`, barra = percorso svolto),
-  i tre ingressi a Unità, Laboratorio pratico e Sport,
+  il **film** (`filmHtml()`), i tre ingressi a Unità, Laboratorio pratico e Sport,
   poi profilo fisico e VO₂max, strumenti di memoria, accessibilità, domanda del giorno, metodo di studio. Non toglierne nessuno.
+- Film della home «Come abbiamo imparato a guardare lo sport» (65 secondi, chiesto dal prof.): `assets/video/evoluzione-sport-1080.mp4` (computer) e `-720.mp4`
+  (telefono), parte **solo al tocco** perché i browser bloccano l'audio automatico; tappe, testo e fonti in `FILM` dentro `assets/app.js`. Disegni e musica originali,
+  niente immagini d'archivio o marchi. Sorgenti e istruzioni in `strumenti/video/`. `sw.js` non intercetta gli mp4 (serve agli iPhone).
 - Lezione: `#/argomento/<id>/lezione/s<n>` apre la slide n; «Indice», titolo della slide dopo, frecce della tastiera.
 - `#/cerca` cerca anche dentro le slide (`slideIndex()`); tasto `/` da computer. In fondo a ogni argomento: precedente e successivo della classe.
 - Laboratorio: salti rapidi in alto e schede richiudibili sul telefono. I suoni si accendono e spengono dal menu «Aa».
