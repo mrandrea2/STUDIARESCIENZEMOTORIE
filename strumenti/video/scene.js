@@ -259,7 +259,7 @@ function s8(c, t) {
 }
 
 /* ---------- 6b. Gli attrezzi: ieri in bianco e nero, oggi a colori ---------- */
-const OG = require("./oggetti"), ATT = [["Scarpe", "#CF420C", "#e9662f", ["Ieri: cuoio e chiodi."], ["Oggi: schiuma e", "lamina in carbonio."]], ["Racchetta", "#0A8073", "#23a596", ["Legno, fino agli", "anni Ottanta."], ["Grafite: più leggera", "e più grande."]], ["Bici", "#D01C66", "#e84a8b", ["Acciaio: 15 chili."], ["Carbonio: meno", "di sette."]]], DUR = 8 / 3;
+const OG = require("./oggetti"), ATT = [["Scarpe", "#CF420C", "#e9662f", ["Cuoio e chiodi"], ["Schiuma e carbonio"]], ["Racchetta", "#0A8073", "#23a596", ["Legno"], ["Grafite"]], ["Bici", "#D01C66", "#e84a8b", ["Acciaio, 15 kg"], ["Carbonio, 6,8 kg"]]], DUR = 8 / 3;
 function quadro(c, k, nuova, t) { const u = t - 40 - k * DUR, A = ATT[k]; c.fillStyle = nuova ? A[1] : g(44); c.fillRect(0, 0, W, H); c.fillStyle = nuova ? A[2] : g(80); c.beginPath(); c.arc(1330, 520, 400, 0, TAU); c.fill(); const b = (t * 1.5 % 1 + 1) % 1; c.save();
   if (k === 0) { const v = Math.abs(Math.sin(Math.PI * t * 1.5)), giu = Math.exp(-((t * 1.5) % 1) * 7); ombraP(c, 1330, 800, 380 - 90 * v, .34); c.translate(1330, 668 - 150 * v); c.rotate(-.10 * v); c.scale(1.02, 1.02); OG.scarpa(c, nuova, giu); }
   if (k === 1) { const q = (t * 1.5 + .0) % 1, d = Math.abs(q < .5 ? q * 2 : 2 - q * 2), colpo = Math.exp(-q * 9); c.translate(1270, 560); c.rotate(.42 + .16 * colpo); c.scale(1.02, 1.02); OG.racchetta(c, nuova); c.restore(); c.save(); const X = 1270 + 82 + 470 * d, Y = 384 - 210 * d + 60 * d * d; c.fillStyle = nuova ? "#e3ff4a" : g(236); c.beginPath(); c.arc(X, Y, 44, 0, TAU); c.fill(); c.save(); c.clip(); c.strokeStyle = nuova ? "#ffffff" : g(150); c.lineWidth = 6; c.beginPath(); c.arc(X - 46, Y, 44, 0, TAU); c.stroke(); c.beginPath(); c.arc(X + 46, Y, 44, 0, TAU); c.stroke(); c.restore(); }
@@ -321,19 +321,20 @@ function frame(c, t) {
   // testi
   righe(c, ["Come è", "cambiato", "lo sport"], 88, 330, 104, 116, "AxBlack", g(244), -.5, 3.95, t);
   anno(c, t, t < 32.6 ? g(246) : "#ffffff"); const b = g(214), w = "#ffffff";
-  CAP(c, ["A Olimpia una gara", "sola: una corsa di", "192 metri. La vince", "Corebo, un cuoco."], 4.25, 8.05, t, b);
-  CAP(c, ["Ad Atene i primi", "Giochi moderni:", "241 atleti,", "nessuna donna."], 8.35, 12.1, t, b);
-  CAP(c, ["Si corre sulla", "cenere soffice,", "con leggere scarpe", "di tela."], 12.2, 16.05, t, b);
-  CAP(c, ["Ad Amsterdam", "le donne entrano", "nell'atletica", "olimpica."], 16.35, 20.1, t, b);
-  CAP(c, ["Chi non è allo", "stadio segue le", "gare alla radio", "e le immagina."], 20.2, 24.05, t, b);
-  CAP(c, ["Roma: i Giochi", "in diretta TV", "in 18 Paesi", "europei."], 24.35, 28.0, t, b);
-  CAP(c, ["Subito dopo, le", "prime Paralimpiadi:", "otto sport, tutti", "in carrozzina."], 28.15, 32.03, t, b);
-  CAP(c, ["Dal Messico a colori,", "su una nuova pista", "di gomma."], 32.9, 36.02, t, w); CAP(c, ["Con i materassi soffici", "si salta di schiena:", "nasce il Fosbury."], 36.05, 40.02, t, w);
-  if (t >= 48 && t < 56) { CAP(c, ["Cambia il materiale,", "cambia il record."], 48.3, 52.7, t, w); CAP(c, ["La fibra si piega,", "poi restituisce la", "spinta: un metro", "e mezzo in più."], 52.8, 56.05, t, w); }
-  CAP(c, ["Parigi, Paralimpiadi:", "4.400 atleti,", "22 sport."], 56.5, 60.1, t, w); CAP(c, ["Carrozzine e lamine in", "carbonio, e una guida", "per chi non vede."], 60.2, 64.1, t, w);
-  CAP(c, ["Sensori e", "telecamere", "misurano", "ogni passo."], 64.5, 68.05, t, w);
-  CAP(c, ["Dallo stadio al", "telefono: Parigi", "la seguono in", "cinque miliardi."], 68.45, 72.05, t, w);
-  righe(c, ["Cambiano gli attrezzi."], 90, 170, 92, 0, "AxBlack", w, 72.6, 99, t); righe(c, ["Cambia chi gioca."], 90, 284, 92, 0, "AxBlack", w, 74, 99, t); righe(c, ["Il gesto resta."], 90, 398, 92, 0, "AxBlack", "#ffc22e", 75.33, 99, t);
+  // con la voce che racconta, a schermo restano solo le parole chiave
+  CAP(c, ["Una sola gara:", "192 metri di corsa"], 4.25, 8.05, t, b);
+  CAP(c, ["241 atleti,", "nessuna donna"], 8.35, 12.3, t, b);
+  CAP(c, ["Pista di cenere,", "scarpe di tela"], 12.4, 16.05, t, b);
+  CAP(c, ["Le donne entrano", "nell'atletica", "olimpica"], 16.35, 20.1, t, b);
+  CAP(c, ["Le gare", "alla radio"], 20.2, 24.05, t, b);
+  CAP(c, ["Giochi in diretta TV", "in 18 Paesi"], 24.35, 28.0, t, b);
+  CAP(c, ["Le prime", "Paralimpiadi"], 28.15, 32.03, t, b);
+  righe(c, ["Immagini a colori,", "pista di gomma"], 92, 508, 61, 74, "AxSemi", w, 32.9, 36.02, t); CAP(c, ["Materassi soffici:", "nasce il salto", "Fosbury"], 36.05, 40.02, t, w);
+  if (t >= 48 && t < 56) { CAP(c, ["Cambia il materiale,", "cambia il record"], 48.3, 52.5, t, w); CAP(c, ["La fibra si piega e", "restituisce la spinta"], 52.6, 56.05, t, w); }
+  CAP(c, ["Paralimpiadi:", "4.400 atleti,", "22 sport"], 56.5, 60.1, t, w); CAP(c, ["Carbonio e guide:", "ogni atleta corre", "a modo suo"], 60.2, 64.1, t, w);
+  CAP(c, ["Ogni passo", "diventa un dato"], 64.5, 68.05, t, w);
+  CAP(c, ["Parigi 2024:", "cinque miliardi", "di spettatori"], 68.35, 72.05, t, w);
+  righe(c, ["Cambiano gli attrezzi."], 90, 170, 92, 0, "AxBlack", w, 72.5, 99, t); righe(c, ["Cambia chi gioca."], 90, 284, 92, 0, "AxBlack", w, 74.1, 99, t); righe(c, ["Il gesto resta."], 90, 398, 92, 0, "AxBlack", "#ffc22e", 75.6, 99, t);
   righe(c, ["Studiare Scienze Motorie e Sportive"], 94, 480, 44, 0, "AxSemi", "#c9d3f5", 77.4, 99, t);
 }
 Object.assign(exports, { frame, W, H, FPS, END, at, createCanvas });

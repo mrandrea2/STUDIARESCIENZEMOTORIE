@@ -53,7 +53,7 @@ https://studiarescienzemotorie.vercel.app. Claude è autorizzato a fare commit e
   da esporre a voce con cronometro, poi risposta modello e punti chiave; `mem._int`).
 - Progressi degli studenti solo nel browser (`localStorage` `ssm-progressi-v1`, profilo fitness `ssm-fitness-v1`).
 - `sw.js` (app installabile e offline): rete prima, copia salvata se offline. **Aumentare `VERSIONE`**
-  (ora `ssm-v36`) a ogni modifica importante. `README.md` descrive le funzioni: aggiornarlo se cambiano.
+  (ora `ssm-v37`) a ogni modifica importante. `README.md` descrive le funzioni: aggiornarlo se cambiano.
 
 ## Mini manuali di studio (dicembre 2026)
 - Un manuale breve per ogni argomento, più «Metodo di studio»: testi in `data/manuali/<id>.md`, scheda **Manuale** di ogni argomento
@@ -90,7 +90,8 @@ https://studiarescienzemotorie.vercel.app. Claude è autorizzato a fare commit e
 - Home: titolo, «Riprendi da dove eri», **le classi come cinque corsie di pista** (`classTiles()`, `.track/.lane`, barra = percorso svolto),
   il **film** (`filmHtml()`), i tre ingressi a Unità, Laboratorio pratico e Sport,
   poi profilo fisico e VO₂max, strumenti di memoria, accessibilità, domanda del giorno, metodo di studio. Non toglierne nessuno.
-- Film della home «Come è cambiato lo sport» (81 secondi, chiesto dal prof.: **storia, evoluzione degli attrezzi, sport per atleti con disabilità**, i media solo come cenno): `assets/video/evoluzione-sport-1080.mp4` (computer) e `-720.mp4`
+- Film della home «Come è cambiato lo sport» (81 secondi, chiesto dal prof.: **storia, evoluzione degli attrezzi, sport per atleti con disabilità**, i media solo come cenno), con **voce che racconta** (sintetica, testo in `strumenti/video/testo.py`) e sottotitoli `evoluzione-sport.vtt`;
+  a schermo solo parole chiave, perché leggere e ascoltare le stesse frasi distrae: `assets/video/evoluzione-sport-1080.mp4` (computer) e `-720.mp4`
   (telefono), parte **solo al tocco** perché i browser bloccano l'audio automatico; tappe, testo e fonti in `FILM` dentro `assets/app.js`. Disegni e musica originali,
   niente immagini d'archivio o marchi. Sorgenti e istruzioni in `strumenti/video/`. `sw.js` non intercetta gli mp4 (serve agli iPhone).
 - Lezione: `#/argomento/<id>/lezione/s<n>` apre la slide n; «Indice», titolo della slide dopo, frecce della tastiera.

@@ -367,11 +367,11 @@
   function filmHtml() {
     return `<section class="wrap section film" id="film" aria-label="Film: come è cambiato lo sport">
       <div class="fl-box"><button class="fl-go"><img src="assets/video/evoluzione-sport.jpg" width="1280" height="720" loading="lazy" alt="Tre atleti nello stesso istante del passo: in bianco e nero nel 1896, a colori nel 1968, con i sensori oggi">
-        <span class="fl-bar"><i>${I.play}</i><span><b>Guarda il film</b><small>80 secondi, con musica</small></span></span></button></div>
+        <span class="fl-bar"><i>${I.play}</i><span><b>Guarda il film</b><small>80 secondi, con voce e musica</small></span></span></button></div>
       <div class="fl-side"><h2>Come è cambiato lo sport</h2><p>Da Olimpia a oggi: chi gareggia, con quali attrezzi e chi guarda.</p>
         <div class="fl-t">${FILM.map(([t, a, n]) => `<button data-t="${t}"><b>${a}</b><span>${n}</span></button>`).join("")}</div></div>
       <details class="fl-d"><summary>Leggi il testo e le fonti</summary><dl>${FILM.map(([, a, , x]) => `<dt>${a}</dt><dd>${x}</dd>`).join("")}</dl><p>Cambiano gli attrezzi. Cambia chi gioca. Il gesto resta.</p>
-        <p class="src">Fonti: Comitato Olimpico Internazionale (Atene 1896, Roma 1960, Messico 1968, pubblico di Parigi 2024); Comitato Paralimpico Internazionale (Roma 1960, Parigi 2024); Olympedia, pista di Atene 1896; Metropolitan Museum e World History Encyclopedia, Olimpia antica; World Athletics, record del salto con l'asta; Unione Ciclistica Internazionale, peso minimo delle bici. Il 776 a.C. è la data tradizionale dei primi Giochi. Disegni animati e musica originali, non immagini d'archivio.</p>
+        <p class="src">Fonti: Comitato Olimpico Internazionale (Atene 1896, Roma 1960, Messico 1968, pubblico di Parigi 2024); Comitato Paralimpico Internazionale (Roma 1960, Parigi 2024); Olympedia, pista di Atene 1896; Metropolitan Museum e World History Encyclopedia, Olimpia antica; World Athletics, record del salto con l'asta; Unione Ciclistica Internazionale, peso minimo delle bici. Il 776 a.C. è la data tradizionale dei primi Giochi. Disegni animati e musica originali, non immagini d'archivio. La voce è sintetica; i sottotitoli si accendono dai comandi del video.</p>
         ${byId["dal-gioco-allo-sport"] ? `<a class="btn ghost" href="#/argomento/dal-gioco-allo-sport">${I.read} Studia «${esc(byId["dal-gioco-allo-sport"].titolo)}»</a>` : ""}</details>
     </section>`;
   }
@@ -382,7 +382,7 @@
       if (!v) {
         const net = navigator.connection || {}, hd = window.innerWidth >= 900 && !net.saveData;
         v = document.createElement("video"); v.controls = true; v.playsInline = true; v.setAttribute("playsinline", ""); v.poster = "assets/video/evoluzione-sport.jpg"; v.preload = "auto";
-        v.setAttribute("aria-label", "Come è cambiato lo sport"); v.src = `assets/video/evoluzione-sport-${hd ? 1080 : 720}.mp4`;
+        v.setAttribute("aria-label", "Come è cambiato lo sport"); { const k = document.createElement("track"); k.kind = "captions"; k.srclang = "it"; k.label = "Italiano"; k.src = "assets/video/evoluzione-sport.vtt"; v.appendChild(k); } v.src = `assets/video/evoluzione-sport-${hd ? 1080 : 720}.mp4`;
         v.addEventListener("timeupdate", segna);
         v.addEventListener("error", () => { toast("⚡", "Film non disponibile", "Serve la rete per guardarlo. Il testo è qui sotto."); v = null; box.innerHTML = orig; $(".fl-go", box).onclick = () => vai(0); });
         box.innerHTML = ""; box.appendChild(v);
