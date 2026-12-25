@@ -528,12 +528,12 @@
     ["Il libero, dentro i 3 metri, alza in palleggio e il compagno attacca sopra la rete. Regolare?", "No. Se il libero palleggia dentro i 3 metri, l'attacco non può avvenire sopra il bordo della rete."]
   ],
   qz: [
-    ["In quale zona alza di solito il palleggiatore?", ["In zona 6, al centro della difesa", "Tra la zona 2 e la zona 3, vicino alla rete", "In zona 1, dietro la linea di fondo", "In zona 5, dove riceve il libero"], 1, "Vicino alla rete, un po' spostato a destra: così può servire tutti gli attaccanti."],
+    ["In quale zona alza di solito il palleggiatore?", ["In zona 6, al centro della seconda linea", "Tra la zona 2 e la zona 3, vicino alla rete", "In zona 1, dietro la linea dei tre metri", "In zona 5, accanto al libero che riceve"], 1, "Vicino alla rete, un po' spostato a destra: così può servire tutti gli attaccanti."],
     ["Perché chi riceve è favorito nello scambio?", ["Perché ha un tocco in più", "Perché l'arbitro concede più tempo", "Perché può attaccare per primo", "Perché la rete è più bassa dal suo lato"], 2, "Chi batte deve invece difendere subito. Per questo i punti in battuta decidono i set."],
-    ["Il libero può", ["battere, ma solo dal basso", "murare se è in prima linea", "attaccare sopra la rete", "ricevere e difendere senza limiti di cambi"], 3, "È uno specialista della difesa: non batte, non mura e non attacca sopra il bordo della rete."],
+    ["Il libero può", ["battere, ma solo dal basso e una volta per set", "murare, se la rotazione lo porta in prima linea", "attaccare sopra la rete, ma da dietro i 3 metri", "ricevere e difendere senza limiti di cambi"], 3, "È uno specialista della difesa: non batte, non mura e non attacca sopra il bordo della rete."],
     ["Un attaccante di seconda linea vuole schiacciare. Da dove stacca?", ["Da dietro la linea dei 3 metri", "Da qualsiasi punto del campo", "Da sotto la rete, a un metro", "Solo da fuori campo"], 0, "Può atterrare davanti, ma il piede deve staccare prima della linea."],
     ["Quale abitudine riduce le ricadute dopo una distorsione?", ["Fasciare la caviglia per sempre", "Allenare l'equilibrio su un piede", "Smettere di saltare per un anno", "Fare solo stretching"], 1, "La caviglia impara a reagire prima di piegarsi."],
-    ["La palla colpisce il soffitto e ricade nel vostro campo dopo il secondo tocco. Che cosa succede?", ["È sempre fallo", "Si ripete l'azione", "Si può ancora giocare con il terzo tocco", "Punto per la vostra squadra"], 2, "Il soffitto è un problema solo se la palla passa nel campo avversario."]
+    ["La palla colpisce il soffitto e ricade nel vostro campo dopo il secondo tocco. Che cosa succede?", ["È fallo: il soffitto conta come palla fuori", "Si ripete l'azione, perché è un ostacolo esterno", "Si può ancora giocare con il terzo tocco", "Punto per voi, se la palla ricade nel vostro campo"], 2, "Il soffitto è un problema solo se la palla passa nel campo avversario."]
   ],
   oss: [
     "Si sposta prima che arrivi la palla, invece di allungare solo le braccia.",

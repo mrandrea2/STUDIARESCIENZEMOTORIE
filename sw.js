@@ -2,7 +2,7 @@
    I file hanno un'impronta nell'indirizzo (?v=…, la mette strumenti/versioni.mjs): se il file non cambia si usa subito la copia salvata,
    se cambia l'indirizzo è nuovo e si scarica. La pagina index.html invece si chiede sempre alla rete, così le novità arrivano subito.
    VERSIONE la aggiorna strumenti/versioni.mjs. */
-const VERSIONE = "ssm-84f1cd5c";
+const VERSIONE = "ssm-373f7ce5";
 const EXTRA = ["./", "index.html", "manifest.webmanifest", "assets/favicon.svg", "assets/icon-192.png", "assets/icon-512.png", "assets/icon-maskable-512.png", "assets/icon-180.png", "assets/logo-galilei.jpg", "acrosport.html", "assets/fonts/fonts.css", "assets/fonts/archivo-latin-wdth-normal.woff2", "assets/fonts/archivo-latin-ext-wdth-normal.woff2", "assets/fonts/oswald-latin-wght-normal.woff2", "assets/fonts/source-serif-4-latin-opsz-italic.woff2", "assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2", "assets/fonts/atkinson-hyperlegible-latin-700-normal.woff2", "assets/fonts/inter-latin-wght-normal.woff2", "assets/fonts/source-serif-4-latin-opsz-normal.woff2"];
 const FERMO = /\?v=[0-9a-f]{8}$/; /* indirizzo con l'impronta */
 

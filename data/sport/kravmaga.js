@@ -315,12 +315,12 @@
     ["Un'amica ti racconta che qualcuno la segue e le scrive di continuo.", "Le credi, non la lasci sola e ne parlate con un adulto. Il numero 1522 risponde sempre, anche in chat."]
   ],
   qz: [
-    ["Qual è la prima difesa?", ["Una tecnica imparata bene", "Accorgersi in tempo e allontanarsi", "Mostrarsi più forti dell'altro", "Avere un oggetto per difendersi"], 1, "La maggior parte dei pericoli si evita prima che inizi il contatto."],
-    ["Qualcuno ti afferra il polso. Da che parte tiri?", ["Verso l'alto, con uno strappo", "Verso le sue dita, che sono quattro", "Verso il basso, piegando le ginocchia", "Verso il suo pollice, che è il punto debole"], 3, "Il pollice è uno solo contro quattro dita: la presa si apre lì."],
-    ["Quando una difesa è legittima?", ["Quando il pericolo è attuale e la risposta proporzionata", "Ogni volta che ci si sente offesi", "Anche dopo, se l'altro è già scappato", "Solo se c'è un testimone"], 0, "Lo dice l'articolo 52 del codice penale."],
-    ["Perché si allenano pochi gesti semplici?", ["Perché quelli difficili sono vietati", "Perché così la lezione dura meno", "Perché sotto stress i gesti fini non riescono", "Perché servono meno muscoli"], 2, "Con l'adrenalina mani e pensiero perdono precisione."],
-    ["Un amico è rimasto immobile durante un'aggressione. Che cosa gli dici?", ["Dovevi reagire, eri più grande", "La prossima volta corri", "Non è colpa tua: può succedere a chiunque", "Forse non era così grave"], 2, "Il blocco è una risposta automatica del sistema nervoso."],
-    ["Il numero 1522", ["è gratuito, attivo giorno e notte, anche in chat", "si può chiamare solo se maggiorenni", "serve per le emergenze mediche", "risponde solo in orario di ufficio"], 0, "Aiuta anche chi vuole un consiglio per un'altra persona."]
+    ["Qual è la prima difesa?", ["Una tecnica provata molte volte", "Accorgersi in tempo e allontanarsi", "Mostrarsi subito più forti dell'altro", "Avere in tasca un oggetto da usare"], 1, "La maggior parte dei pericoli si evita prima che inizi il contatto."],
+    ["Qualcuno ti afferra il polso. Da che parte tiri?", ["Verso l'alto, con uno strappo di spalla", "Verso le sue quattro dita, per aprirle", "Verso il basso, piegando le ginocchia", "Verso il suo pollice, che è il punto debole"], 3, "Il pollice è uno solo contro quattro dita: la presa si apre lì."],
+    ["Quando una difesa è legittima?", ["Quando il pericolo è attuale e la risposta proporzionata", "Quando ci si sente offesi e si vuole rispondere", "Anche dopo, se l'altro è appena scappato via", "Quando c'è un testimone che ha visto tutto"], 0, "Lo dice l'articolo 52 del codice penale."],
+    ["Perché si allenano pochi gesti semplici?", ["Perché quelli complessi sono vietati ai minorenni", "Perché così in una lezione se ne imparano di più", "Perché sotto stress i gesti fini non riescono", "Perché richiedono meno forza e meno riscaldamento"], 2, "Con l'adrenalina mani e pensiero perdono precisione."],
+    ["Un amico è rimasto immobile durante un'aggressione. Che cosa gli dici?", ["Dovevi reagire: eri più grande di lui", "La prossima volta corri, è semplice", "Non è colpa tua: può succedere a chiunque", "Forse non era grave come ti è sembrato"], 2, "Il blocco è una risposta automatica del sistema nervoso."],
+    ["Il numero 1522", ["è gratuito, attivo giorno e notte, anche in chat", "è attivo solo in orario di ufficio, da lunedì a venerdì", "serve per le emergenze mediche e le ambulanze", "si può chiamare solo dopo aver compiuto diciotto anni"], 0, "Aiuta anche chi vuole un consiglio per un'altra persona."]
   ],
   oss: [
     "Si accorge di chi si avvicina e tiene la distanza.",

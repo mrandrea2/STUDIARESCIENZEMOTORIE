@@ -197,7 +197,7 @@ GAMES["sistema-muscolare"] = {
     ["Le fibre di tipo I sono…", ["Veloci, glicolitiche e potenti", "Veloci, ossidative e intermedie", "Lente, ossidative e resistenti alla fatica", "Lente, glicolitiche e poco resistenti"], 2, "Sono le fibre rosse, tipiche degli sforzi di lunga durata."],
     ["Durante una discesa delle scale il quadricipite lavora in modo…", ["Concentrico", "Eccentrico", "Isometrico", "Passivo"], 1, "Si allunga mentre è in tensione e frena il movimento."],
     ["Nel curl con manubrio il muscolo antagonista è…", ["Bicipite brachiale", "Tricipite brachiale", "Brachioradiale", "Deltoide anteriore"], 1, "Il bicipite flette il gomito (agonista), il tricipite lo estende."],
-    ["Secondo il principio della dimensione (Henneman) si reclutano prima…", ["Le unità motorie grandi e rapide", "Le unità motorie piccole e lente", "Tutte insieme", "A caso"], 1, "All'aumentare della forza richiesta si aggiungono le unità più grandi."]
+    ["Secondo il principio della dimensione (Henneman) si reclutano prima…", ["Le unità motorie grandi e rapide", "Le unità motorie piccole e lente", "Tutte insieme, a ogni contrazione", "Quelle che hanno riposato di più"], 1, "All'aumentare della forza richiesta si aggiungono le unità più grandi."]
   ],
   vf: [
     ["Il muscolo può solo tirare, non spingere.", true, "Per questo lavora sempre in coppia con un antagonista."],

@@ -397,12 +397,12 @@
     ["Chi serve ha 7 punti. Da quale lato parte?", "Da sinistra, perché 7 è dispari."]
   ],
   qz: [
-    ["Perché il volano rallenta così in fretta?", ["Perché è più pesante di una pallina", "Perché la corda della racchetta lo frena", "Perché la gonna di piume crea molta resistenza", "Perché ruota su se stesso all'indietro"], 2, "Pesa pochi grammi e offre molta superficie all'aria: passa da oltre 300 km/h a pochi in un attimo."],
-    ["In doppio, la vostra coppia sta attaccando. Come vi disponete?", ["Affiancati, metà campo per uno", "Uno vicino alla rete e uno a fondo", "Tutti e due a fondo campo", "Tutti e due vicino alla rete"], 1, "Chi sta dietro schiaccia, chi sta davanti chiude i volani deboli."],
+    ["Perché il volano rallenta così in fretta?", ["Perché pesa più di una pallina da tennis e cade prima", "Perché le corde della racchetta lo frenano nell'impatto", "Perché la gonna di piume crea molta resistenza", "Perché gira su se stesso all'indietro come un backspin"], 2, "Pesa pochi grammi e offre molta superficie all'aria: passa da oltre 300 km/h a pochi in un attimo."],
+    ["In doppio, la vostra coppia sta attaccando. Come vi disponete?", ["Affiancati, ognuno con la sua metà", "Uno vicino alla rete e uno a fondo", "Tutti e due a fondo, per lo smash", "Tutti e due a rete, per chiudere"], 1, "Chi sta dietro schiaccia, chi sta davanti chiude i volani deboli."],
     ["Il servizio è valido se il volano", ["viene colpito sopra la testa, in diagonale", "tocca prima il nastro e poi torna indietro", "cade davanti alla linea del servizio corto", "viene colpito sotto 1,15 metri da terra"], 3, "Il servizio si fa dal basso, in diagonale, oltre la linea del servizio corto."],
-    ["Perché clear, drop e smash devono sembrare uguali?", ["Perché così si fa meno fatica", "Perché l'avversario decide tardi dove correre", "Perché lo chiede il regolamento", "Perché il volano vola più dritto"], 1, "Se il gesto è identico, l'altro non può partire in anticipo."],
+    ["Perché clear, drop e smash devono sembrare uguali?", ["Perché con un gesto solo si risparmia molta energia", "Perché l'avversario decide tardi dove correre", "Perché il regolamento vieta di cambiare impugnatura", "Perché così il volano vola più dritto e più lontano"], 1, "Se il gesto è identico, l'altro non può partire in anticipo."],
     ["Negli studi, quanto tempo si gioca davvero in una partita?", ["Circa un terzo", "Circa la metà", "Circa due terzi", "Quasi tutto"], 0, "Il 31%: scambi brevi, pause un po' più lunghe, ritmo altissimo."],
-    ["Con il punteggio dal 2027 un game si vince a", ["21 punti, con due di vantaggio", "11 punti, senza vantaggi", "30 punti, primo che arriva", "15 punti, con due di vantaggio fino a 21"], 3, "Dal 4 gennaio 2027 si gioca al meglio di tre game a 15."]
+    ["Con il punteggio dal 2027 un game si vince a", ["21 punti, con due di vantaggio fino a 30", "11 punti, senza bisogno di vantaggio", "15 punti secchi, primo che arriva vince", "15 punti, con due di vantaggio fino a 21"], 3, "Dal 4 gennaio 2027 si gioca al meglio di tre game a 15."]
   ],
   oss: [
     "Tiene la racchetta alta, pronta davanti al corpo.",

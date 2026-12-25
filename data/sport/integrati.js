@@ -170,6 +170,11 @@
       ["Spostarsi da seduti", "tricipiti, gran dorsale, addominali"],
       ["Schiacciare da seduti", "deltoidi, pettorali, rotazione del busto"],
       ["Tirare al canestro laterale", "tricipite, polso, controllo del tronco"]
+    ],
+    d: [
+      "Cento giocatori di sitting volley seguiti per 36 partite di un campionato europeo: chi da seduto arriva più in alto con le mani è anche più efficace in campo.",
+      "Molik e altri, Adapted Physical Activity Quarterly, 2017",
+      "10.1123/apaq.2015-0028"
     ]
   },
   inf: [
@@ -304,10 +309,10 @@
   ],
   qz: [
     ["Nel baskin il ruolo dipende", ["dalla diagnosi medica", "da come ti muovi e usi le mani", "dall'età", "dalla simpatia dell'allenatore"], 1, "Conta ciò che sai fare, non il nome di una condizione."],
-    ["Chi può marcare un ruolo 3?", ["Chiunque", "Solo un ruolo 5", "Nessuno", "Un pari ruolo o un ruolo più basso"], 3, "Non si può difendere su un giocatore di ruolo più basso del proprio."],
-    ["Nel sitting volley, mentre tocchi la palla, il bacino", ["deve stare a contatto con il suolo", "può staccarsi solo in attacco", "può staccarsi se sei veloce", "non è controllato"], 0, "È l'errore più fischiato, soprattutto in difesa e in schiacciata."],
-    ["Qual è la differenza tra uguaglianza ed equità?", ["Nessuna, sono sinonimi", "Equità è far vincere tutti", "Equità è dare a ognuno ciò che gli serve", "Uguaglianza vale solo nello sport"], 2, "Dare a tutti lo stesso canestro non vuol dire dare a tutti la stessa possibilità."],
-    ["Vuoi aiutare un compagno in carrozzina a spostarsi. Che cosa fai?", ["Prendo le maniglie e spingo", "Gli chiedo se e come vuole essere aiutato", "Aspetto che lo faccia l'insegnante", "Gli porto la palla senza dire niente"], 1, "La carrozzina fa parte dello spazio personale: si tocca solo con il permesso."],
+    ["Chi può marcare un ruolo 3?", ["Chiunque, purché stia a un metro", "Solo un ruolo 5, che è più veloce", "Nessuno: può tirare indisturbato", "Un pari ruolo o un ruolo più basso"], 3, "Non si può difendere su un giocatore di ruolo più basso del proprio."],
+    ["Nel sitting volley, mentre tocchi la palla, il bacino", ["deve stare a contatto con il suolo", "può staccarsi, ma solo in attacco a rete", "può staccarsi se la palla è molto alta", "può staccarsi un secondo per ogni set"], 0, "È l'errore più fischiato, soprattutto in difesa e in schiacciata."],
+    ["Qual è la differenza tra uguaglianza ed equità?", ["Sono la stessa cosa, detta in due modi", "Equità è far vincere una volta per uno", "Equità è dare a ognuno ciò che gli serve", "Uguaglianza è dare di più a chi ha meno"], 2, "Dare a tutti lo stesso canestro non vuol dire dare a tutti la stessa possibilità."],
+    ["Vuoi aiutare un compagno in carrozzina a spostarsi. Che cosa fai?", ["Prendo le maniglie e lo spingo dove serve", "Gli chiedo se e come vuole essere aiutato", "Aspetto in silenzio che arrivi l'insegnante", "Gli porto io la palla, così non si sposta"], 1, "La carrozzina fa parte dello spazio personale: si tocca solo con il permesso."],
     ["Che cosa è permesso nel sitting volley e vietato nella pallavolo?", ["Trattenere la palla", "Fare quattro tocchi", "Attaccare da fuori campo", "Murare la battuta"], 3, "Chi è in prima linea può fermare subito il servizio."]
   ],
   oss: [
@@ -328,6 +333,7 @@
     ["Antonio Bodini e Fausto Cappellini", "Un ingegnere, padre di una ragazza con disabilità, e un insegnante di educazione fisica: a Cremona, nel 2003, scrivono insieme le regole del baskin."],
     ["Morteza Mehrzad", "Iraniano, alto 2,46 metri. Da ragazzo si nasconde in casa; scoperto da un allenatore, vince tre ori paralimpici nel sitting volley."]
   ],
+  ada: "Qui l'adattamento è il punto di partenza: prima si guarda chi c'è, poi si scrivono le regole. Puoi farlo con qualsiasi gioco: cambia spazio, attrezzo, tempo o punteggio finché tutti hanno un compito vero. Se in classe nessuno ha una disabilità provate comunque i ruoli: si capisce più così che con una spiegazione.",
   lega: [
     ["Educazione civica", "Articolo 3 della Costituzione e articolo 33, che dal 2023 riconosce il valore educativo e sociale dello sport."],
     ["Storia", "Dalla seconda guerra mondiale alle Paralimpiadi: la storia di Guttmann."],

@@ -326,9 +326,9 @@
     ["Chi riceve risponde al servizio con una volée. Che cosa fischi?", "Fallo: il servizio deve rimbalzare."]
   ],
   qz: [
-    ["Perché chi serve parte svantaggiato?", ["Perché ha un solo tentativo di servizio", "Perché deve servire con la mano debole", "Perché deve aspettare un rimbalzo prima di avanzare", "Perché l'altra coppia vale doppio"], 2, "La risposta deve rimbalzare, mentre chi risponde può già correre alla cucina."],
+    ["Perché chi serve parte svantaggiato?", ["Perché ha un solo tentativo e non può sbagliare", "Perché deve servire dal basso e senza rimbalzo", "Perché deve aspettare un rimbalzo prima di avanzare", "Perché il compagno non può entrare in campo subito"], 2, "La risposta deve rimbalzare, mentre chi risponde può già correre alla cucina."],
     ["Puoi stare dentro la cucina?", ["No, mai: è sempre fallo", "Sì, se colpisci dopo un rimbalzo", "Sì, ma solo durante il servizio", "Solo se il compagno resta fuori"], 1, "È vietata la volée, non la presenza."],
-    ["Qual è il colpo migliore contro due avversari fermi alla cucina?", ["Un tocco morbido e basso nella loro cucina", "Un colpo alto e lento a metà campo", "Il colpo più forte possibile, a caso", "Un colpo verso il proprio compagno"], 0, "Una palla bassa li costringe ad alzarla."],
+    ["Qual è il colpo migliore contro due avversari fermi alla cucina?", ["Un tocco morbido e basso nella loro cucina", "Un pallonetto lento che cade a metà campo", "Il colpo più forte possibile, in mezzo ai due", "Una palla tesa all'altezza delle loro spalle"], 0, "Una palla bassa li costringe ad alzarla."],
     ["Nel doppio tradizionale chi può fare punto?", ["Tutte e due le coppie, sempre", "Solo la coppia che risponde", "Solo chi ha vinto il sorteggio", "Solo la coppia che serve"], 3, "Chi risponde e vince lo scambio conquista il servizio, non il punto."],
     ["Il campo da pickleball ha quasi le stesse misure di quello di", ["tennis, singolare", "pallavolo", "badminton, doppio", "tennistavolo"], 2, "13,41 × 6,10 metri: per questo si può giocare in palestra sulle righe del badminton."],
     ["Per lo slancio di una volée entri in cucina. Che cosa succede?", ["Niente, se la palla è già in campo", "Fallo: conta anche lo slancio", "Si ripete il punto", "Fallo solo se tocchi la rete"], 1, "Devi fermarti fuori dalla zona, altrimenti il punto è dell'altra coppia."]

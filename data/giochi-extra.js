@@ -48,7 +48,7 @@ window.GAMES = window.GAMES || {};
       ["Quale membrana riveste l'esterno dell'osso?", ["Pleura", "Periostio", "Pericardio", "Meninge"], 1, "Il periostio contiene vasi e nervi e serve alla crescita in spessore."],
       ["Quante paia di coste ha l'essere umano?", ["10", "12", "14", "24"], 1, "7 vere, 3 false e 2 fluttuanti."],
       ["Quale minerale è il più importante per le ossa?", ["Ferro", "Potassio", "Calcio", "Magnesio"], 2, "Insieme al fosforo dà durezza all'osso; la vitamina D ne favorisce l'assorbimento."],
-      ["Cosa protegge la gabbia toracica?", ["Stomaco e fegato", "Cuore e polmoni", "Cervello", "Reni"], 1, "È formata da coste, sterno e vertebre toraciche."]
+      ["Cosa protegge la gabbia toracica?", ["Stomaco e intestino", "Cuore e polmoni", "Cervello e midollo", "Vescica e reni"], 1, "È formata da coste, sterno e vertebre toraciche."]
     ],
     vf: [
       ["La vitamina D aiuta ad assorbire il calcio.", true, "Si forma anche esponendosi al sole."],
@@ -188,7 +188,7 @@ window.GAMES = window.GAMES || {};
 
   X["apparato-respiratorio"] = {
     quiz: [
-      ["Quale gas espiriamo in quantità maggiore rispetto all'aria inspirata?", ["Ossigeno", "Azoto", "Argon", "Anidride carbonica"], 3, "La CO₂ è il prodotto di scarto del metabolismo."],
+      ["Quale gas espiriamo in quantità maggiore rispetto all'aria inspirata?", ["Ossigeno", "Azoto e altri gas inerti", "Argon", "Anidride carbonica"], 3, "La CO₂ è il prodotto di scarto del metabolismo."],
       ["Come si chiamano le membrane che avvolgono i polmoni?", ["Meningi", "Pleure", "Pericardio", "Periostio"], 1, "Il liquido tra le pleure permette ai polmoni di scorrere."],
       ["Perché è meglio inspirare dal naso?", ["Fa entrare più aria della bocca", "Aumenta la percentuale di ossigeno", "Filtra, scalda e umidifica l'aria", "Riposa del tutto il diaframma"], 2, "Peli e muco trattengono le particelle."],
       ["Quale muscolo aiuta l'espirazione forzata?", ["Bicipite", "Addominali", "Quadricipite", "Deltoide"], 1, "Spingono il diaframma verso l'alto."],
@@ -263,7 +263,7 @@ window.GAMES = window.GAMES || {};
     quiz: [
       ["Cosa misura la scala RPE?", ["La frequenza cardiaca", "La fatica percepita", "Il consumo di ossigeno", "La velocità media"], 1, "Di solito da 0 (riposo) a 10 (sforzo massimo)."],
       ["Quale di questi è un mezzo di allenamento?", ["Un esercizio come la corsa o lo squat", "L'obiettivo di aumentare la forza", "Il numero di serie e i recuperi", "L'organizzazione a circuito"], 0, "I mezzi sono gli esercizi usati per allenare."],
-      ["Quale fase viene dopo la fase centrale della seduta?", ["Riscaldamento", "Defaticamento", "Gara", "Nessuna"], 1, "Serve a tornare gradualmente alla calma."],
+      ["Quale fase viene dopo la fase centrale della seduta?", ["Riscaldamento specifico", "Defaticamento", "Partita o gara", "Attivazione generale"], 1, "Serve a tornare gradualmente alla calma."],
       ["Un allenamento sempre uguale per mesi…", ["Continua a far migliorare", "Porta subito al sovrallenamento", "Migliora tutte le capacità", "Smette di far migliorare"], 3, "Serve aumentare il carico in modo progressivo."],
       ["Cosa significa densità del carico?", ["La quantità totale di lavoro", "La velocità di esecuzione", "Il rapporto tra lavoro e pausa", "Il numero di sedute al mese"], 2, "Più pause brevi = densità più alta."]
     ],
@@ -298,7 +298,7 @@ window.GAMES = window.GAMES || {};
   X["le-capacita-condizionali"] = {
     quiz: [
       ["Le capacità coordinative dipendono soprattutto…", ["Dal sistema nervoso", "Dai sistemi energetici", "Dalla massa muscolare", "Dalla capacità polmonare"], 0, "Equilibrio, ritmo, orientamento sono coordinative."],
-      ["Quale test misura la forza esplosiva degli arti inferiori?", ["Test di Cooper", "Sit and reach", "Navetta 20 metri", "Salto in lungo da fermo"], 3, "Anche lo squat jump e il counter movement jump."],
+      ["Quale test misura la forza esplosiva degli arti inferiori?", ["Test di Cooper di 12 minuti", "Sit and reach da seduti", "Navetta 20 metri (beep test)", "Salto in lungo da fermo"], 3, "Anche lo squat jump e il counter movement jump."],
       ["Lo stretching statico si mantiene per circa…", ["3–5 secondi", "4–5 minuti", "20–30 secondi", "10–15 minuti"], 2, "Senza molleggiare e senza dolore."],
       ["La velocità di reazione dipende soprattutto…", ["Dalla quantità di glicogeno", "Dalla rapidità del sistema nervoso", "Dalla lunghezza delle gambe", "Dalla capacità polmonare"], 1, "Si migliora con stimoli sonori, visivi e tattili."],
       ["Quale capacità serve di più in un 400 m?", ["Resistenza alla velocità", "Forza massima", "Resistenza di lunga durata", "Velocità di reazione"], 0, "Mantenere un'alta velocità mentre arriva la fatica."]
@@ -372,7 +372,7 @@ window.GAMES = window.GAMES || {};
     quiz: [
       ["Quanto è lungo circa l'intestino tenue?", ["1–2 metri", "15–20 metri", "6–7 metri", "50–70 centimetri"], 2, "È ripiegato su se stesso nell'addome."],
       ["Cos'è il bolo?", ["Il cibo mescolato ai succhi acidi dello stomaco", "Il cibo masticato e impastato con la saliva", "Il residuo che arriva nell'intestino crasso", "La goccia di grasso emulsionata dalla bile"], 1, "Nello stomaco diventa chimo."],
-      ["Quale organo conserva la bile?", ["Cistifellea", "Fegato", "Pancreas", "Duodeno"], 0, "Il fegato la produce, la cistifellea la conserva."],
+      ["Quale organo conserva la bile?", ["Cistifellea", "Fegato", "Ghiandole salivari", "Duodeno"], 0, "Il fegato la produce, la cistifellea la conserva."],
       ["Il fegato, oltre alla bile…", ["Produce insulina e regola la glicemia da solo", "Assorbe i nutrienti direttamente dal cibo", "Secerne acido cloridrico e pepsina", "Immagazzina glicogeno e filtra le sostanze tossiche"], 3, "È l'organo interno più grande."],
       ["Dove inizia la digestione delle proteine?", ["Bocca", "Stomaco", "Intestino crasso", "Esofago"], 1, "Grazie a pepsina e acido cloridrico."]
     ],
@@ -408,7 +408,7 @@ window.GAMES = window.GAMES || {};
   X["test-motori"] = {
     quiz: [
       ["Il sit and reach misura…", ["La forza dei muscoli addominali e dei flessori dell'anca", "La mobilità delle spalle e della parte alta della schiena", "La flessibilità di schiena e muscoli posteriori della coscia", "La lunghezza delle gambe rispetto a quella del busto"], 2, "Seduti, gambe tese, si spinge in avanti."],
-      ["Quale test misura la forza esplosiva delle gambe?", ["Test di Cooper", "Salto in lungo da fermo", "Sit and reach", "Equilibrio flamingo"], 1, "Si misura la distanza dal punto di stacco."],
+      ["Quale test misura la forza esplosiva delle gambe?", ["Test di Cooper di 12 minuti", "Salto in lungo da fermo", "Sit and reach da seduti", "Equilibrio del fenicottero"], 1, "Si misura la distanza dal punto di stacco."],
       ["Perché si ripete un test a distanza di mesi?", ["Per vedere i propri progressi", "Per fare una classifica della classe", "Per abituarsi alla fatica", "Per correggere il voto precedente"], 0, "Il confronto con se stessi motiva."],
       ["Un test è «valido» se…", ["Dà sempre lo stesso numero se lo si ripete", "Non cambia se cambia la persona che misura", "Si può fare in poco tempo con pochi attrezzi", "Misura davvero la capacità che deve misurare"], 3, "Validità e affidabilità sono le due qualità di un buon test."],
       ["Nel beep test, quando ci si ferma?", ["Dopo dodici minuti esatti dall'inizio della prova", "Quando tutti gli altri compagni si sono fermati", "Quando non si riesce più a raggiungere la linea in tempo", "Quando la frequenza cardiaca arriva a 180 battiti"], 2, "Di solito dopo due segnali mancati."]

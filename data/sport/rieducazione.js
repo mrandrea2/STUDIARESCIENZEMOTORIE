@@ -336,9 +336,9 @@
   ],
   qz: [
     ["Quando si passa al gradino successivo?", ["Quando sono passate due settimane", "Quando si superano i controlli", "Quando il dolore scompare per un giorno", "Quando lo decide la squadra"], 1, "Contano movimento, gonfiore, forza e controllo del gesto."],
-    ["Perché il riposo totale prolungato è sconsigliato?", ["Perché fa aumentare di peso", "Perché i tessuti hanno bisogno di stimoli per diventare forti", "Perché fa dimenticare le regole dello sport", "Perché rende il dolore più forte la notte"], 1, "Dopo i primi giorni serve un carico graduale, scelto da chi ti segue."],
+    ["Perché il riposo totale prolungato è sconsigliato?", ["Perché le articolazioni ferme si consumano di più che in movimento", "Perché i tessuti hanno bisogno di stimoli per diventare forti", "Perché il dolore, senza movimento, di notte diventa sempre più forte", "Perché dopo una settimana a letto si perde tutta la forza"], 1, "Dopo i primi giorni serve un carico graduale, scelto da chi ti segue."],
     ["Salti 120 cm con la gamba infortunata e 150 con l'altra. L'indice è", ["70%", "75%", "80%", "90%"], 2, "120 ÷ 150 × 100 = 80%: sotto il 90% richiesto di solito."],
-    ["Il giorno dopo gli esercizi il ginocchio è gonfio. Che cosa significa?", ["Che il carico era troppo: si torna indietro", "Che sta funzionando: si aumenta", "Che bisogna smettere per un mese", "Che è normale e si ignora"], 0, "Il gonfiore è un segnale oggettivo: si scala e si avvisa chi segue il recupero."],
+    ["Il giorno dopo gli esercizi il ginocchio è gonfio. Che cosa significa?", ["Che il carico era troppo: si torna indietro", "Che sta funzionando: si può aumentare", "Che è normale: si continua allo stesso modo", "Che bisogna fermarsi del tutto per un mese"], 0, "Il gonfiore è un segnale oggettivo: si scala e si avvisa chi segue il recupero."],
     ["Quale muscolo aiuta il ginocchio a non cadere in dentro?", ["Il bicipite del braccio", "Il gran pettorale", "Il tibiale anteriore", "Il medio gluteo"], 3, "Stabilizza il bacino e controlla la posizione della coscia."],
     ["Chi dà il via libera dopo un infortunio serio?", ["L'allenatore", "Il compagno di squadra più esperto", "Il medico, con chi segue il recupero", "Tu, quando ti senti pronto"], 2, "La decisione è condivisa, ma la responsabilità sanitaria è del medico."]
   ],

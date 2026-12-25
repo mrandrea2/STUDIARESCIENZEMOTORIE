@@ -61,7 +61,7 @@
   function updateLvl() {
     const s = totalStars(), l = levelOf(s);
     $("#lvlBtn").innerHTML = `<i>${l + 1}</i><b>★ ${s}</b>`;
-    $("#lvlBtn").setAttribute("aria-label", `Livello ${l + 1}, ${LEVELS[l][1]}, ${s} stelle`);
+    $("#lvlBtn").setAttribute("aria-label", `${l + 1} ★ ${s}: livello ${LEVELS[l][1]}, ${s} stelle`);
   }
 
   /* ---------- Serie di giorni ---------- */
@@ -507,6 +507,7 @@
         <div class="cta-row"><a class="btn white" href="#/sfida/${c}">${I.bolt} Sfida delle ${PL[c]}</a><a class="btn ghost" href="#/manuali/${c}">${I.read} Mini manuali</a><a class="btn ghost" href="#/interrogazione/${c}">${I.mic} Interrogazione</a><a class="btn ghost" href="#/glossario/${c}">${I.book} Glossario</a>${c === 5 && window.ORALE ? `<a class="btn ghost" href="#/orale">${I.mic} Verso l'orale</a>` : ""}</div>
       </div></section>
       <section class="wrap section" style="padding-top:10px">
+        <h2 class="vh">Argomenti</h2>
         <div class="grid">${ts.map((t, i) => topicCard(t, i, i + 1)).join("")}</div>
       </section>${window.PRA.udaClasse(HP, c)}${(() => { const l = APF.filter(a => (a.classi || []).includes(c)); return l.length ? `
       <section class="wrap section">
@@ -618,7 +619,7 @@
       <div class="seg-wrap" ${inGame ? 'style="margin-top:0"' : ""}><div class="wrap">
         <nav class="seg${tabs.length > 3 ? " four" : ""}${tabs.length > 4 ? " five" : ""}${tabs.length > 5 ? " six" : ""}" aria-label="Sezioni">${tabs.map(([key, l, ic]) => `<a href="#/argomento/${t.id}/${key}" class="tb-${key}${tab === key ? " on" : ""}">${ic}<span>${key === "lab" ? '<i class="lg">Laboratorio</i><i class="sh">Lab</i>' : l}</span></a>`).join("")}</nav>
       </div></div>
-      <section class="wrap"><div id="tabBody" class="tbody tbody-${tab}"></div></section>${inGame ? "" : nearHtml(t, k)}`;
+      <section class="wrap">${inGame ? `<h1 class="vh">${esc(t.titolo)}</h1>` : ""}<h2 class="vh">${(tabs.find(x => x[0] === tab) || ["", "Domande"])[1]}</h2><div id="tabBody" class="tbody tbody-${tab}"></div></section>${inGame ? "" : nearHtml(t, k)}`;
     animateRing();
     bindPath();
 
@@ -1170,8 +1171,8 @@
     return `<div class="path${st.length > 5 ? " p6" : ""}" id="path" data-id="${t.id}" data-cur="${cur || ""}">
       <div class="path-h"><b>${I.route} Il tuo percorso</b><span>${done === st.length ? "Completato" : `${done} di ${st.length} fatti, circa ${tot} minuti in tutto`}</span></div>
       <ol class="path-s">${st.map((s, i) => { const ok = pathDone(t.id, s.k); return `<li class="${ok ? "ok" : ""}${next === s ? " nx" : ""}${cur === s.k ? " cur" : ""}">
-        <button class="pck" type="button" data-k="${s.k}" aria-pressed="${ok}" aria-label="${ok ? "Fatto" : "Da fare"}: ${esc(s.h)}">${ok ? I.check : i + 1}</button>
-        <a href="${s.href}" aria-label="${esc(s.h)}, ${s.min} minuti"><b class="lg">${esc(s.h)}</b><b class="sh">${s.s}</b><small>${s.min} min</small></a></li>`; }).join("")}</ol>
+        <button class="pck" type="button" data-k="${s.k}" aria-pressed="${ok}" aria-label="${ok ? "" : i + 1 + ", "}${ok ? "Fatto" : "da fare"}: ${esc(s.h)}">${ok ? I.check : i + 1}</button>
+        <a href="${s.href}"><b class="lg">${esc(s.h)}</b><b class="sh">${s.s}</b><small>${s.min} min</small></a></li>`; }).join("")}</ol>
     </div>`;
   }
   function refreshPath(id) {
@@ -1483,7 +1484,7 @@
   }
 
   /* ================= Schemi riassuntivi ================= */
-  const PAL = ["var(--o)", "var(--m)", "var(--p)", "var(--b)", "var(--cy)", "var(--ok)", "var(--gold)", "var(--o)"];
+  const PAL = ["var(--o)", "var(--m)", "var(--p)", "var(--b)", "var(--cy)", "var(--ok)", "var(--gold)", "var(--o)"], PALT = [1, 0, 0, 1, 1, 1, 1, 1].map(x => x ? "#0C1130" : "#fff"); /* testo leggibile sopra ogni colore */
   function schemaHtml(sc, n) {
     const head = `<div class="sc-head"><span class="sc-n">${n}</span><h3>${esc(sc.titolo)}:</h3></div>`;
     if (sc.tipo === "hub") {
@@ -1511,7 +1512,7 @@
         <ol class="flow mini">${sc.voci.map(([a, b], i) => `<li style="--c:${PAL[i % PAL.length]};--i:${i}"><span class="fn">${i + 1}</span><div><b>${esc(a)}</b><span>${esc(b)}</span></div></li>`).join("")}</ol></div>`;
     }
     if (sc.tipo === "compare") {
-      return `${head}<div class="cmp" style="--n:${sc.colonne.length}">${sc.colonne.map((c, i) => `<div class="cmp-c" style="--c:${PAL[(i * 2) % PAL.length]};--i:${i}"><header><b>${esc(c.nome)}</b>${c.sotto ? `<small>${esc(c.sotto)}</small>` : ""}</header><ul>${c.voci.map(v => `<li>${esc(v)}</li>`).join("")}</ul></div>`).join("")}</div>`;
+      return `${head}<div class="cmp" style="--n:${sc.colonne.length}">${sc.colonne.map((c, i) => `<div class="cmp-c" style="--c:${PAL[(i * 2) % PAL.length]};--ct:${PALT[(i * 2) % PAL.length]};--i:${i}"><header><b>${esc(c.nome)}</b>${c.sotto ? `<small>${esc(c.sotto)}</small>` : ""}</header><ul>${c.voci.map(v => `<li>${esc(v)}</li>`).join("")}</ul></div>`).join("")}</div>`;
     }
     if (sc.tipo === "bars") {
       return `${head}<div class="bars">${sc.voci.map(([a, v, lab, d], i) => `<div class="bar-r" style="--c:${PAL[i % PAL.length]};--i:${i}"><div class="bar-l"><b>${esc(a)}</b><span>${esc(lab)}</span></div><div class="bar-t"><i style="--w:${v}%"></i></div>${d ? `<p>${esc(d)}</p>` : ""}</div>`).join("")}</div>`;

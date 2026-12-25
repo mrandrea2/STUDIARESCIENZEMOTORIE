@@ -233,7 +233,7 @@ GAMES["dal-gioco-allo-sport"] = {
     ["Cosa distingue lo sport dal gioco?", ["Lo sport ha regole codificate e una struttura organizzata", "Lo sport è divertente, il gioco è sempre un impegno serio", "Il gioco non ha nessuna regola, lo sport ne ha alcune", "Il gioco è individuale, lo sport è sempre di squadra"], 0, "Nello sport le regole sono stabilite da federazioni e valgono per tutti."],
     ["Una open skill si esegue in un ambiente…", ["Stabile e prevedibile", "Sempre uguale per tutti", "Privo di avversari", "Variabile e imprevedibile"], 3, "Bisogna leggere la situazione e decidere in fretta."],
     ["Quale di questi è un esempio di closed skill?", ["Un dribbling nel calcio", "Un tuffo dal trampolino", "Un attacco a muro nella pallavolo", "Una parata del portiere"], 1, "L'ambiente non cambia: conta la precisione del gesto."],
-    ["Nelle open skills è fondamentale…", ["Ripetere sempre lo stesso identico gesto", "Anticipazione e capacità di decisione", "Non guardare l'avversario", "La lentezza"], 1, "Il gesto va adattato a ciò che succede."],
+    ["Nelle open skills è fondamentale…", ["Ripetere sempre lo stesso identico gesto", "Anticipazione e capacità di decisione", "Eseguire senza guardare l'avversario", "Controllare ogni movimento con calma"], 1, "Il gesto va adattato a ciò che succede."],
     ["Il servizio nella pallavolo è…", ["Un'abilità aperta", "Un'abilità continua", "Un'abilità più chiusa", "Un'abilità ciclica"], 2, "Lo decidi tu quando partire e l'ambiente è stabile; lo scambio che segue è aperto."],
     ["Come si allena meglio un'abilità aperta?", ["Con molte ripetizioni identiche del gesto", "Con pratica variabile e situazioni di gioco", "Con esercizi di forza al massimale", "Con prove da fermi senza avversari"], 1, "Partite a campo ridotto e situazioni reali allenano le decisioni."],
     ["Il lancio del peso è un'abilità…", ["Chiusa e discreta", "Aperta e continua", "Seriale e aperta", "Cooperativa"], 0, "Ha un inizio e una fine precisi e si esegue in ambiente stabile."],
@@ -276,7 +276,7 @@ GAMES["dal-gioco-allo-sport"] = {
 GAMES["apparato-digerente"] = {
   quiz: [
     ["Dove inizia la digestione dei carboidrati?", ["Nello stomaco", "In bocca", "Nell'intestino crasso", "Nel fegato"], 1, "L'amilasi della saliva comincia a scomporre l'amido."],
-    ["Dove avviene la maggior parte dell'assorbimento dei nutrienti?", ["Stomaco", "Intestino tenue", "Esofago", "Intestino crasso"], 1, "Villi e microvilli aumentano moltissimo la superficie di assorbimento."],
+    ["Dove avviene la maggior parte dell'assorbimento dei nutrienti?", ["Stomaco", "Intestino tenue", "Esofago e faringe", "Intestino crasso"], 1, "Villi e microvilli aumentano moltissimo la superficie di assorbimento."],
     ["Cosa fa la bile?", ["Digerisce le proteine", "Emulsiona i grassi", "Produce insulina", "Assorbe l'acqua"], 1, "Divide i grassi in goccioline, così la lipasi lavora meglio."],
     ["Dove viene prodotta la bile?", ["Nella cistifellea", "Nel fegato", "Nel pancreas", "Nello stomaco"], 1, "La cistifellea la conserva e la rilascia quando serve."],
     ["Nello stomaco inizia la digestione…", ["Dei grassi", "Delle proteine", "Delle fibre", "Delle vitamine"], 1, "Grazie ad acido cloridrico e pepsina."],

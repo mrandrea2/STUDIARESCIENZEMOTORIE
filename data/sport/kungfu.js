@@ -332,12 +332,12 @@
     ["Nel sanda un atleta vince le prime due riprese. Si fa la terza?", "No, l'incontro finisce: bastano due riprese su tre."]
   ],
   qz: [
-    ["In cinese «gongfu» indica", ["un'abilità conquistata con lavoro e tempo", "una tecnica segreta di combattimento", "il nome del monastero di Shaolin", "un colpo portato a mano aperta"], 0, "Si può avere gongfu anche nel cucinare o nel suonare."],
+    ["In cinese «gongfu» indica", ["un'abilità conquistata con lavoro e tempo", "una tecnica segreta di combattimento cinese", "il monastero in cui nacque la disciplina", "un colpo portato con la mano aperta"], 0, "Si può avere gongfu anche nel cucinare o nel suonare."],
     ["Nel cavaliere le ginocchia", ["si toccano al centro", "vanno verso l'interno per stabilità", "restano sopra i piedi", "sono completamente distese"], 2, "Se cadono in dentro il ginocchio lavora in torsione."],
-    ["Il taolu è", ["un incontro a tre riprese", "una forma eseguita davanti a una giuria", "un tipo di bastone", "il saluto iniziale"], 1, "Il combattimento si chiama sanda."],
+    ["Il taolu è", ["un incontro a tre riprese su pedana", "una forma eseguita davanti a una giuria", "un bastone lungo di legno flessibile", "il saluto che apre e chiude la lezione"], 1, "Il combattimento si chiama sanda."],
     ["Qual è l'errore più grave in un calcio frontale disteso?", ["Alzare la gamba solo fino alla vita", "Tenere le braccia larghe", "Guardare avanti", "Piegarsi in avanti per salire di più"], 3, "Il busto si piega, l'equilibrio si perde e la gamba non lavora davvero."],
     ["Come si impara meglio una sequenza lunga?", ["Ripetendola tutta intera dal primo giorno", "A blocchi brevi, da unire poco alla volta", "Guardandola molte volte senza provarla", "Partendo sempre dalla fine"], 1, "La memoria di lavoro tiene pochi elementi: i blocchi diventano unità più grandi."],
-    ["Che cosa distingue il taijiquan dal changquan?", ["Il taijiquan si pratica solo con la spada", "Il changquan non prevede posizioni", "Il taijiquan è lento e continuo, il changquan ampio e veloce", "Sono due nomi della stessa forma"], 2, "Due stili dello stesso sport con ritmi opposti."]
+    ["Che cosa distingue il taijiquan dal changquan?", ["Il taijiquan si pratica con la spada, il changquan sempre a mani nude", "Il changquan è una danza senza posizioni, il taijiquan un combattimento", "Il taijiquan è lento e continuo, il changquan ampio e veloce", "Il taijiquan nasce a Shaolin, il changquan sui monti Wudang"], 2, "Due stili dello stesso sport con ritmi opposti."]
   ],
   oss: [
     "Tiene le posizioni stabili, con ginocchia sopra i piedi.",

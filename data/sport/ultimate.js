@@ -338,10 +338,10 @@
   qz: [
     ["Con il disco in mano puoi", ["correre fino alla meta", "fare tre passi", "girare su un piede perno", "passarlo solo all'indietro"], 2, "Si avanza solo con i passaggi."],
     ["Chi decide se c'è un fallo?", ["L'arbitro centrale", "L'allenatore", "Il capitano più anziano", "I giocatori coinvolti"], 3, "È una delle poche discipline autoarbitrate anche ai Mondiali."],
-    ["Perché i compagni si mettono in fila?", ["Per riposare prima di correre", "Per lasciare liberi gli spazi laterali", "Per nascondere il disco", "Per entrare insieme in meta"], 1, "Se tutti si muovono insieme gli spazi si chiudono."],
-    ["Il disco vola dritto soprattutto perché", ["ruota velocemente su se stesso", "è molto pesante", "è forato al centro", "si lancia verso l'alto"], 0, "La rotazione lo rende stabile, come una trottola."],
-    ["Il marcatore arriva a dieci e hai ancora il disco. Che cosa succede?", ["Si ricomincia a contare", "Hai un ultimo lancio", "Punto per l'altra squadra", "Il disco passa agli avversari"], 3, "Per questo dal sesto secondo si cerca il passaggio facile."],
-    ["Su una presa contestata non trovate un accordo. Che cosa si fa?", ["Si tira a sorte", "Il disco torna a chi l'aveva lanciato", "Vince chi ha urlato prima", "Si sospende la partita"], 1, "Si rigioca l'azione: è la soluzione prevista quando nessuno cede."]
+    ["Perché i compagni si mettono in fila?", ["Per riposare prima di uno scatto", "Per lasciare liberi gli spazi laterali", "Per nascondere il disco agli altri", "Per entrare in meta tutti insieme"], 1, "Se tutti si muovono insieme gli spazi si chiudono."],
+    ["Il disco vola dritto soprattutto perché", ["ruota velocemente su se stesso", "pesa più di una palla da tennis", "ha un bordo tagliente che fende l'aria", "si lancia sempre verso l'alto"], 0, "La rotazione lo rende stabile, come una trottola."],
+    ["Il marcatore arriva a dieci e hai ancora il disco. Che cosa succede?", ["Si ricomincia a contare da uno", "Hai ancora un ultimo passaggio libero", "Gli avversari segnano una meta", "Il disco passa agli avversari"], 3, "Per questo dal sesto secondo si cerca il passaggio facile."],
+    ["Su una presa contestata non trovate un accordo. Che cosa si fa?", ["Si sorteggia con il disco, come all'inizio", "Il disco torna a chi l'aveva lanciato", "Decide il capitano della squadra in difesa", "Si gioca una meta in più per decidere"], 1, "Si rigioca l'azione: è la soluzione prevista quando nessuno cede."]
   ],
   oss: [
     "Lancia nello spazio davanti al compagno.",

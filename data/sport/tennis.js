@@ -426,7 +426,7 @@
     ["Che cosa fa una palla in top spin?", ["Resta sospesa più a lungo e poi rallenta", "Curva di lato verso il corridoio", "Scende più in fretta e rimbalza alta", "Rimbalza bassa e scivola via"], 2, "La rotazione in avanti crea una forza verso il basso: è l'effetto Magnus."],
     ["Sei a sinistra del campo dopo aver colpito in diagonale. Dove ti metti?", ["Esattamente sulla riga centrale", "Subito sotto la rete, al centro", "Fermo dove hai colpito, per risparmiare", "Un po' a sinistra del centro"], 3, "Conta la metà degli angoli possibili dell'avversario, che dipende da dove colpisce lui."],
     ["Quanto dura in media un punto nel tennis agonistico?", ["Meno di dieci secondi", "Circa trenta secondi", "Un minuto intero", "Due o tre minuti"], 0, "Gli studi indicano punti brevi e pause da tre a cinque volte più lunghe."],
-    ["Sul 6 pari in un set si gioca", ["un game normale che decide il set", "il tie-break a 7 punti con due di vantaggio", "un set nuovo da capo", "il sorteggio con la monetina"], 1, "Si arriva a 7 punti, ma servono sempre due punti di differenza."],
+    ["Sul 6 pari in un set si gioca", ["un ultimo game, che decide il set", "il tie-break a 7 punti con due di vantaggio", "un tie-break a 5 punti, senza bisogno di vantaggio", "finché uno dei due non arriva a 10 game"], 1, "Si arriva a 7 punti, ma servono sempre due punti di differenza."],
     ["La palla tocca il soffitto in palestra e poi cade in campo. Che cosa decidi?", ["Il punto continua normalmente", "Si ripete sempre lo scambio", "Punto perso per chi l'ha colpita", "Punto vinto per chi l'ha colpita"], 2, "Se la palla in gioco tocca una struttura fissa prima di rimbalzare in campo, chi l'ha colpita perde il punto."]
   ],
   oss: [

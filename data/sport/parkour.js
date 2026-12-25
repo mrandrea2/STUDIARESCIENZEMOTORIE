@@ -376,9 +376,9 @@
   ],
   qz: [
     ["Un atterraggio fatto bene", ["si sente da lontano", "non fa quasi rumore", "tocca prima di tallone", "si fa a gambe tese"], 1, "Il rumore è energia che finisce sulle articolazioni."],
-    ["La rotolata va fatta", ["dritta lungo la colonna", "sulla testa e sul collo", "di lato, sul gomito", "in diagonale, da spalla a fianco opposto"], 3, "Così si evitano le vertebre e l'urto si distribuisce."],
+    ["La rotolata va fatta", ["dritta, lungo tutta la colonna vertebrale", "sulla testa, con il collo ben rigido", "di lato, partendo dal gomito e dal fianco", "in diagonale, da spalla a fianco opposto"], 3, "Così si evitano le vertebre e l'urto si distribuisce."],
     ["Quando puoi aumentare la difficoltà di un salto?", ["Quando quello più facile ti riesce sempre", "Quando ci è riuscito un compagno", "Quando ti senti particolarmente carico", "Quando qualcuno ti sta filmando"], 0, "È la regola che viene prima di tutte."],
-    ["Che cosa si guarda durante un salto di precisione?", ["I propri piedi", "Il compagno", "Il punto di arrivo", "Il soffitto"], 2, "Il corpo va dove guardano gli occhi."],
+    ["Che cosa si guarda durante un salto di precisione?", ["I propri piedi in volo", "Il compagno che aspetta", "Il punto di arrivo", "Un punto oltre l'arrivo"], 2, "Il corpo va dove guardano gli occhi."],
     ["Se raddoppi il tempo in cui freni la caduta, la forza media sulle ginocchia", ["raddoppia", "si dimezza", "non cambia", "si azzera"], 1, "L'impulso è lo stesso: più tempo, meno forza."],
     ["Chi ha ispirato il parkour con il «metodo naturale»?", ["Pierre de Coubertin", "Friedrich Jahn", "Jigoro Kano", "Georges Hébert"], 3, "Un ufficiale di marina che osservava come si muovevano gli abitanti della Martinica e di altri luoghi."]
   ],

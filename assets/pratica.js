@@ -312,7 +312,9 @@ window.PRA = (function () {
 
   /* =================== STAMPA =================== */
   function stampa(app, h, b) {
-    H = h; const [k, ...r] = String(b || "").split("-"), id = r.join("-"), x = k === "uda" ? by(U, id) : k === "sport" ? by(S, id) : k === "lab" ? by(P.lab, id) : null; if (!x) return false;
+    H = h; const tt = /^sport-(individuali|squadra)$/.exec(b || ""), qui0 = location.hash;
+    if (tt) { app.innerHTML = `<section class="wrap pr-bar noprint"><a class="crumb" href="#/sport/${tt[1]}">${H.I.back}Torna indietro</a><div class="pr-row"><button class="btn" id="prBtn" type="button">${H.I.print} Stampa o salva in PDF</button></div></section><article class="sheet pr-sheet pr-tutti"><p>Preparo tutte le schede…</p></article>`; $("#prBtn").onclick = () => window.print(); H.setK(0); h.carica("assets/sport.js").then(() => SPO.stampaTutti(h, strumenti(), tt[1] === "squadra" ? "s" : "i")).then(c => { const e = $(".pr-tutti"); if (e && location.hash === qui0) { e.innerHTML = c; e.dataset.ready = "1"; } }); return true; }
+    const [k, ...r] = String(b || "").split("-"), id = r.join("-"), x = k === "uda" ? by(U, id) : k === "sport" ? by(S, id) : k === "lab" ? by(P.lab, id) : null; if (!x) return false;
     const riga = n => Array.from({ length: n }, () => `<p class="pr-riga"></p>`).join(""), testa = (s, t) => `<header class="sh-h"><p>Scienze motorie e sportive · ${s} · Prof. Andrea Bertelli · Liceo Galilei Verona</p><h1>${esc(t)}</h1></header>`, box = (t, c, u) => `<section class="mp-c${u ? " unito" : ""}"><h2>${t}</h2>${c}</section>`, ul = (l, o) => `<${o || "ul"}>${l.map(y => `<li>${esc(y)}</li>`).join("")}</${o || "ul"}>`;
     let c = "", back = "";
     if (k === "sport") { /* arriva dopo: vedi sotto */ }

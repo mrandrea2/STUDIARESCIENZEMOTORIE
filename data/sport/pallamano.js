@@ -395,12 +395,12 @@
     ["L'arbitro ha il braccio alzato da quattro passaggi e la squadra ne fa un quinto. Che succede?", "Punizione per la difesa: gioco passivo."]
   ],
   qz: [
-    ["Un'ala tira saltando dentro l'area. Il gol vale se", ["tocca terra prima di tirare", "lascia la palla prima di toccare terra", "il portiere è fuori dall'area", "parte da oltre i 9 metri"], 1, "L'area è vietata a terra, non in volo."],
-    ["In difesa 6-0 la palla va all'ala sinistra. Che cosa fa la linea?", ["Resta ferma al centro", "Corre tutta sull'ala", "Si divide in due gruppi", "Scivola insieme verso la palla"], 3, "Come una fisarmonica: si stringe dove c'è la palla."],
-    ["Hai fatto tre passi con la palla in mano. Puoi", ["palleggiare una volta e fare altri tre passi", "fare un quarto passo se sei veloce", "solo tenere la palla per dieci secondi", "passare solo all'indietro"], 0, "Tre passi, palleggio, tre passi. Poi passaggio o tiro entro tre secondi."],
-    ["L'arbitro alza un braccio durante il vostro attacco. Che cosa vuol dire?", ["Avete segnato", "C'è un fallo a vostro favore", "Rischiate il gioco passivo: tirate presto", "Il tempo è scaduto"], 2, "Da quel momento restano al massimo quattro passaggi."],
-    ["Che cosa ha quasi dimezzato gli infortuni nei giovani pallamanisti?", ["Le ginocchiere rigide", "Un riscaldamento con equilibrio, forza e atterraggi", "Giocare una partita in meno", "Lo stretching a fine partita"], 1, "Lo ha dimostrato uno studio norvegese su 120 società."],
-    ["Perché il terzino salta prima di tirare?", ["Per avere tre punti", "Perché da fermo è vietato", "Per riposare le gambe", "Per vedere e tirare sopra la difesa"], 3, "In volo guadagna altezza e tempo per scegliere l'angolo."]
+    ["Un'ala tira saltando dentro l'area. Il gol vale se", ["tocca terra nell'area prima di tirare", "lascia la palla prima di toccare terra", "stacca con tutti e due i piedi insieme", "il portiere è già uscito dalla sua area"], 1, "L'area è vietata a terra, non in volo."],
+    ["In difesa 6-0 la palla va all'ala sinistra. Che cosa fa la linea?", ["Resta ferma, ognuno nel suo posto", "Corre tutta addosso all'ala sinistra", "Si divide in due linee da tre", "Scivola insieme verso la palla"], 3, "Come una fisarmonica: si stringe dove c'è la palla."],
+    ["Hai fatto tre passi con la palla in mano. Puoi", ["palleggiare una volta e fare altri tre passi", "fare un quarto passo, se non tieni ferma la palla", "tenere la palla per altri dieci secondi da fermo", "passarla solo a un compagno che sta dietro di te"], 0, "Tre passi, palleggio, tre passi. Poi passaggio o tiro entro tre secondi."],
+    ["L'arbitro alza un braccio durante il vostro attacco. Che cosa vuol dire?", ["Avete segnato e si riparte dal centro", "C'è un fallo a vostro favore, continuate", "Rischiate il gioco passivo: tirate presto", "Mancano dieci secondi alla fine del tempo"], 2, "Da quel momento restano al massimo quattro passaggi."],
+    ["Che cosa ha quasi dimezzato gli infortuni nei giovani pallamanisti?", ["Le ginocchiere rigide portate in ogni partita", "Un riscaldamento con equilibrio, forza e atterraggi", "Giocare una partita in meno ogni due settimane", "Quindici minuti di stretching dopo la doccia"], 1, "Lo ha dimostrato uno studio norvegese su 120 società."],
+    ["Perché il terzino salta prima di tirare?", ["Per prendere un punto in più", "Perché da fermo è vietato tirare", "Per non toccare la linea dei 9 metri", "Per vedere e tirare sopra la difesa"], 3, "In volo guadagna altezza e tempo per scegliere l'angolo."]
   ],
   oss: [
     "Prende con due mani e passa in corsa.",

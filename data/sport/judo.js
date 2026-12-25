@@ -356,9 +356,9 @@
     ["Un'atleta cade sul fianco dopo una proiezione. Ippon?", "No, yuko."]
   ],
   qz: [
-    ["Quando si cade all'indietro il braccio", ["si tiene stretto al petto", "si appoggia prima con la mano", "batte a terra disteso, insieme al corpo", "va dietro la testa per proteggerla"], 2, "Battere allarga la superficie e distribuisce l'urto. La mano appoggiata per prima rischia la frattura del polso."],
+    ["Quando si cade all'indietro il braccio", ["si tiene stretto al petto, con il gomito chiuso", "si appoggia per primo, con la mano aperta dietro", "batte a terra disteso, insieme al corpo", "va dietro la testa, per proteggere la nuca"], 2, "Battere allarga la superficie e distribuisce l'urto. La mano appoggiata per prima rischia la frattura del polso."],
     ["Una proiezione fa cadere l'avversario sul fianco. Che punteggio dai?", ["Yuko", "Ippon", "Nessuno", "Shido"], 0, "Ippon chiede la caduta sulla schiena con forza, velocità e controllo."],
-    ["Judo significa", ["arte della spada", "forza del corpo", "mano vuota", "via della cedevolezza"], 3, "Cedere per vincere: si usa la spinta dell'altro invece di opporsi."],
+    ["Judo significa", ["arte della spada", "forza del corpo", "via della mano vuota", "via della cedevolezza"], 3, "Cedere per vincere: si usa la spinta dell'altro invece di opporsi."],
     ["Prima di proiettare bisogna", ["sollevare l'altro di forza", "portare il suo peso oltre i piedi", "chiudere gli occhi e concentrarsi", "allontanarsi di due passi"], 1, "È il kuzushi: senza squilibrio serve molta più forza."],
     ["Quanto deve durare un'immobilizzazione per vincere subito?", ["5 secondi", "10 secondi", "15 secondi", "20 secondi"], 3, "Cinque secondi valgono yuko, dieci waza-ari, venti ippon."],
     ["Il tuo compagno batte due volte la mano. Tu", ["lasci la presa all'istante", "stringi ancora per sicurezza", "aspetti il segnale dell'arbitro", "conti fino a cinque"], 0, "La resa vale sempre e subito, in gara e in allenamento."]

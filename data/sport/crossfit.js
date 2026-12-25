@@ -343,9 +343,9 @@
     ["In un AMRAP di 8 minuti conviene", ["partire al massimo e poi vedere", "riposare solo nell'ultimo minuto", "tenere giri quasi uguali", "finire il prima possibile"], 2, "Il tempo è fisso: vince chi mantiene un ritmo costante."],
     ["Un Tabata dura in tutto", ["4 minuti", "8 minuti", "12 minuti", "20 minuti"], 0, "Otto volte 20 secondi di lavoro e 10 di pausa."],
     ["Nello swing con kettlebell la spinta viene", ["dalle spalle, che alzano il peso", "dalle braccia, che tirano", "dai polpacci, con un salto", "dalle anche, che si distendono"], 3, "Le braccia accompagnano: se le senti lavorare, stai sollevando invece di oscillare."],
-    ["Un compagno usa un livello più facile e tu quello completo. Chi ha fatto meglio?", ["Chi ha finito prima", "Dipende: si confrontano solo versioni uguali", "Sempre chi usa più peso", "Chi ha sudato di più"], 1, "Per questo sulla lavagna si scrive anche il livello."],
+    ["Un compagno usa un livello più facile e tu quello completo. Chi ha fatto meglio?", ["Chi ha finito prima, perché conta solo il tempo", "Dipende: si confrontano solo versioni uguali", "Chi ha usato più peso, anche se è arrivato dopo", "Chi ha fatto più ripetizioni, in qualsiasi versione"], 1, "Per questo sulla lavagna si scrive anche il livello."],
     ["Quale segnale dopo un allenamento richiede subito il medico?", ["Muscoli un po' indolenziti il giorno dopo", "Fame più del solito", "Urine scure e dolore fortissimo", "Sonno profondo la notte"], 2, "Può indicare un danno muscolare importante, la rabdomiolisi."],
-    ["Quale fattore aumenta il rischio di infortunio?", ["Allenarsi senza un tecnico che segua", "Fare riscaldamento", "Usare varianti più facili", "Scrivere i risultati"], 0, "Lo indicano le ricerche insieme a infortuni precedenti e gare."]
+    ["Quale fattore aumenta il rischio di infortunio?", ["Allenarsi senza un tecnico che segua", "Scegliere varianti più facili del lavoro", "Scaldarsi per più di dieci minuti", "Segnare carichi e risultati ogni volta"], 0, "Lo indicano le ricerche insieme a infortuni precedenti e gare."]
   ],
   oss: [
     "Mantiene la tecnica anche quando è stanco.",

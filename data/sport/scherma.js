@@ -311,12 +311,12 @@
     ["Sciabola: il colpo arriva sulla coscia. Vale?", "No, il bersaglio valido va dalla cintura in su."]
   ],
   qz: [
-    ["Fioretto: tu attacchi, l'altro para e risponde, vi toccate insieme. Di chi è il punto?", ["Tuo, perché hai iniziato", "Di tutti e due", "Di nessuno, si ripete", "Dell'altro, perché ha parato"], 3, "Con la parata la priorità passa a chi ha difeso."],
+    ["Fioretto: tu attacchi, l'altro para e risponde, vi toccate insieme. Di chi è il punto?", ["Tuo, perché hai attaccato per primo", "Di tutti e due: è un colpo doppio", "Di nessuno: si torna in guardia", "Dell'altro, perché ha parato"], 3, "Con la parata la priorità passa a chi ha difeso."],
     ["Nella spada il bersaglio valido è", ["tutto il corpo", "solo il tronco", "dalla cintura in su", "solo il braccio armato"], 0, "Per questo gli spadisti si tengono più lontani e colpiscono spesso mano e piede."],
     ["Nell'affondo che cosa si muove per primo?", ["Il piede davanti", "Il piede dietro", "Il braccio armato", "Il busto"], 2, "Il braccio disteso dà la priorità e accorcia il tempo in cui sei scoperto."],
-    ["Perché la finta funziona?", ["Perché l'arbitro la premia con un punto", "Perché l'altro reagisce a un'azione che non arriva", "Perché rallenta la lama avversaria", "Perché è vietato pararla"], 1, "Il tempo di reazione non si può accorciare molto: se lo spendi per la finta, sei in ritardo sul colpo vero."],
+    ["Perché la finta funziona?", ["Perché l'arbitro dà la priorità a chi si muove per primo", "Perché l'altro reagisce a un'azione che non arriva", "Perché la lama avversaria si piega e perde velocità", "Perché per regolamento una finta non si può parare"], 1, "Il tempo di reazione non si può accorciare molto: se lo spendi per la finta, sei in ritardo sul colpo vero."],
     ["Esci dal fondo della pedana con entrambi i piedi. Che cosa succede?", ["Si torna al centro senza conseguenze", "Perdi l'assalto", "Una stoccata all'avversario", "Ricevi un cartellino nero"], 2, "Uscire di lato invece fa perdere un metro."],
-    ["In una giornata di gara quanto si tira davvero?", ["Meno di un quinto del tempo", "Circa la metà del tempo", "Quasi tutto il tempo", "Due ore senza pause"], 0, "Il 18%: per questo contano recupero, concentrazione e riscaldamenti ripetuti."]
+    ["In una giornata di gara quanto si tira davvero?", ["Meno di un quinto del tempo", "Circa la metà del tempo", "Quasi tutto il tempo di gara", "Un minuto per ogni assalto"], 0, "Il 18%: per questo contano recupero, concentrazione e riscaldamenti ripetuti."]
   ],
   oss: [
     "Mantiene la guardia con ginocchia piegate.",

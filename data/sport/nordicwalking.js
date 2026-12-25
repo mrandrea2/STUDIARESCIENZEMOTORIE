@@ -271,9 +271,9 @@
   qz: [
     ["Con un'altezza di 170 cm i bastoncini giusti misurano circa", ["95 cm", "105 cm", "115 cm", "130 cm"], 2, "170 × 0,68 = 115,6 centimetri."],
     ["Dove finisce la spinta del braccio?", ["Dietro l'anca, con la mano che si apre", "Davanti al petto, con il pugno chiuso", "All'altezza della spalla", "Accanto al ginocchio davanti"], 0, "Se la mano si ferma davanti, il bastoncino serve solo da appoggio."],
-    ["Come si allunga il passo?", ["Lanciando la gamba più avanti", "Alzando di più le ginocchia", "Piegando il busto in avanti", "Spingendo di più con il piede dietro"], 3, "Allungare avanti fa frenare a ogni appoggio."],
-    ["Qual è la differenza dal trekking con i bastoni?", ["Nel trekking non si usano le braccia", "Qui i bastoncini spingono indietro, non sostengono", "Nessuna: cambia solo il nome", "Nel nordic walking si corre"], 1, "Cambiano gesto, impugnatura e lunghezza."],
-    ["Perché si consuma di più che camminando?", ["Perché si va sempre in salita", "Perché i bastoncini pesano molto", "Perché lavorano anche braccia e busto", "Perché si trattiene il fiato"], 2, "Più muscoli al lavoro richiedono più ossigeno."],
+    ["Come si allunga il passo?", ["Lanciando la gamba più avanti", "Alzando di più le ginocchia", "Piegando il busto verso il basso", "Spingendo di più con il piede dietro"], 3, "Allungare avanti fa frenare a ogni appoggio."],
+    ["Qual è la differenza dal trekking con i bastoni?", ["Nel trekking i bastoni servono a spingere all'indietro", "Qui i bastoncini spingono indietro, non sostengono", "Nessuna: cambiano solo il nome e la marca dei bastoni", "Nel nordic walking si corre a piccoli balzi"], 1, "Cambiano gesto, impugnatura e lunghezza."],
+    ["Perché si consuma di più che camminando?", ["Perché i bastoncini sono pesanti", "Perché si fanno passi molto più corti", "Perché lavorano anche braccia e busto", "Perché si cammina sempre in salita"], 2, "Più muscoli al lavoro richiedono più ossigeno."],
     ["In gara un'atleta stacca tutti e due i piedi da terra. Che cosa succede?", ["Viene sanzionata: è una corsa", "Niente, se usa bene i bastoncini", "Riceve un bonus per la velocità", "Deve cambiare bastoncini"], 0, "Un piede deve restare sempre a contatto con il suolo."]
   ],
   oss: [

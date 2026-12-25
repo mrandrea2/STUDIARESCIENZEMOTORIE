@@ -406,7 +406,7 @@
     ["Corridore in prima, battuta a terra. Qual è il corridore obbligato a correre?", ["Nessuno", "Solo il battitore", "Il battitore e quello in prima", "Quello che sceglie la difesa"], 2, "Il battitore deve andare in prima, quindi chi è lì deve liberarla."],
     ["Con due eliminati conviene", ["cercare sempre il doppio gioco", "fare l'eliminazione più facile", "lanciare a casa base", "aspettare la battuta dopo"], 1, "Ne basta una per chiudere l'inning."],
     ["Nel Baseball5 si colpisce la palla con", ["pugno o palmo della mano", "una mazza corta di plastica", "un guantone rigido", "il piede"], 0, "Per questo si può giocare quasi ovunque."],
-    ["La palla viene presa al volo. Il corridore già partito", ["è salvo se è veloce", "può continuare", "segna un punto", "deve tornare alla sua base"], 3, "Se la palla arriva lì prima di lui è eliminato: doppio gioco."],
+    ["La palla viene presa al volo. Il corridore già partito", ["è salvo se ha già toccato la base dopo", "può continuare, ma solo fino alla seconda", "segna un punto se arriva a casa base", "deve tornare alla sua base"], 3, "Se la palla arriva lì prima di lui è eliminato: doppio gioco."],
     ["Che cosa vuol dire una media battuta di .300?", ["Trecento battute in una stagione", "Tre valide ogni dieci turni", "Tre fuoricampo a partita", "Trenta eliminazioni su cento"], 1, "Fallire sette volte su dieci è già un ottimo risultato: aiuta a capire quanto è difficile."],
     ["Quale fattore fa male di più al braccio dei giovani lanciatori?", ["Lanciare molto e da stanchi", "Lanciare con la mano destra", "Usare una palla nuova", "Fare riscaldamento"], 0, "Lo indicano gli studi: contare i lanci è la prima prevenzione."]
   ],

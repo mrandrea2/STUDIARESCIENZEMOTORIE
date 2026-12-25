@@ -512,7 +512,7 @@
     ["Contropiede: un difensore trattiene da dietro chi sta correndo a canestro, senza violenza. Dopo ottobre 2026 come si chiama?", "Disruptive foul: tiri liberi e palla alla squadra che lo ha subito."]
   ],
   qz: [
-    ["Un tiro da 2 con il 50% e uno da 3 con il 35%: quale rende di più?", ["Quello da 2: 1 punto in media", "Quello da 3: 1,05 punti in media", "Sono identici", "Non si può calcolare"], 1, "2 × 0,50 = 1; 3 × 0,35 = 1,05. La differenza è piccola, ma su cento tiri sono cinque punti."],
+    ["Un tiro da 2 con il 50% e uno da 3 con il 35%: quale rende di più?", ["Quello da 2: 1,05 punti in media", "Quello da 3: 1,05 punti in media", "Sono uguali: 1 punto in media", "Quello da 2, perché entra di più"], 1, "2 × 0,50 = 1; 3 × 0,35 = 1,05. La differenza è piccola, ma su cento tiri sono cinque punti."],
     ["Prendi la palla in corsa. Quanti appoggi puoi fare prima di tirare?", ["Uno", "Tre", "Due", "Quanti ne servono"], 2, "È il principio del terzo tempo: due appoggi e il terzo tempo è il volo."],
     ["Il tuo compagno porta un blocco. Che cosa fai con la palla?", ["Passi rasente alla sua spalla", "Ti allontani di tre metri", "Fermi il palleggio e aspetti", "Tiri subito da dove sei"], 0, "Se lasci spazio, il difensore passa in mezzo e il blocco non serve."],
     ["Tu difendi, il tuo uomo non ha la palla. Dove ti metti?", ["Attaccato a lui, di spalle alla palla", "Sotto il tuo canestro, sempre", "A metà campo, per il contropiede", "Un po' staccato, vedendo palla e uomo"], 3, "Così puoi aiutare e rientrare."],

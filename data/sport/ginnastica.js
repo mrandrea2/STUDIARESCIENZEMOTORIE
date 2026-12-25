@@ -352,10 +352,10 @@
   qz: [
     ["Dove può appoggiare il piede l'agile su una base in quadrupedia?", ["Al centro della schiena", "Sul bacino o vicino alle spalle", "Sulla nuca, per stare più in alto", "Dove si sente più comodo"], 1, "Lì sotto ci sono cosce e braccia verticali. Al centro la colonna non ha sostegno."],
     ["Quando finisce una figura?", ["Quando la giuria applaude", "Appena raggiunta la posizione", "Dopo tre secondi esatti di tenuta", "Quando tutti sono di nuovo a terra"], 3, "La maggior parte degli incidenti avviene in discesa: fa parte dell'esercizio."],
-    ["Perché la presa a polso è migliore di quella a mano?", ["Perché è più elegante da vedere", "Perché lascia libere le dita", "Perché tiene anche se le mani sudano", "Perché fa lavorare meno le spalle"], 2, "Se una mano scivola resta comunque la presa dell'altro."],
+    ["Perché la presa a polso è migliore di quella a mano?", ["Perché le dita restano libere di muoversi", "Perché accorcia la distanza tra i due corpi", "Perché tiene anche se le mani sudano", "Perché fa lavorare soprattutto le gambe"], 2, "Se una mano scivola resta comunque la presa dell'altro."],
     ["Una figura è più stabile se", ["il baricentro è basso e la base è larga", "l'agile è il più alto del gruppo", "le basi si tengono sulla punta dei piedi", "le persone sono in fila, una dietro l'altra"], 0, "La verticale che passa per il baricentro deve cadere dentro la base d'appoggio."],
-    ["Quale muscolatura tiene il corpo rigido in verticale?", ["Solo i bicipiti", "Polpacci e piedi", "Addominali, glutei e spalle", "Solo i muscoli del collo"], 2, "Se cede il tronco, la schiena si inarca e l'equilibrio si perde."],
-    ["Nella capovolta avanti la testa", ["regge il peso all'inizio", "resta con il mento al petto e non spinge", "guarda sempre in avanti", "tocca terra con la fronte"], 1, "Il peso passa dalle mani alla parte alta della schiena."]
+    ["Quale muscolatura tiene il corpo rigido in verticale?", ["Bicipiti, petto e avambracci", "Polpacci, piedi e muscoli del collo", "Addominali, glutei e spalle", "Solo le spalle, il resto riposa"], 2, "Se cede il tronco, la schiena si inarca e l'equilibrio si perde."],
+    ["Nella capovolta avanti la testa", ["regge il peso solo nella prima parte del giro", "resta con il mento al petto e non spinge", "guarda avanti per controllare il materassino", "tocca per prima, con la fronte, poi la nuca"], 1, "Il peso passa dalle mani alla parte alta della schiena."]
   ],
   oss: [
     "Controlla la posizione prima di far salire l'agile.",

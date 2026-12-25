@@ -422,12 +422,12 @@
     ["Tag rugby: perdi il nastro e fai altri cinque passi prima di passare. Che cosa succede?", "Torni nel punto del tag. Se continui, la palla passa agli altri."]
   ],
   qz: [
-    ["Perché chi non ha la palla sta dietro al portatore?", ["Perché così riposa", "Perché è più facile difendere", "Perché può ricevere solo un passaggio all'indietro", "Perché l'arbitro lo chiede"], 2, "Davanti sarebbe in fuorigioco e non potrebbe giocare."],
-    ["Nel due contro uno quando passi?", ["Appena parti", "Quando il difensore si impegna su di te", "Dopo averlo superato", "Mai, tiri dritto"], 1, "Se passi prima, il difensore fa in tempo a spostarsi sul compagno."],
-    ["Un compagno prende un colpo alla testa e dice di sentirsi bene. Che cosa fai?", ["Rientra dopo un po' d'acqua", "Gioca ma senza correre", "Decide lui, è il suo corpo", "Lo fermo e avviso subito l'insegnante"], 3, "I sintomi possono comparire dopo. Per quel giorno non si gioca più."],
+    ["Perché chi non ha la palla sta dietro al portatore?", ["Perché così può riposare qualche secondo in più", "Perché da dietro è più facile difendere la propria meta", "Perché può ricevere solo un passaggio all'indietro", "Perché davanti al pallone può stare solo il capitano"], 2, "Davanti sarebbe in fuorigioco e non potrebbe giocare."],
+    ["Nel due contro uno quando passi?", ["Appena parti, per sorprenderlo", "Quando il difensore si impegna su di te", "Dopo che lo hai superato in velocità", "Mai: chi ha la palla cerca di passare"], 1, "Se passi prima, il difensore fa in tempo a spostarsi sul compagno."],
+    ["Un compagno prende un colpo alla testa e dice di sentirsi bene. Che cosa fai?", ["Rientra dopo un po' d'acqua e di riposo", "Gioca, ma senza correre e senza contatti", "Decide lui: è il suo corpo e lo conosce", "Lo fermo e avviso subito l'insegnante"], 3, "I sintomi possono comparire dopo. Per quel giorno non si gioca più."],
     ["Quanto vale una meta trasformata?", ["Sette punti", "Cinque punti", "Tre punti", "Sei punti"], 0, "Cinque per la meta, due per il calcio di trasformazione."],
     ["Nel tag rugby strappare un nastro equivale a", ["un fallo", "un placcaggio", "una meta", "un cambio di possesso immediato"], 1, "Chi ha la palla si ferma e passa. Dopo un certo numero di tag il possesso cambia."],
-    ["Perché una linea d'attacco parte in profondità?", ["Per non farsi vedere", "Perché il campo è lungo", "Per ricevere la palla già in corsa", "Per stare lontani dall'arbitro"], 2, "Chi riceve lanciato è molto più difficile da fermare."]
+    ["Perché una linea d'attacco parte in profondità?", ["Per restare lontana dall'arbitro", "Per far correre di più la difesa", "Per ricevere la palla già in corsa", "Per poter passare anche in avanti"], 2, "Chi riceve lanciato è molto più difficile da fermare."]
   ],
   oss: [
     "Corre avanti con la palla in due mani.",
