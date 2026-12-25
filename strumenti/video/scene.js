@@ -1,7 +1,7 @@
 const { createCanvas, GlobalFonts } = require("@napi-rs/canvas");
 ["AxBlack", "AxBold", "AxSemi", "AxMed", "AxNarrow"].forEach(f => GlobalFonts.registerFromPath(__dirname + "/" + f + ".ttf", f));
-const { runner, knee, hipH, STRIDE, mod1, TAU } = require("./run"), St = require("./styles");
-const W = 1920, H = 1080, FPS = 30, END = 65.5;
+const { runner, corpo, knee, hipH, STRIDE, mod1, TAU } = require("./run"), St = require("./styles"), { sedia60, sediaCorsa } = require("./attrezzi");
+const W = 1920, H = 1080, FPS = 30, END = 81.5;
 const P = { x: 790, y: 120, w: 1070, h: 820 }, RX = 1330, GY = 840, RH = 600;
 const g = v => `rgb(${v},${v},${v})`, cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), lerp = (a, b, t) => a + (b - a) * t;
 const io = x => { x = cl(x); return x * x * (3 - 2 * x); }, out = x => 1 - Math.pow(1 - cl(x), 3), inn = x => Math.pow(cl(x), 3), seg = (t, a, b) => cl((t - a) / (b - a));
@@ -10,19 +10,7 @@ const pre = (w, h, f) => { const cv = createCanvas(w, h), c = cv.getContext("2d"
 const C5 = ["#CF420C", "#D01C66", "#7F2BD6", "#1F62E0", "#0A8073"], NOTTE = "#0C1130";
 
 /* ---------- tempo e fase: un passo ogni terzo di secondo, a tempo con la musica ---------- */
-const BASE = 1.5; let vRal = .18, vRew = -.55;
-const vel = t => {
-  if (t >= 36 && t < 40) return lerp(1, vRal, io(seg(t, 36, 36.35)) * (1 - io(seg(t, 39.3, 39.8))));
-  if (t >= 44.6 && t < 47.8) { if (t < 45) return lerp(1, vRew, io(seg(t, 44.6, 45))); if (t < 46.1) return vRew; if (t < 46.3) return lerp(vRew, 0, io(seg(t, 46.1, 46.3))); return lerp(0, 1, io(seg(t, 47.1, 47.6))); }
-  return 1;
-};
-const DT = 1 / 240; let PH = [];
-const integra = () => { PH = [0]; for (let i = 1; i <= (END + 1) / DT; i++) PH.push(PH[i - 1] + BASE * vel((i - .5) * DT) * DT); };
-const at = t => { const x = cl(t, 0, END + .9) / DT, i = Math.floor(x); return lerp(PH[i], PH[i + 1] ?? PH[i], x - i); };
-(function () { // dopo rallentatore e replay la corsa torna esattamente a tempo
-  const fix = (get, set, a, b) => { integra(); const d = at(b) - at(a), tgt = Math.round(d * 2) / 2; let lo = get() - .4, hi = get() + .4; for (let k = 0; k < 30; k++) { const m = (lo + hi) / 2; set(m); integra(); at(b) - at(a) < tgt ? lo = m : hi = m; } };
-  fix(() => vRal, v => vRal = v, 36, 40); fix(() => vRew, v => vRew = v, 44, 48);
-})();
+const at = t => t * 1.5;
 const DIST = t => at(t) * STRIDE * RH; // strada percorsa in pixel
 
 /* ---------- testo ---------- */
@@ -30,15 +18,17 @@ function righe(c, L, x, y, px, lh, font, col, t0, t1, t) {
   const a = io(seg(t, t0, t0 + .22)) * (1 - io(seg(t, t1 - .18, t1))); if (a <= 0) return;
   c.save(); c.globalAlpha *= a; c.font = `${px}px ${font}`; c.fillStyle = col; c.textAlign = "left"; c.textBaseline = "alphabetic"; L.forEach((r, i) => c.fillText(r, x, y + i * lh)); c.restore();
 }
-const ANNI = [[4, "1887"], [8, "1896"], [16, "1928"], [24, "1960"], [32, "1968"], [40, "2018"], [48, "2024"]];
-function anno(c, t, col) { // contatore a rullo
-  let k = -1; ANNI.forEach((a, i) => { if (t >= a[0]) k = i; }); if (k < 0 || t > 56.2) return;
-  const cur = ANNI[k][1], prev = k ? ANNI[k - 1][1] : null, px = 214, y = 360, x0 = 82, w = 158;
-  c.save(); if (t > 55.9) c.globalAlpha *= 1 - seg(t, 55.9, 56.15); c.font = `${px}px AxBlack`; c.fillStyle = col; c.textBaseline = "alphabetic"; c.textAlign = "center"; c.beginPath(); c.rect(x0 - 10, y - 176, w * 4 + 40, 200); c.clip();
+const ANNI = [[4, "776@"], [8, "1896"], [16, "1928"], [24, "1960"], [32, "1968"], [56, "2024"], [64, "Oggi"]];
+function anno(c, t, col) { // contatore a rullo; @ = a.C.
+  let k = -1; ANNI.forEach((a, i) => { if (t >= a[0]) k = i; }); if (k < 0 || t > 72.2 || (t >= 40 && t < 56)) return;
+  const cur = ANNI[k][1], prev = k ? ANNI[k - 1][1] : null, px = 214, y = 360, x0 = 82, w = 158, f = (ch, x, yy) => { if (ch === "@") { c.save(); c.font = "72px AxBlack"; c.fillText("a.C.", x + 6, yy); c.restore(); } else c.fillText(ch, x, yy); };
+  c.save(); if (t > 71.9) c.globalAlpha *= 1 - seg(t, 71.9, 72.15); c.font = `${px}px AxBlack`; c.fillStyle = col; c.textBaseline = "alphabetic"; c.textAlign = "center"; c.beginPath(); c.rect(x0 - 10, y - 176, w * 4 + 60, cur === "Oggi" ? 236 : 200); c.clip();
+  if (cur === "Oggi") { const s = out(seg(t, 64, 64.5)); if (s < 1) [...prev].forEach((ch, i) => c.fillText(ch, x0 + w * (i + .5), y - s * 240)); c.font = "186px AxBlack"; c.textAlign = "left"; c.fillText(cur, x0 - 4, y - 14 + (1 - s) * 260); c.restore(); return; }
   for (let i = 0; i < 4; i++) { const x = x0 + w * (i + .5), s = out(seg(t, ANNI[k][0] + i * .05, ANNI[k][0] + .5 + i * .05));
-    if (prev && prev[i] === cur[i]) c.fillText(cur[i], x, y); else { if (prev && s < 1) c.fillText(prev[i], x, y - s * 215); c.fillText(cur[i], x, y + (1 - s) * 215); } }
+    if (prev && prev[i] === cur[i]) f(cur[i], x, y); else { if (prev && s < 1) f(prev[i], x, y - s * 240); f(cur[i], x, y + (1 - s) * 240); } }
   c.restore();
 }
+function parola(c, t, txt, a, b, col = "#fff") { const s = out(seg(t, a, a + .35)); if (t < a || t >= b) return; c.save(); c.beginPath(); c.rect(70, 200, 700, 200); c.clip(); c.font = "112px AxBlack"; const px = Math.min(112, 112 * 640 / c.measureText(txt).width); c.font = `${px}px AxBlack`; c.fillStyle = col; c.textAlign = "left"; c.textBaseline = "alphabetic"; c.fillText(txt, 88, 360 + (1 - s) * 180); c.restore(); }
 const CAP = (c, L, a, b, t, col) => righe(c, L, 92, 470, 61, 74, "AxSemi", col, a, b, t);
 
 /* ---------- pellicola ---------- */
@@ -54,22 +44,16 @@ function film(c, t, k = 1) {
 }
 const ombra = (c, x, y, h, p, a = .3) => { const u = hipH(p); c.fillStyle = `rgba(0,0,0,${a})`; c.beginPath(); c.ellipse(x + h * .01, y + h * .006, h * .20 * (1.5 - u), h * .014, 0, 0, TAU); c.fill(); };
 
-/* ---------- 1. cronofotografia ---------- */
-const CEL = pre(260, 260, (c, w, h) => { c.fillStyle = g(206); c.fillRect(0, 0, w, h); c.strokeStyle = g(172); c.lineWidth = 1.4; for (let x = 0; x <= w; x += 26) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, 226); c.stroke(); } for (let y = 18; y < 226; y += 26) { c.beginPath(); c.moveTo(0, y); c.lineTo(w, y); c.stroke(); } c.fillStyle = g(150); c.fillRect(0, 226, w, 34); c.fillStyle = g(120); c.fillRect(0, 226, w, 2); });
+/* ---------- 1. Olimpia: un fregio come sui vasi ---------- */
+const GRECA = pre(1100, 30, (c, w, h) => { c.fillStyle = g(186); c.fillRect(0, 0, w, h); c.strokeStyle = g(24); c.lineWidth = 3.4; c.lineJoin = "miter"; c.beginPath(); for (let x = -4; x < w; x += 38) { c.moveTo(x, 26); c.lineTo(x, 5); c.lineTo(x + 29, 5); c.lineTo(x + 29, 19); c.lineTo(x + 13, 19); c.lineTo(x + 13, 12); c.moveTo(x, 26); c.lineTo(x + 38, 26); } c.stroke(); });
+const ARGILLA = pre(1070, 820, (c, w, h) => { c.fillStyle = g(188); c.fillRect(0, 0, w, h); for (let i = 0; i < 2600; i++) { c.fillStyle = rnd(i) > .5 ? "rgba(255,255,255,.07)" : "rgba(0,0,0,.05)"; c.beginPath(); c.ellipse(rnd(i + 7e3) * w, rnd(i + 3e3) * h, 4 + 14 * rnd(i + 9), 2 + 4 * rnd(i + 5), rnd(i) * 3, 0, TAU); c.fill(); } });
 function s1(c, t) {
-  const cw = 260, gx = 10, x0 = P.x, y0 = P.y, hh = (P.h - 20) / 3, zi = 5; // casella che si ingrandisce
-  const z = Math.pow(3, io(seg(t, 5.9, 7.9))), cx = x0 + 1 * (cw + gx) + cw / 2, gy = y0 + 1 * (hh + gx) + 230;
-  const k = io(seg(t, 5.9, 7.9)), tx = lerp(cx, RX, k), ty = lerp(gy, GY, k);
-  c.save(); gate(c, 6 + 20 * k); c.fillStyle = g(18); c.fillRect(P.x, P.y, P.w, P.h); c.translate(tx, ty); c.scale(z, z); c.translate(-cx, -gy);
-  const st = Math.floor(t * 3 + 1e-6);
-  for (let i = 0; i < 12; i++) { const col = i % 4, r = Math.floor(i / 4), x = x0 + col * (cw + gx), y = y0 + r * (hh + gx);
-    if (z > 1.05 && Math.hypot(col - 1, r - 1) > 2.3) continue;
-    c.save(); c.beginPath(); c.rect(x, y, cw, hh); c.clip(); c.drawImage(CEL, x, y, cw, hh);
-    if (i <= st) { const run = i === zi && t > 5.33, p = run ? at(t) : i / 12 + .02; c.globalAlpha = i === st && t < 4 ? cl((t * 3 - st) * 5 + .2) : 1; ombra(c, x + cw / 2, y + 230, 200, p, .25); runner(c, x + cw / 2, y + 230, 200, p, St.R1896); }
-    else { c.fillStyle = "rgba(18,18,18,.72)"; c.fillRect(x, y, cw, hh); }
-    if (t > 4 && t < 5.9) { const cur = Math.floor(at(t) * 12) % 12; if (i !== cur) { c.fillStyle = `rgba(18,18,18,${.34 * seg(t, 4, 4.3) * (1 - seg(t, 5.5, 5.9))})`; c.fillRect(x, y, cw, hh); } }
-    c.restore(); }
-  c.restore();
+  const cw = 267.5, bh = 263, bx = i => P.x + (i % 4) * cw + cw / 2, by = i => P.y + 30 + Math.floor(i / 4) * bh + 218, zi = 5;
+  const k = io(seg(t, 5.9, 7.9)), z = Math.pow(3, k), cx = bx(zi) - 6, gy = by(zi), tx = lerp(cx, RX, k), ty = lerp(gy, GY, k);
+  c.save(); gate(c, 6 + 20 * k); c.translate(tx, ty); c.scale(z, z); c.translate(-cx, -gy); c.drawImage(ARGILLA, P.x, P.y);
+  for (let r = 0; r < 4; r++) c.drawImage(GRECA, P.x - 10, P.y + r * bh); for (let r = 0; r < 3; r++) { c.fillStyle = g(24); c.fillRect(P.x, P.y + 30 + r * bh + 220, P.w, 13); }
+  const st = Math.floor(t * 3 + 1e-6); for (let i = 0; i < 12 && i <= st; i++) { const corre = i === zi && t > 5.33, a = i === st && t < 4 ? cl((t * 3 - st) * 5 + .2) : 1; c.save(); c.globalAlpha = a; runner(c, bx(i) - 6, by(i) + 2, 200, corre ? at(t) : i * 5 / 12 + .02, St.VASO); c.restore(); }
+  c.restore(); c.save(); gate(c, 6 + 20 * k); film(c, t, .5); c.restore();
 }
 
 /* ---------- 2. Atene 1896 ---------- */
@@ -159,6 +143,30 @@ function s4(c, t) {
   c.save(); gate(c); film(c, t, .45); c.restore();
 }
 
+/* ---------- 4b. Roma 1960: le prime Paralimpiadi ---------- */
+const PALESTRA = pre(P.w, P.h, (c, w, h) => { c.fillStyle = g(150); c.fillRect(0, 0, w, h); for (let i = 0; i < 5; i++) { c.fillStyle = g(222); c.fillRect(40 + i * 218, 40, 150, 250); c.fillStyle = g(120); c.fillRect(110 + i * 218, 40, 9, 250); c.fillRect(40 + i * 218, 160, 150, 8); } c.fillStyle = g(120); c.fillRect(0, 340, w, 160);
+  for (let r = 0; r < 3; r++) for (let i = 0; i < 40; i++) { const k = r * 97 + i, x = i * 28 + (r % 2) * 14, y = 372 + r * 42; if (rnd(k) < .12) continue; c.fillStyle = g(50 + rnd(k + 1) * 60); c.beginPath(); c.roundRect(x - 12, y + 4, 24, 34, 9); c.fill(); c.fillStyle = g(150 + rnd(k + 2) * 60); c.beginPath(); c.arc(x, y - 3, 9, 0, TAU); c.fill(); }
+  c.fillStyle = g(74); c.fillRect(0, 496, w, 26); const q = c.createLinearGradient(0, 520, 0, h); q.addColorStop(0, g(176)); q.addColorStop(1, g(204)); c.fillStyle = q; c.fillRect(0, 522, w, h - 522); c.strokeStyle = g(150); c.lineWidth = 2; for (let i = 0; i < 9; i++) { const y = 522 + 298 * Math.pow(i / 8, 1.5); c.beginPath(); c.moveTo(0, y); c.lineTo(w, y); c.stroke(); } c.strokeStyle = g(245); c.lineWidth = 7; c.beginPath(); c.moveTo(0, 706); c.lineTo(w, 706); c.stroke(); });
+function s4b(c, t) {
+  c.save(); gate(c); const f = Math.floor(t * 15), h = 400, y = 832; c.drawImage(PALESTRA, P.x, P.y); c.save(); c.translate((rnd(f * 3) - .5) * 2.4, (rnd(f * 3 + 1) - .5) * 2.4);
+  // canestro
+  const hx = 1742, hy = 236; c.fillStyle = g(60); c.fillRect(hx + 92, 150, 16, 690); c.fillRect(hx + 40, 178, 60, 12); c.fillStyle = g(244); c.fillRect(hx + 30, 130, 14, 150); c.fillStyle = g(40); c.fillRect(hx - 52, hy, 84, 8);
+  const spinta = [28.05, 28.72], strada = q => { let x = 905; for (const s of spinta) x += 165 * out(seg(q, s, s + 1.1)); return x; }, x = strada(t), giro = (x - 905) / (h * .172);
+  const tiro = 30.0, rel = tiro + .06, carica = io(seg(t, 29.35, 29.8)), su = io(seg(t, 29.85, 30.1)); let bn, bf, lean = 4, hd = 0; const q = spinta.find(s => t < s + .62);
+  const cerchio = a => [Math.sin(a * Math.PI / 180) * .15, .143 - Math.cos(a * Math.PI / 180) * .15];
+  if (t < 29.35) { const u = q === undefined ? 1 : cl((t - q) / .42); const w = t < spinta[1] && t > spinta[0] + .42 ? io(seg(t, spinta[0] + .42, spinta[1])) : 0; const a = w ? lerp(75, -25, w) : lerp(-25, 75, io(u)); bn = { mano: cerchio(a) }; bf = { mano: [cerchio(a)[0] + .02, cerchio(a)[1]] }; lean = 4 + 12 * Math.sin(Math.PI * cl(u)); }
+  const petto = [.17, -.20], alto = [.19, -.52], teso = [.30, -.70];
+  if (t >= 29.35) { const a = su > 0 ? [lerp(alto[0], teso[0], su), lerp(alto[1], teso[1], su)] : [lerp(lerp(cerchio(75)[0], petto[0], cl(carica * 2)), alto[0], cl(carica * 2 - 1)), lerp(lerp(cerchio(75)[1], petto[1], cl(carica * 2)), alto[1], cl(carica * 2 - 1))]; bn = { mano: a }; bf = { mano: [a[0] + .015, a[1] + .015] }; lean = lerp(4, -3, carica); hd = -14 * carica; }
+  const dx = 1560 - 30 * out(seg(t, 28.3, 29.6)), al = io(seg(t, 29.55, 30.0)); // difensore, girato verso l'attaccante
+  c.save(); c.translate(dx, 0); c.scale(-1, 1); ombra(c, 30, y - 46, h * 1.3, 0, .22); sedia60(c, 0, y - 46, h * .94, -(1560 - dx) / 60, St.D1960, { lean: 2, hd: -12 * al, bn: al > 0 ? { mano: [lerp(.12, .18, al), lerp(-.06, -.60, al)] } : { mano: cerchio(20) }, bf: al > 0 ? { mano: [lerp(.14, .24, al), lerp(-.06, -.56, al)] } : { mano: cerchio(24) } }); c.restore();
+  ombra(c, x + 50, y, h * 1.4, 0, .28); const J = sedia60(c, x, y, h, giro, St.C1960, { lean, hd, bn, bf });
+  // palla: in grembo, poi in mano, poi in volo verso il canestro
+  let b; if (t < 29.35) b = [x + .20 * h, y - .43 * h]; else if (t < rel) { b = [J.mano[0] + 16, J.mano[1] - 24]; const k = cl(carica * 2); b = [lerp(x + .20 * h, b[0], k), lerp(y - .43 * h, b[1], k)]; } else { const u = cl((t - rel) / 1.0), p0 = [x + .30 * h + 22, y - (.315 + .70) * h - 30], p1 = [hx - 10, hy + 4]; b = [lerp(p0[0], p1[0], u), lerp(p0[1], p1[1], u) - 4 * 62 * u * (1 - u)]; if (u >= 1) { const v = t - rel - 1.0; b = [p1[0], Math.min(y - 26, p1[1] + 900 * v * v)]; const gg = v - Math.sqrt((y - 26 - p1[1]) / 900); if (gg > 0) b[1] = y - 26 - Math.abs(Math.sin(gg * 7)) * 60 * Math.exp(-gg * 2.4); } }
+  const pal = () => { c.fillStyle = g(96); c.beginPath(); c.arc(b[0], b[1], 25, 0, TAU); c.fill(); c.strokeStyle = g(36); c.lineWidth = 2.6; c.stroke(); c.save(); c.translate(b[0], b[1]); c.rotate(t * 5); c.beginPath(); c.moveTo(-25, 0); c.lineTo(25, 0); c.moveTo(0, -25); c.lineTo(0, 25); c.stroke(); c.restore(); }; pal();
+  const sw = seg(t, rel + 1, rel + 1.12) * (1 - seg(t, rel + 1.2, rel + 1.6)); c.strokeStyle = g(236); c.lineWidth = 3; for (let i = 0; i <= 5; i++) { c.beginPath(); c.moveTo(hx - 50 + i * 16, hy + 8); c.lineTo(hx - 38 + i * 11 + (i % 2 ? 5 : -5) * sw, hy + 62 + 14 * sw); c.stroke(); } for (let j = 1; j < 4; j++) { c.beginPath(); c.moveTo(hx - 50 + j * 3, hy + 8 + j * 15); c.lineTo(hx + 30 - j * 3, hy + 8 + j * 15); c.stroke(); }
+  c.restore(); film(c, t, .9); c.restore();
+}
+
 /* ---------- 5. Colore 1968 ---------- */
 const TINTE = ["#ffc22e", "#f2642b", "#d8344a", "#fff3da", "#17a398", "#8f3fd1", "#ff8fb1", "#2aa9e0"];
 const TRIB = pre(2600, 210, (c, w, h) => { c.fillStyle = "#0d2a66"; c.fillRect(0, 0, w, h); for (let r = 0; r < 6; r++) for (let i = 0; i < 100; i++) { const k = r * 211 + i, x = i * 26 + (r % 2) * 13, y = 22 + r * 34; if (rnd(k) < .06) continue; c.fillStyle = TINTE[Math.floor(rnd(k + 1) * 8)]; c.beginPath(); c.roundRect(x - 10, y + 2, 20, 26, 8); c.fill(); c.fillStyle = ["#e7b18d", "#8a4a2b", "#c98962", "#5b321d"][Math.floor(rnd(k + 2) * 4)]; c.beginPath(); c.arc(x, y - 4, 7.5, 0, TAU); c.fill(); } });
@@ -173,46 +181,61 @@ function s5(c, t) {
   const p = at(t), r0 = 2100 * out(seg(t, 32, 33.5)), cols = ["#D01C66", "#f2642b", "#ffc22e", "#17a398", "#7F2BD6", "#0d2a66"];
   if (t < 33.6) { for (let i = 0; i < cols.length; i++) { const r = 2700 * io(seg(t, 32 + i * .075, 33.1 + i * .09)); if (r > 0) { c.fillStyle = cols[i]; c.beginPath(); c.arc(RX, 560, r, 0, TAU); c.fill(); } } }
   const r = t < 33.7 ? 2700 * io(seg(t, 32.42, 33.65)) : 1e4;
-  if (r > 0) { c.save(); c.beginPath(); c.arc(RX, 560, r, 0, TAU); c.clip(); const spon = t > 36 ? 1 : 0; stadio(c, t, { cielo: "#1268c4", sole: "#2a86e6", spon });
+  if (r > 0) { c.save(); c.beginPath(); c.arc(RX, 560, r, 0, TAU); c.clip(); const spon = 0; stadio(c, t, { cielo: "#1268c4", sole: "#2a86e6", spon });
     c.fillStyle = "#071638"; c.fillRect(150, 640, 26, 80); c.fillRect(640, 640, 26, 80); c.beginPath(); c.roundRect(52, 396, 724, 272, 18); c.fill(); c.strokeStyle = "#ffc22e"; c.lineWidth = 6; c.stroke();
-    if (t > 36.1) { const al = io(seg(t, 36.1, 36.7)) * (1 - io(seg(t, 39.2, 39.7))); if (al > 0) for (let i = 4; i >= 1; i--) { const dp = i * .125, x = RX - dp * STRIDE * RH * .95; const col = ["#ffc22e", "#ff7a2e", "#e8357a", "#8f3fd1"][i - 1]; const M = {}; for (const k of ["skin", "skinS", "skinF", "shirt", "shirtS", "shirtF", "shorts", "shortsS", "shortsF", "shoe", "shoeF", "hairC", "sock"]) M[k] = col; GC.clearRect(0, 0, 640, 760); runner(GC, 320, 700, RH, p - dp, { ...St.R1968, ...M, bib: null, sole: col, eye: col, strap: 0 }); c.save(); c.globalAlpha = al * (1.02 - i * .12); c.drawImage(GHO, x - 320, GY - 700); c.restore(); } }
     c.restore(); }
   if (t > 32) { ombra(c, RX, GY, RH, p, .28 * seg(t, 32.6, 33.2)); runner(c, RX, GY, RH, p, St.R1968); }
 }
+
+/* ---------- 5b. 1968: il salto di schiena ---------- */
+const chiavi = (K, x) => { let i = 0; while (i < K.length - 2 && x > K[i + 1][0]) i++; const a = K[i], b = K[i + 1], q = io(seg(x, a[0], b[0])); return a.slice(1).map((v, k) => lerp(v, b[k + 1], q)); };
+const FOS = [[0, 0, 4, 62, 84, -20, 8, 120, 60, 0], [.24, -34, -8, 40, 80, -14, 30, 150, 40, -10], [.5, -98, -26, -34, 92, -28, 86, -14, 20, -36], [.74, -124, -2, 40, 26, 34, 32, 40, 20, 6], [1, -102, 6, 92, 26, 82, 32, 120, 10, 18]];
+function salto(c, q, S, a = 1) { const HH = 440, G2 = 892, bar = G2 - 1.13 * HH, Y0 = G2 - .55 * HH, YA = bar - .115 * HH, YE = G2 - 128 - .13 * HH, x = lerp(1185, 1590, q), y = Y0 * (1 - q) * (1 - 2 * q) + YA * 4 * q * (1 - q) + YE * q * (2 * q - 1), [rot, lean, tn, kn, tf, kf, b, e, hd] = chiavi(FOS, q), s = lerp(1, -1, io(seg(q, .02, .24))), sx = Math.abs(s) < .12 ? .12 * Math.sign(s || 1) : s;
+  c.save(); c.globalAlpha *= a; c.translate(x, y); c.scale(sx, 1); corpo(c, 0, 0, HH, { rot, lean, tn, kn, an: -14, tf, kf, af: -14, bn: [b, e], bf: [b - 8, e + 6], hd }, S); c.restore(); }
+function s5b(c, t) {
+  stadio(c, 36, { cielo: "#1268c4", sole: "#2a86e6", spon: 0 }); c.fillStyle = "#071638"; c.fillRect(150, 640, 26, 80); c.fillRect(640, 640, 26, 80); c.beginPath(); c.roundRect(52, 396, 724, 272, 18); c.fill(); c.strokeStyle = "#ffc22e"; c.lineWidth = 6; c.stroke();
+  const HH = 440, G2 = 892, bar = G2 - 1.13 * HH, bx = 1392, q = seg(t, 36.667, 39.0), giu = io(seg(t, 38.86, 39.08)) * (1 - .55 * io(seg(t, 39.08, 39.7)));
+  c.fillStyle = "#e9edf8"; c.fillRect(bx + 34, bar - 66, 13, G2 - bar + 20);
+  c.fillStyle = "rgba(60,10,0,.28)"; c.beginPath(); c.ellipse(1640, G2 + 22, 270, 20, 0, 0, TAU); c.fill(); // materasso
+  c.fillStyle = "#17a398"; c.beginPath(); c.moveTo(1424, G2 + 16); c.lineTo(1424, G2 - 132); c.quadraticCurveTo(1500, G2 - 158, 1590, G2 - 150 + 62 * giu); c.quadraticCurveTo(1690, G2 - 158, 1866, G2 - 134); c.lineTo(1866, G2 + 16); c.closePath(); c.fill(); c.fillStyle = "#0d7a72"; c.fillRect(1424, G2 - 58, 442, 74); c.fillStyle = "#fff3da"; for (let i = 0; i < 4; i++) c.fillRect(1470 + i * 112, G2 - 34, 62, 12);
+  c.strokeStyle = "#ffc22e"; c.lineWidth = 10; c.lineCap = "round";
+  const col = ["#ffc22e", "#ff7a2e", "#e8357a", "#8f3fd1"]; [.27, .42, .57, .75].forEach((k, i) => { if (q <= k + .04) return; const M = {}; for (const n of ["skin", "skinS", "skinF", "shirt", "shirtS", "shirtF", "shorts", "shortsS", "shortsF", "shoe", "shoeF", "hairC", "sole", "eye"]) M[n] = col[i]; GG.clearRect(0, 0, W, H); salto(GG, k, { ...St.SALTO, ...M, bib: null, strap: 0 }); c.save(); c.globalAlpha = .62 * seg(q, k + .04, k + .12) * (1 - .5 * seg(t, 39.4, 40)); c.drawImage(GF, 0, 0); c.restore(); });
+  c.beginPath(); c.moveTo(bx + 40, bar - 40); c.lineTo(bx - 34, bar + 26); c.stroke();
+  if (t < 36.667) { const x = lerp(890, 1185, seg(t, 36, 36.667)); ombra(c, x, G2, HH, at(t), .28); runner(c, x, G2, HH, at(t), { ...St.SALTO, bib: null }); } else { if (q < .4) ombra(c, lerp(1185, 1590, q), G2, HH, 0, .28 * (1 - q * 2.4)); salto(c, q, { ...St.SALTO, bib: null }); }
+  c.fillStyle = "#e9edf8"; c.fillRect(bx - 42, bar - 6, 15, G2 - bar + 26); c.beginPath(); c.arc(bx - 34, bar + 26, 9, 0, TAU); c.fillStyle = "#ffc22e"; c.fill();
+}
+const GF = createCanvas(W, H), GG = GF.getContext("2d");
 
 /* ---------- 6. Sensori 2018 ---------- */
 const PTS = ["sh", "hip", "knee", "ank", "toe"];
 function s6bg(c, t) { c.fillStyle = NOTTE; c.fillRect(0, 0, W, H); const d = DIST(t); c.strokeStyle = "#27346f"; c.lineWidth = 2.5; for (let i = 0; i < 8; i++) { const y = 730 + 350 * Math.pow(i / 7, 1.7); c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); } const step = 260, o = d % step; for (let i = -14; i < 26; i++) { const x = i * step - o, X = RX + (x - RX) * 1, X2 = RX + (x - RX) * 2.6; c.beginPath(); c.moveTo(X, 730); c.lineTo(X2, 1080 + 200); c.stroke(); } }
 const NUDO = createCanvas(4, 4).getContext("2d");
-const giunti = p => runner(NUDO, RX, GY, RH, p, St.ROGGI, { only: 1 });
+const giunti = p => runner(NUDO, RX, GY, RH, p, St.RSENS, { only: 1 });
 function s6(c, t) {
   const p = at(t); s6bg(c, t);
-  const on = io(seg(t, 41, 41.6)), rep = io(seg(t, 44.5, 44.8)) * (1 - io(seg(t, 47.4, 47.7)));
+  const on = io(seg(t, 40.7, 41.2)), rep = 0;
   // traiettorie: la strada percorsa da anca, ginocchio e caviglia
   const tr = [["hip", "#ffc22e"], ["knee", "#ff5fa0"], ["ank", "#37d6ff"]]; c.lineWidth = 6; c.lineJoin = "round"; c.lineCap = "round";
   if (on > 0) for (const [k, col] of tr) { let prev = null; for (let i = 0; i < 130; i++) { const q = p - i * .01, j = giunti(q)[k], x = j[0] - i * .01 * STRIDE * RH; if (x < 740) break; if (prev) { c.globalAlpha = on * cl((x - 740) / 260) * .9; c.strokeStyle = col; c.beginPath(); c.moveTo(prev[0], prev[1]); c.lineTo(x, j[1]); c.stroke(); } prev = [x, j[1]]; } } c.globalAlpha = 1;
-  ombra(c, RX, GY, RH, p, .5); const J = runner(c, RX, GY, RH, p, St.ROGGI);
+  ombra(c, RX, GY, RH, p, .5); const J = runner(c, RX, GY, RH, p, St.RSENS);
   if (on > 0) { c.globalAlpha = on; c.strokeStyle = "#ffffff"; c.lineWidth = 5; c.beginPath(); PTS.forEach((k, i) => i ? c.lineTo(...J[k]) : c.moveTo(...J[k])); c.stroke(); PTS.forEach(k => { c.fillStyle = "#ffffff"; c.beginPath(); c.arc(J[k][0], J[k][1], 12, 0, TAU); c.fill(); c.fillStyle = "#D01C66"; c.beginPath(); c.arc(J[k][0], J[k][1], 6.5, 0, TAU); c.fill(); });
     const a1 = Math.atan2(J.hip[1] - J.knee[1], J.hip[0] - J.knee[0]), a2 = Math.atan2(J.ank[1] - J.knee[1], J.ank[0] - J.knee[0]); c.strokeStyle = "#ffc22e"; c.lineWidth = 7; c.beginPath(); let da = a2 - a1; while (da > Math.PI) da -= TAU; while (da < -Math.PI) da += TAU; c.arc(J.knee[0], J.knee[1], 46, a1, a1 + da, da < 0); c.stroke();
     // dati a destra: sono quelli veri dell'animazione
-    const al = on * (1 - rep); if (al > 0) { c.globalAlpha = al; c.textAlign = "left"; c.textBaseline = "alphabetic"; [[330, Math.round(180 - Math.abs(da) * 180 / Math.PI) + "°", "al ginocchio", "#ffc22e"], [520, "180", "passi al minuto", "#ffffff"], [690, "0,20 s", "contatto a terra", "#37d6ff"]].forEach(([y, a, b, col], i) => { if (i && t < 41.6 + i * .33) return; c.fillStyle = col; c.font = "84px AxBlack"; c.fillText(a, 1548, y); c.fillStyle = "#c9d3f5"; c.font = "42px AxNarrow"; c.fillText(b, 1551, y + 46); }); }
+    const al = on * (1 - rep); if (al > 0) { c.globalAlpha = al; c.textAlign = "left"; c.textBaseline = "alphabetic"; [[330, Math.round(180 - Math.abs(da) * 180 / Math.PI) + "°", "al ginocchio", "#ffc22e"], [520, "180", "passi al minuto", "#ffffff"], [690, "0,20 s", "contatto a terra", "#37d6ff"]].forEach(([y, a, b, col], i) => { if (i && t < 41 + i * .333) return; c.fillStyle = col; c.font = "84px AxBlack"; c.fillText(a, 1548, y); c.fillStyle = "#c9d3f5"; c.font = "42px AxNarrow"; c.fillText(b, 1551, y + 46); }); }
     c.globalAlpha = 1; }
-  if (rep > 0) { // replay: la stessa azione, avanti e indietro
-    c.globalAlpha = rep; const x = 960, y = 150, w = 760, h = 770, l = 90; c.strokeStyle = "#ffffff"; c.lineWidth = 10; c.lineCap = "butt"; [[x, y, 1, 1], [x + w, y, -1, 1], [x, y + h, 1, -1], [x + w, y + h, -1, -1]].forEach(([a, b, u, v]) => { c.beginPath(); c.moveTo(a + l * u, b); c.lineTo(a, b); c.lineTo(a, b + l * v); c.stroke(); });
-    const by = 980, k = cl((at(t) - at(44.6) + 1) / 1.35); c.fillStyle = "#3a4a8f"; c.beginPath(); c.roundRect(x, by, w, 16, 8); c.fill(); c.fillStyle = "#ffc22e"; c.beginPath(); c.roundRect(x, by, w * k, 16, 8); c.fill(); c.beginPath(); c.arc(x + w * k, by + 8, 20, 0, TAU); c.fill(); c.globalAlpha = 1; }
 }
 
 /* ---------- 7. Telefoni 2024 ---------- */
 const CUORE = (c, x, y, s, col) => { c.save(); c.translate(x, y); c.scale(s, s); c.beginPath(); c.moveTo(0, 14); c.bezierCurveTo(-26, -6, -14, -24, 0, -11); c.bezierCurveTo(14, -24, 26, -6, 0, 14); c.fillStyle = col; c.fill(); c.restore(); };
 const PHW = 470, PHH = 960, PHX = RX - PHW / 2, PHY = 60;
 const SFONDI = [["#1268c4", "#d6481d"], ["#7F2BD6", "#1F62E0"], ["#D01C66", "#ffc22e"], ["#0A8073", "#CF420C"], ["#CF420C", "#7F2BD6"], ["#1F62E0", "#0A8073"]];
-const STL = [St.ROGGI, St.R1968, St.R1896, St.ROGGI, St.R1928, St.R1960];
+const STL = [St.ROGGI, St.R1968, St.R1896, St.CIECO, St.R1928, St.VASOR];
 function telefono(c, t, i, full) {
   const p = at(t); c.fillStyle = "#05070f"; c.beginPath(); c.roundRect(PHX - 16, PHY - 16, PHW + 32, PHH + 32, 74); c.fill(); c.save(); c.beginPath(); c.roundRect(PHX, PHY, PHW, PHH, 58); c.clip();
   if (full) stadio(c, t, { cielo: "#2b1a78", velo: "rgba(43,26,120,.35)", pista: "#1F62E0", spon: 1 }); else { const [a, b] = SFONDI[i % 6]; c.fillStyle = a; c.fillRect(PHX, PHY, PHW, PHH); c.fillStyle = b; c.fillRect(PHX, 712, PHW, 400); c.fillStyle = "rgba(255,255,255,.85)"; c.fillRect(PHX, 712, PHW, 8); c.fillRect(PHX, 872, PHW, 10); }
-  ombra(c, RX, GY, RH, p, .3); runner(c, RX, GY, full ? RH : 640, p + (full ? 0 : (i * 5 % 12) / 12), full ? St.ROGGI : STL[i % 6]);
-  if (full) { const n = Math.floor(t * 3); for (let k = n - 8; k <= n; k++) { const b = k / 3, a = t - b; if (a < 0 || a > 2.4 || b < 48.8) continue; const x = PHX + PHW - 78 + (k % 2 ? 30 : -30) + Math.sin(a * 3 + k) * 16, y = 880 - a * 270; c.globalAlpha = cl(a * 6) * (1 - seg(a, 1.6, 2.4)); CUORE(c, x, y, 1.9 + rnd(k) * .7, ["#ff4d7d", "#ffc22e", "#ffffff"][Math.floor(rnd(k + 9) * 3)]); } c.globalAlpha = 1;
-    for (let k = 0; k < 4; k++) { const b = 49 + k * .667, a = t - b; if (a < 0) continue; const y = 965 - (Math.min(3, Math.floor((t - 49) / .667)) - k) * 74 + (1 - out(cl(a * 4))) * 40; if (y < 700) continue; c.globalAlpha = cl(a * 5) * .95; c.fillStyle = TINTE[k * 2 % 8]; c.beginPath(); c.arc(PHX + 54, y, 24, 0, TAU); c.fill(); c.fillStyle = "rgba(255,255,255,.94)"; c.beginPath(); c.roundRect(PHX + 90, y - 26, [190, 130, 220, 160][k], 52, 26); c.fill(); c.fillStyle = "#8793c4"; c.beginPath(); c.roundRect(PHX + 112, y - 6, [146, 86, 176, 116][k], 12, 6); c.fill(); } c.globalAlpha = 1; }
+  ombra(c, RX, GY, RH, p, .3); if (!full && i % 5 === 2) sediaCorsa(c, RX - 120, GY + 6, 430, p * 1 + i * .3, St.CORSA); else runner(c, RX, GY, full ? RH : 640, p + (full ? 0 : (i * 5 % 12) / 12), full ? St.RSENS : STL[i % 6]);
+  if (full) { const n = Math.floor(t * 3); for (let k = n - 8; k <= n; k++) { const b = k / 3, a = t - b; if (a < 0 || a > 2.4 || b < 48.6) continue; const x = PHX + PHW - 78 + (k % 2 ? 30 : -30) + Math.sin(a * 3 + k) * 16, y = 880 - a * 270; c.globalAlpha = cl(a * 6) * (1 - seg(a, 1.6, 2.4)); CUORE(c, x, y, 1.9 + rnd(k) * .7, ["#ff4d7d", "#ffc22e", "#ffffff"][Math.floor(rnd(k + 9) * 3)]); } c.globalAlpha = 1;
+    for (let k = 0; k < 4; k++) { const b = 48.7 + k * .5, a = t - b; if (a < 0) continue; const y = 965 - (Math.min(3, Math.floor((t - 48.7) / .5)) - k) * 74 + (1 - out(cl(a * 4))) * 40; if (y < 700) continue; c.globalAlpha = cl(a * 5) * .95; c.fillStyle = TINTE[k * 2 % 8]; c.beginPath(); c.arc(PHX + 54, y, 24, 0, TAU); c.fill(); c.fillStyle = "rgba(255,255,255,.94)"; c.beginPath(); c.roundRect(PHX + 90, y - 26, [190, 130, 220, 160][k], 52, 26); c.fill(); c.fillStyle = "#8793c4"; c.beginPath(); c.roundRect(PHX + 112, y - 6, [146, 86, 176, 116][k], 12, 6); c.fill(); } c.globalAlpha = 1; }
   c.fillStyle = "#05070f"; c.beginPath(); c.roundRect(RX - 62, PHY + 18, 124, 30, 15); c.fill(); c.restore();
 }
 const CACHE = new Map();
@@ -220,20 +243,63 @@ function s7(c, t) {
   if (t < 48.7) { s6(c, t); }
   const f = io(seg(t, 48, 48.65)); if (f < 1) { c.save(); c.beginPath(); c.rect(0, 0, W, H); const yy = lerp(1100, 0, f); c.restore(); }
   c.fillStyle = "#D01C66"; c.save(); c.globalAlpha = 1; c.beginPath(); c.rect(0, H - H * f, W, H * f); c.fill(); c.restore();
-  const z = Math.exp(Math.log(.30) * io(seg(t, 51.4, 53.6))), oy = lerp(1100, 0, out(seg(t, 48.1, 48.8)));
+  const z = Math.exp(Math.log(.30) * io(seg(t, 49.3, 51.2))), oy = lerp(1100, 0, out(seg(t, 48.1, 48.8)));
   c.save(); c.translate(RX, 540 + oy); c.scale(z, z); c.translate(-RX, -540);
-  if (t > 51.5) { let n = 0; for (let r = -2; r <= 2; r++) for (let q = -3; q <= 4; q++) { if (!q && !r) continue; const i = (q + 4) + (r + 2) * 9, D = Math.max(Math.abs(q), Math.abs(r)), b = 51.6 + D * .333 + rnd(i) * .25, k = out(seg(t, b, b + .3)) * io(seg(RX + (q * 545 - 251) * z, 715, 760)); if (k <= .01) continue; c.save(); c.translate(q * 545, r * 1050 + (q % 2 ? 260 : 0)); c.translate(RX, 540); c.scale(k, k); c.translate(-RX, -540); telefono(c, t, i, false); c.restore(); } }
+  if (t > 49.35) { let n = 0; for (let r = -2; r <= 2; r++) for (let q = -3; q <= 4; q++) { if (!q && !r) continue; const i = (q + 4) + (r + 2) * 9, D = Math.max(Math.abs(q), Math.abs(r)), b = 49.4 + D * .3 + rnd(i) * .2, k = out(seg(t, b, b + .3)) * io(seg(RX + (q * 545 - 251) * z, 715, 760)); if (k <= .01) continue; c.save(); c.translate(q * 545, r * 1050 + (q % 2 ? 260 : 0)); c.translate(RX, 540); c.scale(k, k); c.translate(-RX, -540); telefono(c, t, i, false); c.restore(); } }
   telefono(c, t, 0, true); c.restore();
 }
 
 /* ---------- 8. Cinque corsie ---------- */
-const FIN = ["R1896", "R1928", "R1960", "R1968", "ROGGI"];
+const FIN = ["VASOR", "R1896", "R1928", "R1968", "CORSA"];
 function s8(c, t) {
   c.fillStyle = NOTTE; c.fillRect(0, 0, W, H); const p = at(t);
   for (let i = 0; i < 5; i++) { const y0 = 560 + i * 104, b = 56 + i * .3333, k = out(seg(t, b, b + .55)); if (k <= 0) continue; c.fillStyle = C5[i]; c.fillRect(0, y0, W * k, 105); }
   c.fillStyle = "rgba(255,255,255,.9)"; for (let i = 0; i < 6; i++) { const k = out(seg(t, 56 + i * .3333, 56.55 + i * .3333)); c.fillRect(0, 558 + i * 104, W * k, 5); }
-  for (let i = 0; i < 5; i++) { const y = 560 + i * 104 + 74, b = 56.2 + i * .3333, k = out(seg(t, b, b + .9)), X = 1660 - i * 318, h = 356; if (k <= 0) continue; const x = lerp(-300, X, k) + 26 * Math.sin(t * .9 + i * 1.9); ombra(c, x, y, h, p, .3); runner(c, x, y, h, p, St[FIN[i]]); }
+  for (let i = 0; i < 5; i++) { const y = 560 + i * 104 + 74, b = 56.2 + i * .3333, k = out(seg(t, b, b + .9)), X = 1660 - i * 318, h = 356; if (k <= 0) continue; const x = lerp(-300, X, k) + 26 * Math.sin(t * .9 + i * 1.9); ombra(c, x + (i === 4 ? 70 : 0), y, h * (i === 4 ? 1.6 : 1), p, .3); if (i === 4) sediaCorsa(c, x - 60, y, h * .98, p, St.CORSA); else runner(c, x, y, h, p, St[FIN[i]]); }
 }
+
+/* ---------- 6b. Gli attrezzi: ieri in bianco e nero, oggi a colori ---------- */
+const OG = require("./oggetti"), ATT = [["Scarpe", "#CF420C", "#e9662f", ["Ieri: cuoio e chiodi."], ["Oggi: schiuma e", "lamina in carbonio."]], ["Racchetta", "#0A8073", "#23a596", ["Legno, fino agli", "anni Ottanta."], ["Grafite: più leggera", "e più grande."]], ["Bici", "#D01C66", "#e84a8b", ["Acciaio: 15 chili."], ["Carbonio: meno", "di sette."]]], DUR = 8 / 3;
+function quadro(c, k, nuova, t) { const u = t - 40 - k * DUR, A = ATT[k]; c.fillStyle = nuova ? A[1] : g(44); c.fillRect(0, 0, W, H); c.fillStyle = nuova ? A[2] : g(80); c.beginPath(); c.arc(1330, 520, 400, 0, TAU); c.fill(); const b = (t * 1.5 % 1 + 1) % 1; c.save();
+  if (k === 0) { const v = Math.abs(Math.sin(Math.PI * t * 1.5)), giu = Math.exp(-((t * 1.5) % 1) * 7); ombraP(c, 1330, 800, 380 - 90 * v, .34); c.translate(1330, 668 - 150 * v); c.rotate(-.10 * v); c.scale(1.02, 1.02); OG.scarpa(c, nuova, giu); }
+  if (k === 1) { const q = (t * 1.5 + .0) % 1, d = Math.abs(q < .5 ? q * 2 : 2 - q * 2), colpo = Math.exp(-q * 9); c.translate(1270, 560); c.rotate(.42 + .16 * colpo); c.scale(1.02, 1.02); OG.racchetta(c, nuova); c.restore(); c.save(); const X = 1270 + 82 + 470 * d, Y = 384 - 210 * d + 60 * d * d; c.fillStyle = nuova ? "#e3ff4a" : g(236); c.beginPath(); c.arc(X, Y, 44, 0, TAU); c.fill(); c.save(); c.clip(); c.strokeStyle = nuova ? "#ffffff" : g(150); c.lineWidth = 6; c.beginPath(); c.arc(X - 46, Y, 44, 0, TAU); c.stroke(); c.beginPath(); c.arc(X + 46, Y, 44, 0, TAU); c.stroke(); c.restore(); }
+  if (k === 2) { ombraP(c, 1330, 906, 560, .34); c.fillStyle = "rgba(255,255,255,.55)"; const o = (t * 620) % 300; for (let i = -1; i < 8; i++) c.fillRect(i * 300 - o + (i ? 0 : 0), 930, 150, 9); c.translate(1322, 700); c.scale(.98, .98); OG.bici(c, nuova, t * 3.1); }
+  c.restore(); }
+const ombraP = (c, x, y, r, a) => { c.fillStyle = `rgba(0,0,0,${a})`; c.beginPath(); c.ellipse(x, y, r, r * .07, 0, 0, TAU); c.fill(); };
+function s6b(c, t) { const k = Math.min(2, Math.floor((t - 40) / DUR + 1e-6)), u = t - 40 - k * DUR, inx = io(seg(u, 0, .3)), wx = io(seg(u, 1.18, 1.5));
+  if (inx < 1) { if (k) quadro(c, k - 1, true, t); else s5b(c, 39.999); c.save(); c.beginPath(); c.rect(W * (1 - inx), 0, W, H); c.clip(); quadro(c, k, false, t); c.restore(); } else if (wx < 1) quadro(c, k, false, t);
+  if (wx > 0) { c.save(); c.beginPath(); c.rect(0, 0, W * wx, H); c.clip(); quadro(c, k, true, t); c.restore(); if (wx < 1) { c.fillStyle = "#fff"; c.fillRect(W * wx - 6, 0, 12, H); } }
+  const a0 = 40 + k * DUR, A = ATT[k]; parola(c, t, A[0], a0 + .06, a0 + DUR); righe(c, A[3], 92, 470, 61, 74, "AxSemi", "#ffffff", a0 + .15, a0 + DUR + .1, t); righe(c, A[4], 92, 470 + A[3].length * 74 + 26, 61, 74, "AxBold", "#ffffff", a0 + 1.3, a0 + DUR + .1, t); }
+
+/* ---------- 7b. L'asta: il materiale cambia il record ---------- */
+const MT = 92, G3 = 930, AST = [{ x: 1085, h: 4.77, L: 4.05, fl: .005, a: "1942", m: "bambù", S: "A42", c: "#d9d9d4", t: 48 }, { x: 1395, h: 4.80, L: 4.05, fl: .001, a: "1960", m: "metallo", S: "A60", c: "#aeb6c8", t: 50.667 }, { x: 1700, h: 6.31, L: 5.15, fl: .27, a: "2026", m: "fibra", S: "A26", c: "#ffc22e", t: 53.0 }];
+St.A42 = { ...St.R1896, stache: 0, shoe: g(40), shoeF: g(26), shortsLen: .5 }; St.A60 = { ...St.R1960, bib: null }; St.A26 = { ...St.R1968, fem: 0, hair: "", hairC: "#e8c86a", skin: "#f0b98f", skinS: "#d69a70", skinF: "#9c6a49", bib: null, sock: null, shorts: "#0d2a66", shortsS: "#091e4c", shortsF: "#061433", shoe: "#D01C66", shoeF: "#8b1145" };
+const POS = [[.20, 12, 0, 74, 84, -24, 10], [.33, -26, 4, 44, 60, -34, 16], [.45, -92, 14, 96, 50, 92, 40], [.56, -160, 6, 44, 24, 40, 20], [.66, -180, 0, 12, 6, 6, 6], [.76, -92, 14, 56, 14, 44, 12], [.88, -30, 4, 40, 40, 14, 50], [1, 38, 6, 66, 66, 52, 58]];
+function astista(c, A, u, S, scia) { const HH = 1.86 * MT, up = .605 * HH, Lp = A.L * MT, th0 = Math.asin(2.28 / A.L), base = [A.x, G3 - 4]; let mano, corda;
+  const pw = q => { const th = lerp(th0, Math.PI / 2 - .015, chiavi([[.20, 0], [.33, .30], [.45, .62], [.56, .90], [.66, 1]], cl(q, .2, .66))[0]), k = 1 - A.fl * chiavi([[.20, 0], [.33, .62], [.45, 1], [.56, .45], [.66, 0]], cl(q, .2, .66))[0]; return [base[0] - Math.cos(th) * Lp * k, base[1] - Math.sin(th) * Lp * k, k]; };
+  if (u < .20) { const k = u / .20, D = Math.cos(th0) * Lp, x = A.x - D - (1 - k) * 210, y = G3; const S0 = 1.46 * MT, hx = x + lerp(16, 0, k), hy = y - lerp(1.02, 2.28, io(cl(k * 1.4 - .4))) * MT, tilt = lerp(-.62, 0, k); const bx = lerp(x + Lp * .80, base[0], io(cl(k * 1.4 - .4))), by = lerp(y - 1.02 * MT - Lp * .42, base[1], io(cl(k * 1.4 - .4))); ombraP(c, x, G3 + 4, 60, .28); runner(c, x, y, HH, u * A.v * 1.5 + .1, S); return { p0: [bx, by], p1: [hx, hy], k: 1 }; }
+  const [rot, lean, tn, kn, tf, kf] = chiavi(POS, u); let px, py, bn, bf, asta;
+  const bacino = q => { const [mx, my] = pw(q), r = chiavi(POS, q)[0] * Math.PI / 180, pl = up * chiavi([[.20, 1], [.33, .97], [.45, .72], [.56, .80], [.66, 1]], cl(q, .2, .66))[0]; return [mx - Math.sin(r) * pl, my + Math.cos(r) * pl]; };
+  if (u <= .66) { [px, py] = bacino(u); const [mx, my, k] = pw(u); asta = { p0: base, p1: [mx, my], k }; }
+  else { const P0 = bacino(.66), PA = [A.x + .42 * MT, G3 - (A.h + .30) * MT], P1 = [A.x + 1.55 * MT, G3 - .95 * MT]; if (u < .76) { const q = (u - .66) / .10; px = lerp(P0[0], PA[0], q); py = lerp(P0[1], PA[1], 1 - (1 - q) * (1 - q)); } else { const q = (u - .76) / .24; px = lerp(PA[0], P1[0], q); py = lerp(PA[1], P1[1], q * q); } const q = seg(u, .66, 1), [mx, my] = pw(.66); asta = { p0: [base[0] - 130 * q * q, base[1]], p1: [mx - 260 * q * q, my + 60 * q * q], k: 1 }; }
+  const s = lerp(1, -1, io(seg(u, .55, .66))), sx = Math.abs(s) < .16 ? .16 * Math.sign(s || 1) : s, lib = seg(u, .67, .80), a1 = lerp(179, 96, lib); c.save(); c.translate(px, py); c.scale(sx, 1); corpo(c, 0, 0, HH, { rot: sx < 0 ? -rot : rot, lean, tn, kn, an: -20, tf, kf, af: -20, bn: [a1, 4 + 20 * lib], bf: [a1 - 5, 6 + 20 * lib], hd: 0 }, S); c.restore(); return asta; }
+function asta(c, a, col, w = 9) { const [x0, y0] = a.p0, [x1, y1] = a.p1, dx = x1 - x0, dy = y1 - y0, l = Math.hypot(dx, dy), b = l * Math.sqrt(Math.max(0, (1 / (a.k * a.k) - 1) * .42)), n = [dy / l, -dx / l], sgn = -1; c.beginPath(); c.moveTo(x0, y0); c.bezierCurveTo(x0 + dx * .22 + n[0] * b * sgn * 1.15, y0 + dy * .22 + n[1] * b * sgn * 1.15, x0 + dx * .72 + n[0] * b * sgn * 1.15, y0 + dy * .72 + n[1] * b * sgn * 1.15, x1, y1); c.lineWidth = w; c.lineCap = "round"; c.strokeStyle = col; c.stroke(); }
+function s7b(c, t) { c.fillStyle = "#1F62E0"; c.fillRect(0, 0, W, H); c.fillStyle = "#2f74f0"; for (let m = 1; m < 10; m += 2) c.fillRect(0, G3 - (m + 1) * MT, W, MT); c.fillStyle = "#163f9c"; c.fillRect(0, G3, W, H - G3); c.fillStyle = "rgba(255,255,255,.8)"; c.fillRect(0, G3, W, 6);
+  c.font = "36px AxNarrow"; c.textAlign = "left"; c.textBaseline = "middle"; for (let m = 2; m <= 8; m += 2) { c.fillStyle = "rgba(255,255,255,.75)"; c.fillText(m + " m", 792, G3 - m * MT); }
+  AST.forEach((A, i) => { const a = io(seg(t, A.t - .1, A.t + .3)); if (a <= 0) return; const by = G3 - A.h * MT, bx = A.x + .42 * MT, T = 2.35, u = (t - A.t) / T, ok = seg(u, .74, .84); A.v = T; c.save(); c.globalAlpha = a;
+    c.fillStyle = "#0d2a66"; c.beginPath(); c.roundRect(A.x + 26, G3 - 58, 196, 60, 14); c.fill(); c.fillStyle = "#e8ecff"; c.fillRect(bx + 22, by - 8, 9, G3 - by); c.fillStyle = ok > 0 ? "#ffc22e" : "#ffffff"; c.fillRect(bx - 74, by - 5, 148, 10); c.restore();
+    if (u >= 0 && u < 1.0) { const P = AST_C(c, A, u); } else if (u >= 1) { c.save(); c.globalAlpha = seg(u, 1, 1.12); asta(c, { p0: [A.x - 40, G3 - 4], p1: [A.x - 40, G3 - A.L * MT], k: 1 }, A.c, 10); if (i === 0) { c.fillStyle = "#77776f"; for (let q = 1; q < 8; q++) c.fillRect(A.x - 47, G3 - q * A.L * MT / 8, 14, 5); } c.restore(); }
+    c.globalAlpha = a; c.textAlign = "center"; c.fillStyle = "#ffffff"; c.font = "44px AxBlack"; c.textBaseline = "alphabetic"; c.fillText(A.a, A.x + 60, G3 + 60); c.font = "44px AxNarrow"; c.fillText(A.m, A.x + 60, G3 + 110); if (ok > 0) { c.globalAlpha = ok; c.font = "66px AxBlack"; c.fillStyle = "#ffc22e"; const z = 1 + .25 * (1 - ok); c.save(); c.translate(bx + 6, by - 34); c.scale(z, z); c.fillText(A.h.toFixed(2).replace(".", ","), 0, 0); c.restore(); } c.globalAlpha = 1; }); }
+function AST_C(c, A, u) { AC.clearRect(0, 0, W, H); const P = astista(AC, A, u, St[A.S]); asta(c, P, A.c, 10); c.drawImage(AF, 0, 0); return P; }
+const AF = createCanvas(W, H), AC = AF.getContext("2d");
+
+/* ---------- 8b. Paralimpiadi 2024 ---------- */
+function s8p(c, t) { const p = at(t), z = lerp(1, .70, io(seg(t, 59.8, 60.8))), k = io(seg(t, 59.8, 60.9)); stadio(c, t, { cielo: "#0A8073", sole: "#17a08f", velo: "rgba(10,60,80,.25)", pista: "#7F2BD6", spon: 0 });
+  const cx = lerp(1190, 1560, k), cy = lerp(GY + 40, GY - 6, k), h = RH * z * (1 + .06 * (1 - k)); const x2 = lerp(200, 1400, io(seg(t, 60, 61.3))), x3 = lerp(-200, 1010, io(seg(t, 60.4, 61.8)));
+  if (k > 0) { const hh = RH * .72; ombra(c, x3 - 20, GY + 96, hh, p, .3); const Jg = runner(c, x3 - 64, GY + 62, hh, p, St.GUIDA), J = null; ombra(c, x3 + 20, GY + 96, hh, p, .3); const Jc = runner(c, x3 + 34, GY + 92, hh, p, St.CIECO); c.beginPath(); c.moveTo(...Jg.mano); c.quadraticCurveTo((Jg.mano[0] + Jc.manoF[0]) / 2, Math.max(Jg.mano[1], Jc.manoF[1]) + 34, ...Jc.manoF); c.lineWidth = 7; c.strokeStyle = "#ffc22e"; c.stroke(); }
+  if (k > 0) { ombra(c, x2, GY + 40, RH * .72, p, .3); runner(c, x2, GY + 40, RH * .72, p + .25, St.ROGGI); }
+  ombraP(c, cx + h * .25, cy + 6, h * .52, .3); sediaCorsa(c, cx, cy, h, p, St.CORSA);
+  c.fillStyle = "#04262b"; c.fillRect(150, 640, 26, 80); c.fillRect(640, 640, 26, 80); c.beginPath(); c.roundRect(52, 396, 724, 272, 18); c.fill(); c.strokeStyle = "#d8ff3e"; c.lineWidth = 6; c.stroke(); }
 
 /* ---------- regia ---------- */
 function frame(c, t) {
@@ -242,33 +308,35 @@ function frame(c, t) {
   if (t < 8.9) s1(c, t);
   if (t >= 8 && t < 16) { const r = 760 * io(seg(t, 8, 8.8)), q = 760 * (1 - io(seg(t, 15.3, 15.95))); c.save(); c.beginPath(); c.arc(RX, 540, Math.min(r, q), 0, TAU); if (t > 8.9 && t < 15.3) { c.beginPath(); c.rect(0, 0, W, H); } else if (t > 15) { c.save(); gate(c); c.fillStyle = g(8); c.fillRect(P.x, P.y, P.w, P.h); c.restore(); c.beginPath(); c.arc(RX, 540, q, 0, TAU); } c.clip(); s2(c, t); c.restore(); }
   if (t >= 16 && t < 24) s3(c, t);
-  if (t >= 24 && t < 33.7) { if (t < 32) s4(c, t); else { s4(c, 31.999); s5(c, t); } } else if (t >= 32 && t < 40) s5(c, t);
-  if (t >= 40 && t < 48) { const x = W * io(seg(t, 40, 41)); if (x < W) s5(c, Math.min(t, 40)); c.save(); c.beginPath(); c.rect(0, 0, x, H); c.clip(); s6(c, t); c.restore(); if (x < W) { c.fillStyle = "#37d6ff"; c.fillRect(x - 5, 0, 10, H); } }
-  if (t >= 48 && t < 56) s7(c, t);
-  if (t >= 56) { if (t < 57.9) { s7(c, 55.999); } const y = H * (1 - io(seg(t, 56, 56.35))); c.save(); c.beginPath(); c.rect(0, y, W, H); c.clip(); s8(c, t); c.restore(); }
+  if (t >= 24 && t < 28.3) { const y = P.h * io(seg(t, 27.95, 28.25)); c.save(); gate(c); c.translate(0, -y); s4(c, t); c.restore(); if (y > 0) { c.save(); gate(c); c.translate(0, P.h - y); s4b(c, Math.max(28, t)); c.restore(); } }
+  if (t >= 28.3 && t < 33.7) s4b(c, Math.min(t, 31.999));
+  if (t >= 32 && t < 36) s5(c, t);
+  if (t >= 36 && t < 40) s5b(c, t);
+  if (t >= 40 && t < 48) s6b(c, t);
+  if (t >= 48 && t < 56) { const f = io(seg(t, 48, 48.35)); if (f < 1) quadro(c, 2, true, t); c.save(); c.beginPath(); c.rect(0, H * (1 - f), W, H); c.clip(); s7b(c, t); c.restore(); parola(c, t, "Asta", 48.1, 56); }
+  if (t >= 56 && t < 65) { const r = 2200 * io(seg(t, 56, 56.7)); if (r < 2200) { s7b(c, 55.999); c.save(); c.beginPath(); c.arc(RX, 700, r, 0, TAU); c.clip(); s8p(c, t); c.restore(); } else if (t < 64) s8p(c, t); }
+  if (t >= 64 && t < 68) { const x = W * io(seg(t, 64, 64.9)); if (x < W) s8p(c, t); c.save(); c.beginPath(); c.rect(0, 0, x, H); c.clip(); s6(c, t - 24); c.restore(); if (x < W) { c.fillStyle = "#37d6ff"; c.fillRect(x - 5, 0, 10, H); } }
+  if (t >= 68 && t < 72) s7(c, t - 20);
+  if (t >= 72) { if (t < 72.4) s7(c, 51.999); const y = H * (1 - io(seg(t, 72, 72.35))); c.save(); c.beginPath(); c.rect(0, y, W, H); c.clip(); s8(c, t - 16); c.restore(); }
   // testi
-  righe(c, ["Come abbiamo", "imparato", "a guardare", "lo sport"], 90, 330, 67, 88, "AxBlack", g(244), -.5, 3.95, t);
-  anno(c, t, t < 32.6 ? g(246) : "#ffffff");
-  const b = g(214);
-  CAP(c, ["La fotografia", "ferma la corsa,", "un istante", "alla volta."], 4.25, 8.05, t, b);
+  righe(c, ["Come è", "cambiato", "lo sport"], 88, 330, 104, 116, "AxBlack", g(244), -.5, 3.95, t);
+  anno(c, t, t < 32.6 ? g(246) : "#ffffff"); const b = g(214), w = "#ffffff";
+  CAP(c, ["A Olimpia una gara", "sola: una corsa di", "192 metri. La vince", "Corebo, un cuoco."], 4.25, 8.05, t, b);
   CAP(c, ["Ad Atene i primi", "Giochi moderni:", "241 atleti,", "nessuna donna."], 8.35, 12.1, t, b);
-  CAP(c, ["Chi non è allo", "stadio li segue", "sui giornali."], 12.2, 16.05, t, b);
-  CAP(c, ["La radio porta lo", "sport in casa.", "Chi ascolta", "lo immagina."], 16.35, 20.1, t, b);
-  CAP(c, ["Ad Amsterdam", "le donne entrano", "nell'atletica", "olimpica."], 20.2, 24.05, t, b);
-  CAP(c, ["Roma: i Giochi", "in diretta TV", "in 18 Paesi", "europei."], 24.35, 28.1, t, b);
-  CAP(c, ["Lo stadio adesso", "è anche il salotto", "di casa."], 28.2, 32.05, t, b);
-  const T5 = "#ffffff"; righe(c, ["Dal Messico in diretta,", "e finalmente a colori."], 92, 440, 0, 0, "AxSemi", T5, 0, 0, t);
-  CAP5(c, ["Dal Messico i Giochi", "arrivano in diretta", "e a colori."], 32.9, 36.1, t); CAP5(c, ["Il rallentatore svela", "il gesto. Gli sponsor", "pagano lo spettacolo."], 36.2, 40.2, t);
-  CAP(c, ["Sensori e", "telecamere", "misurano", "ogni passo."], 40.6, 44.1, t, "#ffffff");
-  CAP(c, ["Ai Mondiali di", "calcio arriva il", "VAR: l'arbitro", "rivede l'azione."], 44.2, 48.05, t, "#ffffff");
-  CAP(c, ["Ogni telefono", "è uno stadio:", "si guarda, si filma,", "si commenta."], 48.5, 52.1, t, "#ffffff");
-  CAP(c, ["Cinque miliardi", "di persone", "seguono i Giochi", "di Parigi."], 52.2, 56.05, t, "#ffffff");
-  righe(c, ["Cambiano gli schermi."], 90, 190, 108, 0, "AxBlack", "#ffffff", 56.7, 99, t); righe(c, ["Il gesto resta."], 90, 318, 108, 0, "AxBlack", "#ffc22e", 58.7, 99, t);
-  righe(c, ["Studiare Scienze Motorie e Sportive"], 94, 420, 46, 0, "AxSemi", "#c9d3f5", 61.4, 99, t);
+  CAP(c, ["Si corre sulla", "cenere soffice,", "con leggere scarpe", "di tela."], 12.2, 16.05, t, b);
+  CAP(c, ["Ad Amsterdam", "le donne entrano", "nell'atletica", "olimpica."], 16.35, 20.1, t, b);
+  CAP(c, ["Chi non è allo", "stadio segue le", "gare alla radio", "e le immagina."], 20.2, 24.05, t, b);
+  CAP(c, ["Roma: i Giochi", "in diretta TV", "in 18 Paesi", "europei."], 24.35, 28.0, t, b);
+  CAP(c, ["Subito dopo, le", "prime Paralimpiadi:", "otto sport, tutti", "in carrozzina."], 28.15, 32.03, t, b);
+  CAP(c, ["Dal Messico a colori,", "su una nuova pista", "di gomma."], 32.9, 36.02, t, w); CAP(c, ["Con i materassi soffici", "si salta di schiena:", "nasce il Fosbury."], 36.05, 40.02, t, w);
+  if (t >= 48 && t < 56) { CAP(c, ["Cambia il materiale,", "cambia il record."], 48.3, 52.7, t, w); CAP(c, ["La fibra si piega,", "poi restituisce la", "spinta: un metro", "e mezzo in più."], 52.8, 56.05, t, w); }
+  CAP(c, ["Parigi, Paralimpiadi:", "4.400 atleti,", "22 sport."], 56.5, 60.1, t, w); CAP(c, ["Carrozzine e lamine in", "carbonio, e una guida", "per chi non vede."], 60.2, 64.1, t, w);
+  CAP(c, ["Sensori e", "telecamere", "misurano", "ogni passo."], 64.5, 68.05, t, w);
+  CAP(c, ["Dallo stadio al", "telefono: Parigi", "la seguono in", "cinque miliardi."], 68.45, 72.05, t, w);
+  righe(c, ["Cambiano gli attrezzi."], 90, 170, 92, 0, "AxBlack", w, 72.6, 99, t); righe(c, ["Cambia chi gioca."], 90, 284, 92, 0, "AxBlack", w, 74, 99, t); righe(c, ["Il gesto resta."], 90, 398, 92, 0, "AxBlack", "#ffc22e", 75.33, 99, t);
+  righe(c, ["Studiare Scienze Motorie e Sportive"], 94, 480, 44, 0, "AxSemi", "#c9d3f5", 77.4, 99, t);
 }
-function CAP5(c, L, a, b, t) { righe(c, L, 92, 470, 61, 74, "AxSemi", "#ffffff", a, b, t); }
 Object.assign(exports, { frame, W, H, FPS, END, at, createCanvas });
-
 /* copertina: lo stesso passo in tre epoche */
 exports.copertina = c => {
   const Y = 965, HH = 850, p = .80, w = W / 3;

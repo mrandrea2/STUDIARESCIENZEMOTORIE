@@ -20,6 +20,8 @@ function leg(p, blade) {
   const pitch = Math.atan2(-u[1], u[0]), mtp = !blade && q > .12 && q < .37 ? Math.max(0, Math.min(rad(42), -pitch)) * Math.min(1, (.37 - q) / .05) : 0;
   return { t, k, s, f, K, A, u, v, mtp, pt: (x, y) => [A[0] + u[0] * x + v[0] * y, A[1] + u[1] * x + v[1] * y] };
 }
+function legA(td, kd, ad = 0) { const t = rad(td), k = rad(kd), s = t - k, f = s + Math.PI / 2 + rad(ad), K = dir(t, L.th), A = add(K, dir(s, L.sh)), u = [Math.sin(f), Math.cos(f)], v = [-u[1], u[0]];
+  return { t, k, s, f, K, A, u, v, mtp: 0, pt: (x, y) => [A[0] + u[0] * x + v[0] * y, A[1] + u[1] * x + v[1] * y] }; }
 const low = l => Math.max(...SOLE.map(q => { if (q[0] <= .066 || !l.mtp) return l.pt(q[0], q[1])[1]; const X = q[0] - .062, Y = q[1] - .037; return l.pt(.062 + X * Math.cos(l.mtp) + Y * Math.sin(l.mtp), .037 - X * Math.sin(l.mtp) + Y * Math.cos(l.mtp))[1]; }));
 // altezza del bacino: in appoggio il punto più basso del piede sta a terra, in volo arco dolce
 const HN = 240, mkHT = bl => {
@@ -44,9 +46,10 @@ function limb(c, a, b, prof, fill, shade) { // prof: [t, davanti, dietro]
   const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, d = [dx / l, dy / l], n = [d[1], -d[0]];
   const at = (t, o) => [a[0] + dx * t + n[0] * o, a[1] + dy * t + n[1] * o];
   const F = prof.map(q => at(q[0], q[1])), B = prof.map(q => at(q[0], -q[2])).reverse();
-  c.beginPath(); smooth(c, [...F, ...B]); c.fillStyle = fill; c.fill();
+  c.beginPath(); smooth(c, [...F, ...B]); c.fillStyle = fill; c.fill(); if (INC) { c.lineWidth = .0065; c.strokeStyle = INC; c.stroke(); }
   if (shade) { const M = prof.map(q => at(q[0], -q[2] * .15 + q[1] * .12)); c.beginPath(); smooth(c, [...M, ...B]); c.fillStyle = shade; c.fill(); }
 }
+let INC = null;
 const P_TH = [[-.05, .040, .046], [.12, .056, .060], [.38, .056, .054], [.7, .043, .038], [.95, .034, .029], [1.04, .026, .024]];
 const P_SH = [[-.05, .026, .024], [.04, .032, .031], [.26, .030, .047], [.52, .025, .036], [.82, .018, .019], [1.04, .015, .019]];
 const P_UA = [[-.10, .018, .018], [.06, .030, .030], [.4, .029, .028], [.9, .022, .021], [1.04, .016, .016]];
@@ -74,7 +77,7 @@ function drawLeg(c, l, o, S, far) {
   const up = [[-.026, -.020], [-.046, -.004], [-.053, .018], [-.049, .034]], bend = l.mtp || 0;
   const F = (x, y) => { if (x <= .062 || !bend) return pt(x, y); const X = x - .062, Y = y - .037, cs = Math.cos(bend), sn = Math.sin(bend); return pt(.062 + X * cs + Y * sn, .037 - X * sn + Y * cs); };
   const poly = [...up.map(q => pt(...q)), pt(-.01, .036), pt(.03, .036), F(.066, .037), F(.098, .035), F(.112, .024), F(.098, .010), F(.064, -.002), pt(.032, -.014), pt(.018, -.030), pt(-.01, -.030)];
-  c.beginPath(); smooth(c, poly); c.fillStyle = shoe; c.fill();
+  c.beginPath(); smooth(c, poly); c.fillStyle = shoe; c.fill(); if (INC) { c.lineWidth = .0065; c.strokeStyle = INC; c.stroke(); }
   if (!far && S.sole) { c.beginPath(); const so = [pt(-.049, .033), pt(.0, .036), pt(.045, .036), F(.07, .037), F(.104, .030)]; c.moveTo(...so[0]); so.slice(1).forEach(q => c.lineTo(...q)); c.lineWidth = .009; c.lineCap = "round"; c.lineJoin = "round"; c.strokeStyle = S.sole; c.stroke(); }
   if (S.shortsLen) shorts(c, H, K, S, far);
 }
@@ -87,7 +90,9 @@ function shorts(c, H, K, S, far) {
   if (S.hem) { c.beginPath(); c.moveTo(...at(e - .03, .060 * w)); c.lineTo(...at(e - .03, -.060 * w)); c.lineWidth = .012; c.strokeStyle = far ? S.hemF || S.hem : S.hem; c.stroke(); }
 }
 function drawArm(c, S0, p, S, far) {
-  const s = Math.cos(TAU * (p + .28)), a = rad(-12 + 42 * s + (s > 0 ? 4 : 0)), e = rad(98 + 14 * Math.cos(TAU * (p + .30)));
+  let a, e; if (Array.isArray(p)) [a, e] = [rad(p[0]), rad(p[1])];
+  else if (p && p.mano) { const l1 = L.ua, l2 = L.fa + .02, dx = p.mano[0] - S0[0], dy = p.mano[1] - S0[1], d = Math.min(l1 + l2 - .002, Math.max(.06, Math.hypot(dx, dy))), q = Math.acos(Math.max(-1, Math.min(1, (l1 * l1 + d * d - l2 * l2) / (2 * l1 * d)))); a = Math.atan2(dx, dy) - q; e = Math.PI - Math.acos(Math.max(-1, Math.min(1, (l1 * l1 + l2 * l2 - d * d) / (2 * l1 * l2)))); }
+  else { const s = Math.cos(TAU * (p + .28)); a = rad(-12 + 42 * s + (s > 0 ? 4 : 0)); e = rad(98 + 14 * Math.cos(TAU * (p + .30))); }
   const E = add(S0, dir(a, L.ua)), W = add(E, dir(a + e, L.fa)), hd = [Math.sin(a + e), Math.cos(a + e)];
   const sk = far ? S.skinF : S.skin, sh = far ? null : S.skinS;
   limb(c, S0, E, P_UA, sk, sh); limb(c, E, W, P_FA, sk, sh);
@@ -98,33 +103,36 @@ function drawArm(c, S0, p, S, far) {
 }
 /* c: contesto · x,y: punto a terra sotto il bacino (px) · H: statura (px) · p: fase del ciclo */
 function runner(c, x, y, H, p, S, opt = {}) {
-  const N = leg(p, S.blade), F = leg(p + .5), h = hipH(p, S.blade);
-  c.save(); c.translate(x, y); c.scale(H, H);
-  const o = [0, -h], lean = rad(8 + 1.6 * Math.cos(TAU * 2 * (p - .1))), up = q => [Math.sin(lean) * q, -Math.cos(lean) * q], fr = [Math.cos(lean), Math.sin(lean)];
+  const N = leg(p, S.blade), F = leg(p + .5), h = hipH(p, S.blade), lean = rad(8 + 1.6 * Math.cos(TAU * 2 * (p - .1)));
+  c.save(); c.translate(x, y); c.scale(H, H); const J = disegna(c, [0, -h], lean, N, F, p + .5, p, S, lean * .35, p, opt.only); c.restore(); J.kneeDeg = knee(p);
+  for (const k in J) if (Array.isArray(J[k])) J[k] = [x + J[k][0] * H, y + J[k][1] * H]; return J;
+}
+/* figura in posa libera. x,y: bacino (px) · P: rot rotazione del corpo, lean busto, tn,kn,an gamba vicina, tf,kf,af lontana, bn e bf braccia ([spalla, gomito] o {mano:[x,y]}), hd testa */
+function corpo(c, x, y, H, P, S) {
+  c.save(); c.translate(x, y); c.rotate(rad(P.rot || 0)); c.scale(H, H);
+  const J = disegna(c, [0, 0], rad(P.lean || 0), legA(P.tn, P.kn, P.an), legA(P.tf, P.kf, P.af), P.bn, P.bf, S, rad(P.hd ?? (P.lean || 0) * .35), P.fase || 0, false, P); c.restore();
+  const r = rad(P.rot || 0), cs = Math.cos(r), sn = Math.sin(r); for (const k in J) if (Array.isArray(J[k])) { const [a, b] = J[k]; J[k] = [x + (a * cs - b * sn) * H, y + (a * sn + b * cs) * H]; } return J;
+}
+function disegna(c, o, lean, N, F, bn, bf, S, hrot, p, only, P = {}) {
+  INC = S.inc || null;
+  const up = q => [Math.sin(lean) * q, -Math.cos(lean) * q], fr = [Math.cos(lean), Math.sin(lean)];
   const T = (a, b) => { const u = up(a); return [o[0] + u[0] + fr[0] * b, o[1] + u[1] + fr[1] * b]; };
-  const Sh = T(L.tr - .025, .002), J = { hip: o, knee: add(o, N.K), ank: add(o, N.A), toe: add(o, N.pt(.1, .03)), heel: add(o, N.pt(-.05, .034)), knF: add(o, F.K), anF: add(o, F.A), toF: add(o, F.pt(.1, .03)), sh: Sh, kneeDeg: knee(p) };
-  if (!opt.only) {
-    drawArm(c, T(L.tr - .03, .012), p, S, true); // braccio lontano: con la gamba vicina
-    drawLeg(c, F, [o[0] + .006, o[1]], S, true);
-    // collo e testa
-    const nb = T(L.tr - .01, .012), ht = T(L.tr + .098, .036);
-    limb(c, nb, T(L.tr + .07, .024), [[-.2, .036, .036], [.5, .030, .030], [1.1, .030, .030]], S.skin, S.skinS);
-    head(c, ht, lean * .35, S, p);
-    drawLeg(c, N, o, S, false);
-    // busto
-    const V = S.fem ? .92 : 1, front = [[-.035, .050], [.05, .054], [.13, .052 * V], [.20, .066], [.255, .056], [L.tr - .002, .024]], back = [[L.tr + .004, -.026], [.25, -.058], [.17, -.056], [.09, -.046], [.02, -.058], [-.035, -.060]];
-    c.beginPath(); smooth(c, [...front, ...back].map(q => T(q[0], q[1]))); c.fillStyle = S.shirt; c.fill();
-    if (S.shirtS) { c.beginPath(); smooth(c, [[-.035, -.012], [.06, -.010], [.15, -.014], [.23, -.016], [L.tr - .02, -.018], ...back].map(q => T(q[0], q[1]))); c.fillStyle = S.shirtS; c.fill(); }
-    if (S.band) { c.save(); c.beginPath(); smooth(c, [...front, ...back].map(q => T(q[0], q[1]))); c.clip(); c.beginPath(); c.moveTo(...T(S.band[1], -.1)); c.lineTo(...T(S.band[1], .1)); c.lineWidth = S.band[2]; c.strokeStyle = S.band[0]; c.stroke(); c.restore(); }
-    c.beginPath(); smooth(c, [[-.066, .050], [-.02, .070], [.034, .056], [.036, -.056], [-.02, -.074], [-.066, -.056]].map(q => T(q[0], q[1]))); c.fillStyle = S.shorts; c.fill();
-    if (S.shortsS) { c.beginPath(); smooth(c, [[-.066, -.018], [-.02, -.014], [.034, -.012], [.036, -.056], [-.02, -.074], [-.066, -.056]].map(q => T(q[0], q[1]))); c.fillStyle = S.shortsS; c.fill(); }
-    if (S.bib) { c.save(); c.translate(...T(.135, .004)); c.rotate(lean); c.fillStyle = S.bib[0]; c.fillRect(-.040, -.034, .080, .066); if (S.bib[2]) { c.fillStyle = S.bib[1]; c.font = '.052px AxBlack'; c.textAlign = "center"; c.textBaseline = "middle"; c.save(); c.scale(.78, 1); c.fillText(S.bib[2], 0, .002); c.restore(); } c.restore(); }
-    if (S.strap) { // spalla scoperta della canottiera
-      c.beginPath(); c.ellipse(...T(L.tr - .035, .004), .030, .036, lean, 0, TAU); c.fillStyle = S.skin; c.fill(); }
-    drawArm(c, Sh, p + .5, S, false);
-  }
-  c.restore();
-  const G = q => [x + q[0] * H, y + q[1] * H]; for (const k in J) if (Array.isArray(J[k])) J[k] = G(J[k]); return J;
+  const Sh = T(L.tr - .025, .002), J = { hip: o, knee: add(o, N.K), ank: add(o, N.A), toe: add(o, N.pt(.1, .03)), heel: add(o, N.pt(-.05, .034)), knF: add(o, F.K), anF: add(o, F.A), toF: add(o, F.pt(.1, .03)), sh: Sh, test: T(L.tr + .1, .036) };
+  if (only) return J;
+  const lineaC = () => { if (INC) { c.lineWidth = .0065; c.strokeStyle = INC; c.stroke(); } };
+  J.manoF = drawArm(c, T(L.tr - .03, .012), bf, S, true).W; if (P.traBraccia) P.traBraccia(c, J);
+  if (!P.nogambe) drawLeg(c, F, [o[0] + .006, o[1]], S, true); if (P.traGambe) P.traGambe(c, J);
+  const nb = T(L.tr - .01, .012), ht = T(L.tr + .098, .036); limb(c, nb, T(L.tr + .07, .024), [[-.2, .036, .036], [.5, .030, .030], [1.1, .030, .030]], S.skin, S.skinS); head(c, ht, hrot, S, p);
+  if (!P.nogambe) drawLeg(c, N, o, S, false);
+  const V = S.fem ? .92 : 1, front = [[-.035, .050], [.05, .054], [.13, .052 * V], [.20, .066], [.255, .056], [L.tr - .002, .024]], back = [[L.tr + .004, -.026], [.25, -.058], [.17, -.056], [.09, -.046], [.02, -.058], [-.035, -.060]];
+  c.beginPath(); smooth(c, [...front, ...back].map(q => T(q[0], q[1]))); c.fillStyle = S.shirt; c.fill(); lineaC();
+  if (S.shirtS) { c.beginPath(); smooth(c, [[-.035, -.012], [.06, -.010], [.15, -.014], [.23, -.016], [L.tr - .02, -.018], ...back].map(q => T(q[0], q[1]))); c.fillStyle = S.shirtS; c.fill(); }
+  if (S.band) { c.save(); c.beginPath(); smooth(c, [...front, ...back].map(q => T(q[0], q[1]))); c.clip(); c.beginPath(); c.moveTo(...T(S.band[1], -.1)); c.lineTo(...T(S.band[1], .1)); c.lineWidth = S.band[2]; c.strokeStyle = S.band[0]; c.stroke(); c.restore(); }
+  c.beginPath(); smooth(c, [[-.066, .050], [-.02, .070], [.034, .056], [.036, -.056], [-.02, -.074], [-.066, -.056]].map(q => T(q[0], q[1]))); c.fillStyle = S.shorts; c.fill();
+  if (S.shortsS) { c.beginPath(); smooth(c, [[-.066, -.018], [-.02, -.014], [.034, -.012], [.036, -.056], [-.02, -.074], [-.066, -.056]].map(q => T(q[0], q[1]))); c.fillStyle = S.shortsS; c.fill(); }
+  if (S.bib) { c.save(); c.translate(...T(.135, .004)); c.rotate(lean); c.fillStyle = S.bib[0]; c.fillRect(-.040, -.034, .080, .066); if (S.bib[2]) { c.fillStyle = S.bib[1]; c.font = '.052px AxBlack'; c.textAlign = "center"; c.textBaseline = "middle"; c.save(); c.scale(.78, 1); c.fillText(S.bib[2], 0, .002); c.restore(); } c.restore(); }
+  if (S.strap) { c.beginPath(); c.ellipse(...T(L.tr - .035, .004), .030, .036, lean, 0, TAU); c.fillStyle = S.skin; c.fill(); }
+  if (P.primaBraccio) P.primaBraccio(c, J); J.mano = drawArm(c, Sh, bn, S, false).W; INC = null; return J;
 }
 function head(c, at, rot, S, p) {
   c.save(); c.translate(...at); c.rotate(rot); c.scale(1.12, 1.12); const bob = Math.sin(TAU * 2 * (p - .05));
@@ -132,7 +140,7 @@ function head(c, at, rot, S, p) {
   if (S.hair === "afro") { c.beginPath(); c.arc(-.012, -.026, .078, 0, TAU); c.fillStyle = S.hairC; c.fill(); }
   // profilo: fronte, naso, labbra, mento, mandibola, nuca
   const f = [[.030, -.068], [.047, -.046], [.049, -.022], [.052, -.012], [.066, .006], [.053, .014], [.055, .024], [.051, .031], [.052, .040], [.046, .056], [.028, .062], [.004, .046], [-.026, .036], [-.048, .016], [-.056, -.020], [-.046, -.054], [-.012, -.074]];
-  c.beginPath(); smooth(c, f); c.fillStyle = S.skin; c.fill();
+  c.beginPath(); smooth(c, f); c.fillStyle = S.skin; c.fill(); if (INC) { c.lineWidth = .006; c.strokeStyle = INC; c.stroke(); }
   if (S.skinS) { c.beginPath(); smooth(c, [[-.004, .02], [.022, .044], [.046, .056], [.028, .062], [.004, .046], [-.026, .036], [-.048, .016], [-.03, .0]]); c.fillStyle = S.skinS; c.fill(); }
   c.beginPath(); c.ellipse(.036, -.012, .0055, .0075, 0, 0, TAU); c.fillStyle = S.eye || "#1a1a1a"; c.fill();
   c.fillStyle = S.hairC; c.beginPath();
@@ -142,7 +150,10 @@ function head(c, at, rot, S, p) {
   c.fill();
   if (S.headband) { c.beginPath(); c.moveTo(.052, -.040); c.quadraticCurveTo(-.01, -.050, -.070, -.026); c.lineWidth = .015; c.lineCap = "round"; c.strokeStyle = S.headband; c.stroke(); }
   if (S.hair !== "bob" && S.hair !== "afro") { c.beginPath(); c.ellipse(-.014, -.004, .010, .015, .1, 0, TAU); c.fillStyle = S.skinS || S.skin; c.fill(); }
+  if (S.barba) { c.beginPath(); smooth(c, [[.054, .026], [.060, .060], [.036, .088], [.006, .062], [-.022, .030], [-.012, .010], [.010, .030], [.036, .030]]); c.fillStyle = S.hairC; c.fill(); if (INC) { c.lineWidth = .006; c.strokeStyle = INC; c.stroke(); } }
+  if (S.benda) { c.beginPath(); c.moveTo(.060, -.014); c.quadraticCurveTo(-.0, -.026, -.066, -.012); c.lineWidth = .030; c.lineCap = "butt"; c.strokeStyle = S.benda; c.stroke(); }
+  if (S.casco) { c.beginPath(); smooth(c, [[.060, -.034], [.052, -.072], [.014, -.098], [-.040, -.090], [-.090, -.050], [-.104, -.022], [-.060, -.012], [-.030, -.004], [-.010, -.030], [.030, -.036]]); c.fillStyle = S.casco; c.fill(); c.beginPath(); c.moveTo(.046, -.050); c.quadraticCurveTo(.0, -.074, -.070, -.046); c.lineWidth = .010; c.strokeStyle = S.cascoS || "rgba(0,0,0,.3)"; c.stroke(); }
   if (S.stache) { c.beginPath(); smooth(c, [[.062, .016], [.052, .014], [.030, .024], [.026, .030], [.048, .027], [.060, .024]]); c.fillStyle = S.hairC; c.fill(); }
   c.restore();
 }
-module.exports = { runner, knee, thigh, hipH, STRIDE, mod1, spline, smooth, rad, TAU };
+module.exports = { runner, corpo, rad, dir, L, knee, thigh, hipH, STRIDE, mod1, spline, smooth, TAU };
