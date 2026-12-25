@@ -98,9 +98,9 @@ https://studiarescienzemotorie.vercel.app. Claude è autorizzato a fare commit e
 - `#/sport/confronta[/<a>/<b>]`, `#/sport/sfida` (dieci domande da dieci sport), **Lavagna tattica** `#/lavagna[/<campo>]` (`assets/lavagna.js`): pedine da trascinare, passi, immagine, link che contiene lo schema.
 - `et` cambia i titoli «Regole essenziali» e «Che cosa fischi?» dove non c'è un arbitro (krav maga, rieducazione). Regole verificate a dicembre 2026
   (basket FIBA ottobre 2026, badminton 3×15 dal 4 gennaio 2027, pallavolo 2025-2028, judo 2025-2028 con chiarimenti 2026, pallamano luglio 2025, IFAB 2026/27); primati aggiornati a dicembre 2026
-  (corse, salti, lanci, nuoto): `nov` e `rec` da ricontrollare ogni anno. A scuola niente placcaggi, leve, strangolamenti, colpi ai compagni o salti mortali;
+  (corse, salti, lanci, nuoto): `nov` e `rec` da ricontrollare ogni anno. Nei quiz vale il **testo ufficiale** internazionale e italiano, non le varianti americane (nella pallavolo il soffitto è palla fuori, regola 8.4.2). A scuola niente placcaggi, leve, strangolamenti, colpi ai compagni o salti mortali;
   la scheda di rieducazione serve a capire il percorso, non a curarsi da soli. Il profilo 1-5 è una **stima indicativa**, va sempre detto. Stampa `#/stampa/sport-<id>`;
-  tutte insieme `#/stampa/sport-individuali` e `#/stampa/sport-squadra`. Dopo una modifica ai testi, con il server locale acceso: `python3 strumenti/pdf-sport.py` (rifà i due PDF in `docs/`).
+  tutte insieme `#/stampa/sport-individuali` e `#/stampa/sport-squadra`. Dopo una modifica ai testi: `node strumenti/controlla-sport.js` (doppioni, date in ordine, quiz completi) e, con il server locale acceso, `python3 strumenti/pdf-sport.py` (rifà i due PDF in `docs/`).
 
 ## Aspetto (dicembre 2026, «La pista»)
 - `assets/design.css` si carica dopo `style.css` e contiene il disegno attuale: modificare lì. Un colore pieno per classe,
