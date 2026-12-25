@@ -52,8 +52,9 @@ https://studiarescienzemotorie.vercel.app. Claude è autorizzato a fare commit e
   modalità «Mettiti alla prova»), **Interrogazione** `#/interrogazione[/<classe>|<id>]` (tre domande di `domande.js`
   da esporre a voce con cronometro, poi risposta modello e punti chiave; `mem._int`).
 - Progressi degli studenti solo nel browser (`localStorage` `ssm-progressi-v1`, profilo fitness `ssm-fitness-v1`).
-- `sw.js` (app installabile e offline): rete prima, copia salvata se offline. **Aumentare `VERSIONE`**
-  (ora `ssm-v37`) a ogni modifica importante. `README.md` descrive le funzioni: aggiornarlo se cambiano.
+- **Prima di ogni commit: `node strumenti/versioni.mjs`.** Mette l'impronta `?v=…` ai file in `index.html`, aggiorna l'elenco `VERSIONI` di quelli caricati quando servono
+  e `VERSIONE` in `sw.js`. Così il telefono riusa i file che non sono cambiati (seconda visita quasi immediata, anche offline) e scarica subito quelli nuovi.
+  Un file nuovo da caricare quando serve va aggiunto alla lista in quello strumento e aperto con `carica(...)` di `app.js`. `README.md` descrive le funzioni: aggiornarlo se cambiano.
 
 ## Mini manuali di studio (dicembre 2026)
 - Un manuale breve per ogni argomento, più «Metodo di studio»: testi in `data/manuali/<id>.md`, scheda **Manuale** di ogni argomento
@@ -75,14 +76,27 @@ https://studiarescienzemotorie.vercel.app. Claude è autorizzato a fare commit e
   Contengono esempi di organizzazione (piano settimanale, lezione tipo, otto modelli `UDA_MODELLI`, ruoli, rubrica). Stampa `#/stampa/uda-<id>`.
 - **Laboratorio pratico** `#/pratica` (`/test`, `/esercizi`, `/circuiti`, `/esercitazioni/<id>`, `/esperienze`): `data/pratica.js` e `data/esercizi.js`.
   I calcoli dei test sono in `CALC`, le fasce con la fonte in `PRATICA.fasce`. Beep test sempre **in metri**. Stampa `#/stampa/lab-<id>`.
-- **Sport** `#/sport[/individuali|/squadra|/<id>]`: 19 individuali in cinque famiglie (`GRUPPI` in `assets/pratica.js`) e 8 di squadra, presi dalla
-  programmazione di Discipline sportive 2026/27; **mai indicare la classe o l'annualità**. `et` cambia i titoli «Regole essenziali» e «Che cosa fischi?»
-  dove non c'è un arbitro (krav maga, rieducazione). Regole verificate a dicembre 2026
-  (basket FIBA ottobre 2026, badminton 3×15 dal 4 gennaio 2027, pallavolo 2025-2028, judo 2025-2028, pallamano luglio 2025, IFAB 2026/27): il campo `nov`
-  dice che cosa è cambiato, da ricontrollare ogni anno. A scuola niente placcaggi, leve, strangolamenti, colpi ai compagni o salti mortali;
-  la scheda di rieducazione serve a capire il percorso, non a curarsi da soli. Stampa `#/stampa/sport-<id>`.
-- Dati dello studente solo nel browser: `mem._tst` (test), `mem._esp` (esercitazioni), `mem._uda` (riflessioni, rubrica), `mem._sp` (tappe degli sport).
+- **Sport** `#/sport[/individuali|/squadra]`: 19 individuali in cinque famiglie (`GRUPPI` in `assets/sport.js`) e 8 di squadra, presi dalla
+  programmazione di Discipline sportive 2026/27; **mai indicare la classe o l'annualità**. Vedi «Schede degli sport» qui sotto.
+- Dati dello studente solo nel browser: `mem._tst` (test), `mem._esp` (esercitazioni), `mem._uda` (riflessioni, rubrica); sport: `mem._sp` (tappe),
+  `mem._sq` (quiz), `mem._sg` (parole imparate), `mem._so` (osservazione), `mem._lav` (schemi della lavagna).
 - Menu: in alto 1ª-5ª, Unità, Pratica, Sport, Sfida; in basso sul telefono Home, Classi, Pratica, Sport, Cerca (Sfida e Trofei restano in home).
+
+## Schede degli sport (ampliate il 25 dicembre 2026)
+- Un file per sport: `data/sport/<id>.js` (circa 19 KB, si carica solo quando serve). `data/sport/elenco.js` è l'indice leggero caricato subito
+  (nome, colore, campo, etichette `tg` per i filtri, profilo `p`): se cambi nome, colore o etichette, aggiorna **tutti e due**.
+- La scheda ha sei parti, `#/sport/<id>/<parte>`: **regole** (idea, numeri `num`, regole `reg`, novità `nov`, segnali `arb`, misure `mis`, `scu` a scuola, `sic`, parole `glo`),
+  **tecnica** (gesti `gst`, fondamentali `fond`), **tattica** (ruoli `ruo`, idee `tat`, schemi `sch`), **allenati** (corpo `cor`: `p` profilo 1-5, `e` energia, `m` muscoli, `d` studio [testo, fonte, doi];
+  riscaldamento `ris`, progressione `prog`, esercizi `ese`, percorso `per`, sei lezioni `mod`, infortuni `inf`), **storia** (`sto`, persone `gen`, primati `rec`, per tutti `ada`, materie `lega`, `temi`, `fonti`),
+  **prova** (casi `casi`, quiz `qz` [domanda, 4 opzioni, indice giusta, spiegazione], parole, osservazione `oss`).
+- Codice in `assets/sport.js` (`window.SPO`), stile in `assets/sport.css`. Disegni, tutti originali e in codice:
+  `assets/gesti.js` (omino che si muove tra pose chiave: angoli 0 = destra, 90 = giù; istruzioni in testa al file), `assets/tattica.js` (schemi: pedine in metri sui campi di `campi.js`, passi `st`),
+  `assets/segnali.js` (arbitro visto di fronte). Dopo un gesto nuovo guardarlo sempre fase per fase: piedi a terra, palla sopra la rete.
+- `#/sport/confronta[/<a>/<b>]`, `#/sport/sfida` (dieci domande da dieci sport), **Lavagna tattica** `#/lavagna[/<campo>]` (`assets/lavagna.js`): pedine da trascinare, passi, immagine, link che contiene lo schema.
+- `et` cambia i titoli «Regole essenziali» e «Che cosa fischi?» dove non c'è un arbitro (krav maga, rieducazione). Regole verificate a dicembre 2026
+  (basket FIBA ottobre 2026, badminton 3×15 dal 4 gennaio 2027, pallavolo 2025-2028, judo 2025-2028 con chiarimenti 2026, pallamano luglio 2025, IFAB 2026/27); primati aggiornati a dicembre 2026
+  (corse, salti, lanci, nuoto): `nov` e `rec` da ricontrollare ogni anno. A scuola niente placcaggi, leve, strangolamenti, colpi ai compagni o salti mortali;
+  la scheda di rieducazione serve a capire il percorso, non a curarsi da soli. Il profilo 1-5 è una **stima indicativa**, va sempre detto. Stampa `#/stampa/sport-<id>`.
 
 ## Aspetto (dicembre 2026, «La pista»)
 - `assets/design.css` si carica dopo `style.css` e contiene il disegno attuale: modificare lì. Un colore pieno per classe,
@@ -103,4 +117,4 @@ https://studiarescienzemotorie.vercel.app. Claude è autorizzato a fare commit e
 2. Prova locale: `python3 -m http.server 8766` e controllo con Playwright (telefono 390 px e computer 1280 px):
    nessun errore JS, niente che esce dallo schermo.
 3. Controllo veloce dei dati: `node -e 'global.window={};require("./data/topics.js")'`.
-4. Commit e push su `main`, con il trailer di attribuzione indicato dalla sessione.
+4. `node strumenti/versioni.mjs`, poi commit e push su `main`, con il trailer di attribuzione indicato dalla sessione.

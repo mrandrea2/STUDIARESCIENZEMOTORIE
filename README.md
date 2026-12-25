@@ -25,7 +25,7 @@ assets/illustrazioni.js  i disegni delle slide (SVG con etichette in italiano)
 data/uda.js         UNITÀ DI APPRENDIMENTO: due per classe, una per quadrimestre
 data/pratica.js     LABORATORIO PRATICO: test, esercitazioni con raccolta dati, circuiti pronti
 data/esercizi.js    gli esercizi con la figura, l'errore da evitare e le varianti
-data/sport-individuali.js, data/sport-squadra.js  gli SPORT (regole, progressioni, esercizi, percorsi, storia)
+data/sport/elenco.js     indice degli SPORT; data/sport/<id>.js  una scheda completa per sport, caricata quando serve
 assets/pratica.js   il funzionamento di queste tre sezioni (e il timer)
 assets/campi.js     i campi di gioco in scala · assets/figure.js le figure degli esercizi
 assets/sezioni.css  la grafica di queste tre sezioni
@@ -66,7 +66,8 @@ In `data/approfondimenti.js` ci sono i laboratori esterni del prof. («Metabolis
 - **Unità di apprendimento** (`#/uda`): dieci unità, due per classe, che insieme coprono tutti gli argomenti dell'anno. Ognuna ha domanda guida, aggancio, argomenti in ordine, piano settimana per settimana (aula, palestra, casa, controllo), una lezione tipo con i tempi, pratica, compito di realtà con ruoli, rubrica con autovalutazione, collegamenti e riflessione. In fondo alla pagina, otto modi di organizzare una lezione. Si stampano. I testi sono in `data/uda.js`.
 - **Laboratorio pratico** (`#/pratica`): 26 test con protocollo, calcolo e registro dei risultati; 37 esercizi disegnati; circuiti pronti o creati dallo studente, con timer a tutto schermo e segnali sonori; 10 esercitazioni con ipotesi, tabella dei dati, grafico e conclusione, anche da stampare. Testi in `data/pratica.js` ed `data/esercizi.js`.
 - **Film della home** «Come è cambiato lo sport» (80 secondi, con voce narrante sintetica, sottotitoli, disegni e musica originali: storia, attrezzi, Paralimpiadi, media): file in `assets/video/`, nove tappe cliccabili, testo e fonti sotto; si scarica solo al tocco. Per rifarlo: `strumenti/video/LEGGIMI.md`.
-- **Sport** (`#/sport`): 19 individuali, divisi in cinque famiglie, e 8 di squadra, senza indicare la classe. Per ognuno: campo in scala, regole essenziali e novità del regolamento, fondamentali, progressione in cinque tappe, esercizi, percorso a stazioni con timer, casi da arbitro, storia e spunti per le altre materie. Per aggiungerne uno copia un blocco in `data/sport-individuali.js` o `data/sport-squadra.js` e, se serve, disegna il campo in `assets/campi.js`.
+- **Sport** (`#/sport`): 27 schede (19 individuali in cinque famiglie, 8 di squadra), senza indicare la classe. Ogni scheda ha sei parti: **Regole** (numeri, novità del regolamento, segnali dell'arbitro disegnati, misure, parole), **Tecnica** (gesti in movimento, da rallentare e fermare fase per fase, con i muscoli al lavoro), **Tattica** (ruoli, schemi animati passo per passo), **Allenati** (profilo dello sport, uno studio scientifico, riscaldamento, progressione, 8 esercizi, percorso con timer, sei lezioni, infortuni e prevenzione), **Storia** (date, persone, primati, sport per tutti, collegamenti), **Prova** (casi da arbitro, quiz, parole da ricordare, osservazione di un compagno). Filtri per caratteristiche, confronto tra due sport, sfida con dieci domande, scheda da stampare.
+- **Lavagna tattica** (`#/lavagna`): undici campi in scala, pedine da trascinare (anche da tastiera), passi salvati e rivisti in movimento, immagine PNG, link che contiene lo schema.
 
 ## Strumenti per studiare
 

@@ -177,6 +177,10 @@
   };
   const star = on => `<svg viewBox="0 0 24 24"><path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" fill="${on ? "#FFD23F" : "rgba(255,255,255,.12)"}" stroke="${on ? "#FFD23F" : "rgba(255,255,255,.35)"}" stroke-width="1.5" stroke-linejoin="round"/></svg>`;
 
+  /* ---------- File caricati solo quando servono ---------- */
+  const url = f => { const v = (window.VERSIONI || {})[f]; return v ? f + "?v=" + v : f; }, CAR = {};
+  const carica = f => CAR[f] || (CAR[f] = new Promise((ok, no) => { const s = document.createElement("script"); s.src = url(f); s.onload = () => ok(); s.onerror = () => { delete CAR[f]; s.remove(); no(new Error(f)); }; document.head.appendChild(s); }));
+
   /* ---------- Effetti ---------- */
   const cv = $("#confetti"), cx = cv.getContext && cv.getContext("2d");
   function confetti(n = 150) {
@@ -525,21 +529,23 @@
   let PIDX = null;
   const praIndex = () => PIDX || (PIDX = window.PRA.indice().map(x => { const tx = x.tx.replace(/\s+/g, " ").trim(); return { ...x, tx, n: norm(tx), nh: norm(x.h) }; }));
   let MIDX = null;
+  let ZIDX = null; /* le schede degli sport si caricano alla prima ricerca */
+  const spoIndex = () => ZIDX || (ZIDX = carica("assets/sport.js").then(() => window.SPO.indice(HP)).then(l => l.map(x => { const tx = x.tx.replace(/\s+/g, " ").trim(); return { ...x, tx, n: norm(tx), nh: norm(x.h) }; })).catch(() => { ZIDX = null; return []; }));
   const manIndex = () => MIDX || (MIDX = Promise.all(Object.keys(MN).filter(id => byId[id]).map(id => loadMan(id).then(M => M.cap.map((c, i) => { const tx = manText(c).slice(1).join(" "); return { t: byId[id], i, h: c.h, nh: norm(c.h), tx, n: norm(tx) }; })).catch(() => []))).then(a => a.flat()));
   function pageCerca(q) {
     setK(0);
     q = decodeURIComponent(q || "");
     app.innerHTML = `
       <section class="band"><div class="wrap">
-        <h1>Cerca<em>Negli argomenti, nelle lezioni, nei manuali e nel glossario</em></h1>
-        <form class="searchbox" id="sf" role="search">${I.search}<input id="q" type="search" enterkeyhint="search" placeholder="es. cuore, forza, ormoni" value="${esc(q)}" aria-label="Cerca"></form>
+        <h1>Cerca<em>Negli argomenti, nelle lezioni, nei manuali, negli sport e nel glossario</em></h1>
+        <form class="searchbox" id="sf" role="search">${I.search}<input id="q" type="search" enterkeyhint="search" placeholder="es. cuore, judo, ormoni" value="${esc(q)}" aria-label="Cerca"></form>
       </div></section>
       <section class="wrap section"><div id="res"></div></section>`;
     const inp = $("#q"), res = $("#res");
     const run = () => {
       const n = norm(inp.value.trim());
       if (!n) {
-        res.innerHTML = `<p class="kicker">Prova con</p><div class="chips">${["cuore", "muscoli", "forza", "ossa", "ormoni", "doping", "sonno", "test", "respiro", "Paralimpiadi"].map(w => `<button class="chip" data-w="${w}">${w}</button>`).join("")}</div>`;
+        res.innerHTML = `<p class="kicker">Prova con</p><div class="chips">${["cuore", "muscoli", "forza", "ormoni", "doping", "sonno", "pallavolo", "caviglia", "respiro", "Paralimpiadi"].map(w => `<button class="chip" data-w="${w}">${w}</button>`).join("")}</div>`;
         $$("[data-w]", res).forEach(b => b.onclick = () => { inp.value = b.dataset.w; run(); sfx("tap"); });
         return;
       }
@@ -554,7 +560,13 @@
         res.insertAdjacentHTML(out.length > 3 ? "afterbegin" : "beforeend", `<section class="s-sl"><h2>Dentro le lezioni</h2><p class="muted">${sl.length} slide ne parlano${sl.length > 8 ? ", ecco le prime 8" : ""}.</p>${sl.slice(0, 8).map(x => { const at = x.n.length === x.tx.length ? x.n.indexOf(n) : -1; return `<a href="#/argomento/${x.t.id}/lezione/s${x.i + 1}" style="${kVars(topicClass(x.t))}"><b>${esc(x.h)}</b><small>${esc(x.t.titolo)}, slide ${x.i + 1}</small><span>${at >= 0 ? cut(x.tx, at, n.length) : esc(x.tx.slice(0, 120)) + "…"}</span></a>`; }).join("")}</section>`);
       }
       const pr = n.length > 2 ? praIndex().filter(x => x.nh.includes(n) || x.n.includes(n)).sort((a, b) => b.nh.includes(n) - a.nh.includes(n)) : [];
-      if (pr.length) { if (!out.length && !sl.length) res.innerHTML = ""; res.insertAdjacentHTML(pr[0].nh.includes(n) ? "afterbegin" : "beforeend", `<section class="s-sl s-pr"><h2>Sport, pratica e unità</h2><p class="muted">${pr.length} ${pr.length === 1 ? "risultato" : "risultati"}${pr.length > 8 ? ", ecco i primi 8" : ""}.</p>${pr.slice(0, 8).map(x => { const at = x.n.length === x.tx.length ? x.n.indexOf(n) : -1; return `<a href="${x.u}" style="${kVars(0)}"><b>${esc(x.h)}</b><small>${esc(x.k)}</small>${at >= 0 ? `<span>${cut(x.tx, at, n.length)}</span>` : ""}</a>`; }).join("")}</section>`); }
+      if (pr.length) { if (!out.length && !sl.length) res.innerHTML = ""; res.insertAdjacentHTML(pr[0].nh.includes(n) ? "afterbegin" : "beforeend", `<section class="s-sl s-pr"><h2>Pratica e unità</h2><p class="muted">${pr.length} ${pr.length === 1 ? "risultato" : "risultati"}${pr.length > 8 ? ", ecco i primi 8" : ""}.</p>${pr.slice(0, 8).map(x => { const at = x.n.length === x.tx.length ? x.n.indexOf(n) : -1; return `<a href="${x.u}" style="${kVars(0)}"><b>${esc(x.h)}</b><small>${esc(x.k)}</small>${at >= 0 ? `<span>${cut(x.tx, at, n.length)}</span>` : ""}</a>`; }).join("")}</section>`); }
+      if (n.length > 2) spoIndex().then(ix => {
+        if (!res.isConnected || norm(inp.value.trim()) !== n || $(".s-sp", res)) return;
+        const hit = ix.filter(x => x.nh.includes(n) || x.n.includes(n)).sort((a, b) => b.nh.includes(n) - a.nh.includes(n)); if (!hit.length) return;
+        const em = $(".empty", res); if (em) em.remove();
+        res.insertAdjacentHTML(hit[0].nh.includes(n) ? "afterbegin" : "beforeend", `<section class="s-sl s-sp"><h2>Negli sport</h2><p class="muted">${hit.length} ${hit.length === 1 ? "risultato" : "risultati"}${hit.length > 8 ? ", ecco i primi 8" : ""}.</p>${hit.slice(0, 8).map(x => { const at = x.n.length === x.tx.length ? x.n.indexOf(n) : -1; return `<a href="${x.u}" style="${kVars(0)}"><b>${esc(x.h)}</b>${at >= 0 ? `<span>${cut(x.tx, at, n.length)}</span>` : ""}</a>`; }).join("")}</section>`);
+      });
       if (n.length > 2) manIndex().then(ix => {
         if (!res.isConnected || norm(inp.value.trim()) !== n || $(".s-mn", res)) return;
         const hit = ix.filter(x => x.n.includes(n)).sort((a, b) => b.nh.includes(n) - a.nh.includes(n)); if (!hit.length) return;
@@ -2208,7 +2220,7 @@
     });
     return M;
   }
-  const loadMan = id => manCache[id] || (manCache[id] = fetch(`data/manuali/${id}.md`).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }).then(parseMan).catch(e => { delete manCache[id]; throw e; }));
+  const loadMan = id => manCache[id] || (manCache[id] = fetch(url(`data/manuali/${id}.md`)).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }).then(parseMan).catch(e => { delete manCache[id]; throw e; }));
   const inl = x => esc(x).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*(.+?)\*/g, "<em>$1</em>");
   const plain = x => x.replace(/\*+/g, "");
   const capT = h => esc(h) + (/[?!:]$|: /.test(h) ? "" : ":");
@@ -2354,7 +2366,7 @@
   let leaveFns = [];
   function stopOnLeave(fn) { leaveFns.push(fn); }
   /* strumenti comuni passati alle sezioni di assets/pratica.js */
-  const PRA = window.PRA, HP = { root, I, byId, C, PL, PLC, LAB, mem, save, sfx, vib, today, setK, kVars, topicClass, topicCard, stopOnLeave };
+  const PRA = window.PRA, HP = { root, I, byId, C, PL, PLC, LAB, mem, save, sfx, vib, today, setK, kVars, topicClass, topicCard, stopOnLeave, carica, festa: () => confetti(), dire: bindSay };
 
   function route() {
     leaveFns.forEach(f => f()); leaveFns = [];
@@ -2377,7 +2389,7 @@
     else if (a === "piano") { pagePiano(b); navKey = ""; }
     else if (a === "glossario") { pageGlossario(b, c); navKey = ""; }
     else if (a === "interrogazione") { pageInterrogazione(b); navKey = ""; }
-    else if (a === "sport" || a === "pratica" || a === "uda") { PRA[a](app, HP, b, c); navKey = a; }
+    else if (a === "sport" || a === "pratica" || a === "uda" || a === "lavagna") { PRA[a](app, HP, b, c, d); navKey = a === "lavagna" ? "sport" : a; }
     else pageHome();
     const cl = a === "classe" || a === "manuali" ? Number(b) : (a === "argomento" || a === "stampa") && byId[b] ? topicClass(byId[b]) : a === "orale" ? 5 : 0;
     root.classList.toggle("printing", a === "stampa");

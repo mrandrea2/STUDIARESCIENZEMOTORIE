@@ -27,10 +27,13 @@ window.CAMPI = (function () {
     if (sing) { d.l(0, sing, w, sing); d.l(0, h - sing, w, h - sing); }
     extra(d);
   }, { bh });
+  /* misure in metri, per gli schemi di gioco e la lavagna */
+  const dim = { pallavolo: [18, 9], basket: [28, 15], calcio: [40, 20], pallamano: [40, 20], rugby: [100, 60], ultimate: [100, 37], baseball: [18, 18], baskin: [28, 15], tennis: [23.77, 10.97], badminton: [13.4, 6.1], pickleball: [13.41, 6.1], scherma: [18, 5.4], judo: [14, 14] };
   return {
+    dim, campo,
     pallavolo: campo(18, 9, d => {
       d.r(0, 0, 18, 9); d.r(6, 0, 6, 9, "cp-f"); d.l(6, 0, 6, 9); d.l(12, 0, 12, 9); d.l(9, -.5, 9, 9.5, "cp-n");
-      [[7.3, 7.5, 2], [7.3, 4.5, 3], [7.3, 1.5, 4], [3, 7.5, 1], [3, 4.5, 6], [3, 1.5, 5]].forEach(([x, y, n]) => { d.c(x, y, .72, "cp-p"); d.t(x, y, n, "middle", "cp-t cp-k"); });
+      [[7.3, 7.5, 2], [7.3, 4.5, 3], [7.3, 1.5, 4], [3, 7.5, 1], [3, 4.5, 6], [3, 1.5, 5]].forEach(([x, y, n]) => { d.c(x, y, .72, "cp-p cp-z"); d.t(x, y, n, "middle", "cp-t cp-k"); });
       d.t(14.9, 4.5, "zona di difesa"); d.t(10.5, 8.6, "3 m");
     }),
     basket: campo(28, 15, d => {
@@ -69,7 +72,7 @@ window.CAMPI = (function () {
     ultimate: campo(100, 37, d => {
       d.r(0, 0, 100, 37); d.r(0, 0, 18, 37, "cp-l cp-f"); d.r(82, 0, 18, 37, "cp-l cp-f");
       d.t(9, 18.5, "meta"); d.t(91, 18.5, "meta"); d.t(50, 18.5, "64 m di gioco");
-      [[25, 9], [31, 22], [40, 12], [47, 27], [60, 15], [68, 25], [74, 10]].forEach(([x, y]) => d.dot(x, y, 4));
+      [[25, 9], [31, 22], [40, 12], [47, 27], [60, 15], [68, 25], [74, 10]].forEach(([x, y]) => d.dot(x, y, 4, "cp-d cp-z"));
     }),
     baseball: campo(18, 18, d => {
       /* casa base in basso, campo ruotato di 45 gradi */
