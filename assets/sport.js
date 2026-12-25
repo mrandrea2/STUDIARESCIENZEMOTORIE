@@ -39,7 +39,7 @@ window.SPO = (function () {
     T.tinta("#2B7A1F");
     app.innerHTML = T.band({ back: ["#/", "Home"], t: tipi.length === 1 ? TIPO[tipi[0]][1] : "Sport", s: "Regole, gesti in movimento, schemi di gioco, allenamento, storia e quiz",
       cta: `<div class="pr-seg"><a href="#/sport"${tipi.length === 2 ? ' aria-current="page"' : ""}>Tutti</a><a href="#/sport/individuali"${b === "individuali" ? ' aria-current="page"' : ""}>Individuali</a><a href="#/sport/squadra"${b === "squadra" ? ' aria-current="page"' : ""}>Di squadra</a></div>` })
-      + `<section class="wrap section pr-sec sp-tools"><a href="#/sport/confronta">${H.I.groups}<span><b>Confronta due sport</b><span>Che cosa chiedono al corpo, misure, rischi.</span></span></a><a href="#/lavagna">${IC.tattica}<span><b>Lavagna tattica</b><span>Muovi le pedine, salva i passi, condividi lo schema.</span></span></a><a href="#/sport/sfida">${H.I.bolt}<span><b>Sfida sportiva</b><span>Dieci domande pescate da tutte le schede.</span></span></a></section>`
+      + `<section class="wrap section pr-sec sp-tools"><a href="#/sport/confronta">${H.I.groups}<span><b>Confronta due sport</b><span>Che cosa chiedono al corpo, misure, rischi.</span></span></a><a href="#/lavagna">${IC.tattica}<span><b>Lavagna tattica</b><span>Muovi le pedine, salva i passi, condividi lo schema.</span></span></a><a href="#/sport/sfida">${H.I.bolt}<span><b>Sfida sportiva</b><span>Dieci domande pescate da tutte le schede.</span></span></a><a href="#/pratica/torneo">${H.I.trophy}<span><b>Torneo e segnapunti</b><span>Calendario, arbitri, classifica e finali.</span></span></a></section>`
       + `<section class="wrap section pr-sec sp-fil"><h2>Che cosa cerchi?</h2><div class="pr-chips" role="group" aria-label="Filtri">${FILTRI.map(([k, l]) => `<button type="button" data-f="${k}" aria-pressed="false">${l}</button>`).join("")}</div><p class="note" id="spN" role="status"></p></section><div id="spL"></div>`;
     const lista = $("#spL"), n = $("#spN");
     const disegna = () => {
@@ -60,12 +60,14 @@ window.SPO = (function () {
   /* =================== SCHEDA =================== */
   const barre = (p, q) => `<div class="sp-pf${q ? " due" : ""}">${QUAL.map((l, i) => `<div><span>${l}</span>${[p, q].filter(Boolean).map((v, j) => `<i class="v${j}" role="img" aria-label="${v[i]} su 5">${Array.from({ length: 5 }, (_, k) => `<u${k < v[i] ? ' class="on"' : ""}></u>`).join("")}</i>`).join("")}</div>`).join("")}</div>`;
   const simili = s => S.filter(x => x.id !== s.id).map(x => ({ x, d: x.p.reduce((a, v, i) => a + Math.abs(v - by(s.id).p[i]), 0) - x.tg.filter(t => s.tg.includes(t)).length * .8 })).sort((a, b) => a.d - b.d).slice(0, 3).map(o => o.x);
+  /* sport con il torneo già pronto: chiave di SP in assets/torneo.js */
+  const TOR = { calcio: "calcio", pallavolo: "pallavolo", basket: "basket", pallamano: "pallamano", ultimate: "ultimate", rugby: "rugby", badminton: "badminton", tennis: "tennis", pickleball: "tennis", baseball: "altro", integrati: "altro" };
   const PARTI = {
     regole: s => `<section class="pr-sec sp-b"><p class="sp-idea">${esc(s.idea)}</p>${s.num ? `<dl class="sp-num">${s.num.map(([v, l]) => `<div><dt>${esc(v)}</dt><dd>${esc(l)}</dd></div>`).join("")}</dl>` : ""}</section>`
       + blocco(titoli(s).reg, `${s.nov ? `<p class="sp-nov"><b>Che cosa è cambiato.</b> ${esc(s.nov)}</p>` : ""}${dl(s.reg)}`)
       + (s.arb ? blocco(s.arb.length > 3 ? "I segnali dell'arbitro" : "I segnali dei giudici", window.SEGNALI.html(s.arb), "Li vedi di fronte, come dal campo. In giallo le mani.") : "")
       + blocco("Misure e attrezzi", dl(s.mis, "sp-mis"))
-      + `<section class="pr-sec sp-b sp-due"><div class="sp-nov"><h3>A scuola</h3><p>${esc(s.scu)}</p></div><div class="sp-sic"><h3>In sicurezza</h3><p>${esc(s.sic)}</p></div></section>`
+      + `<section class="pr-sec sp-b sp-due"><div class="sp-nov"><h3>A scuola</h3><p>${esc(s.scu)}</p>${TOR[s.id] ? `<p><a class="btn small" href="#/pratica/torneo/s-${TOR[s.id]}">${H.I.trophy} Organizza un torneo</a></p>` : ""}</div><div class="sp-sic"><h3>In sicurezza</h3><p>${esc(s.sic)}</p></div></section>`
       + blocco("Parole da sapere", dl(s.glo, "sp-glo")),
     tecnica: s => (s.gst ? blocco("Gesti in movimento", `<div class="gst-l">${s.gst.map((g, i) => `<article><h3>${esc(g.n)}</h3>${window.GESTI.html(g, i, H.I)}</article>`).join("")}</div>`, "Guarda il gesto, rallentalo, poi tocca una fase per fermarti e leggere che cosa succede.") : "")
       + blocco("Fondamentali", `<div class="sp-fond">${s.fond.map(([a, b, c]) => `<div><h3>${esc(a)}</h3><p>${esc(b)}</p><p class="err"><b>Errore tipico:</b> ${esc(c)}</p></div>`).join("")}</div>`),

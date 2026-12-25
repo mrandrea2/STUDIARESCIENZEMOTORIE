@@ -10,7 +10,7 @@ const R = join(dirname(fileURLToPath(import.meta.url)), ".."), imp = f => create
 let h = readFileSync(join(R, "index.html"), "utf8"); const visti = {};
 h = h.replace(/((?:src|href)=")((?:assets|data)\/[^"?]+\.(?:js|css))(?:\?v=[0-9a-f]+)?"/g, (_, a, f) => { if (!existsSync(join(R, f))) throw new Error("manca " + f); visti[f] = imp(f); return `${a}${f}?v=${visti[f]}"`; });
 /* file che app.js carica solo quando servono */
-const lista = d => readdirSync(join(R, d)).map(f => d + "/" + f), dopo = [...["sport", "gesti", "tattica", "segnali", "lavagna"].map(f => `assets/${f}.js`), ...lista("data/sport").filter(f => f.endsWith(".js")), ...lista("data/manuali").filter(f => f.endsWith(".md"))].filter(f => !visti[f]);
+const lista = d => readdirSync(join(R, d)).map(f => d + "/" + f), dopo = [...["sport", "gesti", "tattica", "segnali", "lavagna", "torneo"].map(f => `assets/${f}.js`), ...lista("data/sport").filter(f => f.endsWith(".js")), ...lista("data/manuali").filter(f => f.endsWith(".md"))].filter(f => !visti[f]);
 const V = Object.fromEntries(dopo.sort().map(f => [f, imp(f)]));
 const riga = `<script>window.VERSIONI=${JSON.stringify(V)}</script>`;
 h = /<script>window\.VERSIONI=.*?<\/script>/.test(h) ? h.replace(/<script>window\.VERSIONI=.*?<\/script>/, riga) : h.replace(/(\s*)<script src="data\/topics\.js/, `$1${riga}$1<script src="data/topics.js`);

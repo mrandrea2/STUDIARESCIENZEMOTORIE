@@ -1389,14 +1389,14 @@
         <p class="lead" style="max-width:62ch">${esc(O.intro)}</p>
       </div></section>
       <section class="wrap section" style="padding-top:10px">
-        <div class="orl-list">${O.percorsi.map((p, i) => `<details class="card orl rv" style="--i:${i % 2}" id="perc-${i + 1}"${i === op ? " open" : ""}>
+        <h2 class="vh">I percorsi</h2><div class="orl-list">${O.percorsi.map((p, i) => `<details class="card orl rv" style="--i:${i % 2}" id="perc-${i + 1}"${i === op ? " open" : ""}>
           <summary><span class="orl-n">${i + 1}</span><span><b>${esc(p.titolo)}</b><small>${p.collegamenti.map(c => esc(c[0])).join(" · ")}</small></span></summary>
           <p class="orl-idea">${esc(p.idea)}</p>
           <div class="orl-g">
-            <div><h4>Parti da qui</h4><div class="chips">${p.argomenti.filter(id => byId[id]).map(id => `<a class="chip" href="#/argomento/${id}">${esc(byId[id].titolo)}</a>`).join("")}</div>
-              <h4>Domande guida</h4><ol>${p.domande.map(d => `<li>${esc(d)}</li>`).join("")}</ol>
-              <h4>Spunti ed esempi</h4><ul>${p.spunti.map(d => `<li>${esc(d)}</li>`).join("")}</ul></div>
-            <div><h4>Collegamenti</h4><dl class="orl-dl">${p.collegamenti.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}</dl></div>
+            <div><h3>Parti da qui</h3><div class="chips">${p.argomenti.filter(id => byId[id]).map(id => `<a class="chip" href="#/argomento/${id}">${esc(byId[id].titolo)}</a>`).join("")}</div>
+              <h3>Domande guida</h3><ol>${p.domande.map(d => `<li>${esc(d)}</li>`).join("")}</ol>
+              <h3>Spunti ed esempi</h3><ul>${p.spunti.map(d => `<li>${esc(d)}</li>`).join("")}</ul></div>
+            <div><h3>Collegamenti</h3><dl class="orl-dl">${p.collegamenti.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}</dl></div>
           </div>
         </details>`).join("")}</div>
       </section>
@@ -1430,7 +1430,7 @@
 
         <div class="card rv"><h3>Che cosa resta sul tuo dispositivo</h3>
           <p>Per farti ritrovare i progressi, il sito usa la memoria locale del browser (<i>localStorage</i>) e, se lo installi, la memoria dell'app per funzionare offline (<i>service worker</i>). Vi salva:</p>
-          <ul><li>stelle, livello, giochi completati, percorso degli argomenti;</li><li>preferenze: classe, testo grande, alta leggibilità, suoni;</li><li>le risposte che scrivi alle domande aperte e nei mini manuali;</li><li>i capitoli e gli obiettivi che segni come saputi o da rivedere;</li><li>le domande da rivedere nel Ripasso mirato e le date delle verifiche che inserisci;</li><li>il numero e il risultato delle interrogazioni simulate (la voce non viene registrata né inviata);</li><li>i profili del Laboratorio fitness;</li><li>i risultati dei test, i dati delle esercitazioni e le tappe degli sport che segni;</li><li>le riflessioni e l'autovalutazione che scrivi nelle unità di apprendimento;</li><li>una copia delle pagine del sito, per aprirle senza rete.</li></ul>
+          <ul><li>stelle, livello, giochi completati, percorso degli argomenti;</li><li>preferenze: classe, testo grande, alta leggibilità, suoni;</li><li>le risposte che scrivi alle domande aperte e nei mini manuali;</li><li>i capitoli e gli obiettivi che segni come saputi o da rivedere;</li><li>le domande da rivedere nel Ripasso mirato e le date delle verifiche che inserisci;</li><li>il numero e il risultato delle interrogazioni simulate (la voce non viene registrata né inviata);</li><li>i profili del Laboratorio fitness;</li><li>i risultati dei test, i dati delle esercitazioni e le tappe degli sport che segni;</li><li>gli schemi della lavagna tattica e i tornei che crei. Se copi il link, lo schema o il torneo sono scritti dentro l'indirizzo: li legge chi lo riceve, il sito non li conserva;</li><li>le riflessioni e l'autovalutazione che scrivi nelle unità di apprendimento;</li><li>una copia delle pagine del sito, per aprirle senza rete.</li></ul>
           <p>Questi dati non lasciano il dispositivo e il gestore del sito non può vederli. Sono strumenti tecnici necessari alle funzioni che usi tu: per questo, come prevedono l'art. 122 del Codice privacy e le Linee guida del Garante sui cookie (10 giugno 2021), non serve un banner di consenso.</p>
           <button class="btn ghost" id="wipe" type="button">Cancella tutti i dati di questo sito dal dispositivo</button>
           <p class="tnote" id="wipeMsg" aria-live="polite"></p>
@@ -1806,7 +1806,7 @@
           ${all.length ? `<div class="card rv"><h3>Dove sbagli di più:</h3><div class="rp-top">${Object.entries(byT).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([id, n]) => `<a href="#/argomento/${id}"><span>${esc(byId[id].titolo)}</span><b>${n}</b></a>`).join("")}</div><p class="note">Tocca un argomento per riguardare lezione e schemi prima di riprovare.</p></div>` : ""}
         </div>
         <div class="col">
-          <div class="card rv" style="--i:1"><h3>Perché funziona:</h3>
+          <div class="card rv" style="--i:1"><h2 class="vh">Il metodo</h2><h3>Perché funziona:</h3>
             <ol class="rp-why">
               <li><b>Dimentichiamo in fretta.</b><span>Dopo un giorno resta una parte di ciò che hai studiato: è la curva dell'oblio.</span></li>
               <li><b>Ripescare rinforza.</b><span>Sforzarti di ricordare una risposta la fissa più che rileggerla.</span></li>
@@ -1985,7 +1985,7 @@
       </div></section>
       <section class="wrap section" style="padding-top:6px"><div class="two">
         <div class="col">
-          <form class="card pn-form rv" id="pnForm"><h3>Aggiungi una verifica:</h3>
+          <form class="card pn-form rv" id="pnForm"><h2 class="vh">Le tue verifiche</h2><h3>Aggiungi una verifica:</h3>
             <label class="pn-f"><span>Argomento</span><select id="pnT" required>${order.map(c => `<optgroup label="Classi ${PL[c]}">${C[c].temi.map(id => byId[id] ? `<option value="${id}"${pre === id ? " selected" : ""}>${esc(byId[id].titolo)}</option>` : "").join("")}</optgroup>`).join("")}</select></label>
             <label class="pn-f"><span>Data della verifica</span><input id="pnD" type="date" required min="${today()}" value="${addDays(7)}"></label>
             <button class="btn full" type="submit">${I.cal} Crea il piano</button>

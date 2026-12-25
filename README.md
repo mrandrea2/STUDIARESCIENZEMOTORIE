@@ -27,6 +27,7 @@ data/pratica.js     LABORATORIO PRATICO: test, esercitazioni con raccolta dati, 
 data/esercizi.js    gli esercizi con la figura, l'errore da evitare e le varianti
 data/sport/elenco.js     indice degli SPORT; data/sport/<id>.js  una scheda completa per sport, caricata quando serve
 assets/pratica.js   il funzionamento di queste tre sezioni (e il timer)
+assets/torneo.js    TORNEI: calendario, classifica, finali e segnapunti a tutto schermo
 assets/campi.js     i campi di gioco in scala · assets/figure.js le figure degli esercizi
 assets/sezioni.css  la grafica di queste tre sezioni
 ```
@@ -38,6 +39,8 @@ assets/sezioni.css  la grafica di queste tre sezioni
 3. Dopo circa 30 secondi avrai un indirizzo tipo `studiare-scienze-motorie.vercel.app`. Puoi cambiarlo in **Settings → Domains**, oppure collegarlo a bit.ly/STUDIARESCIENZEMOTORIE aggiornando la destinazione del link breve.
 
 Da quel momento ogni modifica salvata su GitHub aggiorna il sito da sola.
+
+Se modifichi un file a mano, chi ha già aperto il sito vede la novità alla **seconda apertura** della pagina: il telefono mostra subito la copia salvata e intanto scarica quella nuova. Per farla arrivare subito a tutti esegui `node strumenti/versioni.mjs` prima di salvare (lo fa Claude a ogni pubblicazione).
 
 In alternativa, **GitHub Pages**: Settings → Pages → Branch `main` → Save.
 
@@ -67,6 +70,7 @@ In `data/approfondimenti.js` ci sono i laboratori esterni del prof. («Metabolis
 - **Laboratorio pratico** (`#/pratica`): 26 test con protocollo, calcolo e registro dei risultati; 37 esercizi disegnati; circuiti pronti o creati dallo studente, con timer a tutto schermo e segnali sonori; 10 esercitazioni con ipotesi, tabella dei dati, grafico e conclusione, anche da stampare. Testi in `data/pratica.js` ed `data/esercizi.js`.
 - **Film della home** «Come è cambiato lo sport» (80 secondi, con voce narrante sintetica, sottotitoli, disegni e musica originali: storia, attrezzi, Paralimpiadi, media): file in `assets/video/`, nove tappe cliccabili, testo e fonti sotto; si scarica solo al tocco. Per rifarlo: `strumenti/video/LEGGIMI.md`.
 - **Sport** (`#/sport`): 27 schede (19 individuali in cinque famiglie, 8 di squadra), senza indicare la classe. Ogni scheda ha sei parti: **Regole** (numeri, novità del regolamento, segnali dell'arbitro disegnati, misure, parole), **Tecnica** (gesti in movimento, da rallentare e fermare fase per fase, con i muscoli al lavoro), **Tattica** (ruoli, schemi animati passo per passo), **Allenati** (profilo dello sport, uno studio scientifico, riscaldamento, progressione, 8 esercizi, percorso con timer, sei lezioni, infortuni e prevenzione), **Storia** (date, persone, primati, sport per tutti, collegamenti), **Prova** (casi da arbitro, quiz, parole da ricordare, osservazione di un compagno). Filtri per caratteristiche, confronto tra due sport, sfida con dieci domande, scheda da stampare.
+- **Torneo e segnapunti** (`#/pratica/torneo`): scrivi le squadre (da 3 a 16), scegli la formula (tutti contro tutti, gironi e finali, eliminazione diretta), i campi e l'orario. Il sito crea il calendario con gli arbitri scelti tra le squadre che riposano, calcola la classifica, riempie le finali e stampa il foglio da appendere. Il segnapunti a tutto schermo ha cronometro, +1, +2 e +3. I tornei restano sul dispositivo; il link copiato contiene i risultati di quel momento.
 - **Lavagna tattica** (`#/lavagna`): undici campi in scala, pedine da trascinare (anche da tastiera), passi salvati e rivisti in movimento, immagine PNG, link che contiene lo schema.
 
 ## Strumenti per studiare
@@ -195,3 +199,6 @@ Tutto resta salvato **solo sul dispositivo dello studente**, nel browser. Il sit
 - «Lo so spiegare?»: gli obiettivi di ogni lezione sono diventati un'autovalutazione.
 - Riscritte le opzioni di 221 domande dei quiz; aggiornati i dati OMS, il primo soccorso (ERC 2025) e l'antidoping (Lista 2027).
 - `strumenti/indice-manuali.mjs` controlla i testi, `strumenti/pdf-manuali.py` rigenera i PDF.
+
+## Manuali e schede da stampare
+In `docs/` ci sono i mini manuali di ogni classe e le schede degli sport (`sport-individuali.pdf`, `sport-squadra.pdf`). Dopo una modifica ai testi si rifanno con `python3 strumenti/pdf-manuali.py` e `python3 strumenti/pdf-sport.py`, con il sito acceso in locale (`python3 -m http.server 8766`).

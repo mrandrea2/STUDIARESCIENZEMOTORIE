@@ -26,8 +26,8 @@ main p { text-wrap: pretty; }
 .gt { background: none; color: inherit; -webkit-text-fill-color: currentColor; animation: none; }
 .kicker { text-transform: none; letter-spacing: 0; font-size: .95rem; font-weight: 700; }
 .kicker::before { display: none; }
-.lab-tag, .fb-tx small, .apf-tag, .daily .badge, .orl h4, .daily-mini .daily .badge { text-transform: none; letter-spacing: 0; font-size: .9rem; }
-.lab-tag, .smart .tf span b, .orl h4, .tips summary::after, .tips li b::before { color: var(--kt); }
+.lab-tag, .fb-tx small, .apf-tag, .daily .badge, .orl h3, .daily-mini .daily .badge { text-transform: none; letter-spacing: 0; font-size: .9rem; }
+.lab-tag, .smart .tf span b, .orl h3, .tips summary::after, .tips li b::before { color: var(--kt); }
 .lab-tag > svg, .inst h3 svg, .orl-card > svg { stroke: var(--kt); }
 .card, .lab-card { background: var(--card); }
 .btn { box-shadow: none; }
@@ -479,3 +479,6 @@ html.dsa .mn-sheet { letter-spacing: .02em; }
 .sstack .bar span.vc, .sstack .bar span.dk { color: #14213F; }
 .m3d-cr a { color: #fff; } .lab-safe { color: #FFE6D6 !important; }
 .vh { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* telefoni stretti: il nome del sito non deve toccare i pulsanti */
+@media (max-width: 379px) { .brand .lg { height: 30px; } .brand b { font-size: .84rem; } .brand { gap: 7px; } }
+@media (max-width: 349px) { .brand span { display: none; } .lez-mode .mode { padding-inline: 5px; font-size: .82rem; gap: 5px; } .lez-mode .mode svg { width: 15px; height: 15px; } .col, .stiles { grid-template-columns: minmax(0, 1fr); } }

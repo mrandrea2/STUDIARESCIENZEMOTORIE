@@ -84,11 +84,13 @@ window.PRA = (function () {
     ["circuiti", "Circuiti con il timer", `${P.circuiti.length} pronti, oppure lo crei tu: scegli zona, tempo e livello.`, FIG(by(E, "squat").g)],
     ["test", "Test fisici", `${P.test.length} prove con protocollo, calcolo e registro dei risultati.`, FIG(by(E, "skip").g.slice(0, 1).concat(by(E, "squatjump").g[1]))],
     ["esercizi", "Esercizi", `${E.length} esercizi disegnati, con la versione più facile e quella più difficile.`, FIG(by(E, "rotazione").g)],
-    ["esercitazioni", "Esercitazioni", `${P.lab.length} esperimenti in palestra: ipotesi, dati, grafico, conclusioni.`, FIG([by(E, "unpiede").g[0], by(E, "stella").g[1]])]
+    ["esercitazioni", "Esercitazioni", `${P.lab.length} esperimenti in palestra: ipotesi, dati, grafico, conclusioni.`, FIG([by(E, "unpiede").g[0], by(E, "stella").g[1]])],
+    ["torneo", "Torneo e segnapunti", "Calendario, arbitri, classifica e finali. E un segnapunti a tutto schermo.", `<svg class="fg to-ic" viewBox="0 0 150 104" aria-hidden="true"><path class="fg-a" d="M8 12h32v24H8M8 68h32v24H8M40 24h32v56H40M72 52h30"/><circle class="fg-p" cx="120" cy="52" r="14"/></svg>`]
   ];
   const tinta = k => { H.setK(0); H.root.style.setProperty("--k", k); };
-  function pagePratica(app, h, b, c) {
+  function pagePratica(app, h, b, c, d) {
     H = h; tinta("#5B3FE0");
+    if (b === "torneo") { const qui = location.hash; app.innerHTML = `<section class="wrap section"><p class="mn-wait" role="status">Apro i tornei…</p></section>`; return h.carica("assets/torneo.js").then(() => { if (location.hash === qui) TORNEO.pagina(app, h, strumenti(), c, d); }); }
     if (b === "test") return pTest(app, c);
     if (b === "esercizi") return pEsercizi(app, c);
     if (b === "circuiti") return pCircuiti(app, c);
@@ -101,7 +103,7 @@ window.PRA = (function () {
       + (reg.length ? sec("p-reg", "Il mio registro", `<div class="rg-l">${reg.map(([k, v]) => { const t = by(P.test, k, "k"); return t ? `<a href="#/pratica/test/${k}"><b>${esc(t.n)}</b><span>${val(t, v[v.length - 1].v)}</span><small>${data(v[v.length - 1].d)}, ${v.length} ${v.length === 1 ? "prova" : "prove"}</small></a>` : ""; }).join("")}</div>`, "I risultati restano solo su questo dispositivo.") : "")
       + sec("p-esp", "Esperienze legate agli argomenti", `<p class="pr-sub">Ogni argomento ha anche le sue attività pratiche, spiegate passo per passo.</p><div class="pr-bs"><a class="btn ghost" href="#/pratica/esperienze">Vedi le ${esp().reduce((a, x) => a + x.l.length, 0)} esperienze</a> <a class="btn ghost" href="#/fitness">Il mio profilo fisico</a></div>`);
   }
-  const ptabs = k => `<div class="pr-seg pr-seg-s">${[["circuiti", "Circuiti"], ["test", "Test"], ["esercizi", "Esercizi"], ["esercitazioni", "Esercitazioni"]].map(([a, t]) => `<a href="#/pratica/${a}"${a === k ? ' aria-current="page"' : ""}>${t}</a>`).join("")}</div>`;
+  const ptabs = k => `<div class="pr-seg pr-seg-s">${[["circuiti", "Circuiti"], ["test", "Test"], ["esercizi", "Esercizi"], ["esercitazioni", "Esercitazioni"], ["torneo", "Torneo"]].map(([a, t]) => `<a href="#/pratica/${a}"${a === k ? ' aria-current="page"' : ""}>${t}</a>`).join("")}</div>`;
   const BK = ["#/pratica", "Laboratorio pratico"];
 
   /* ---------- Test ---------- */
@@ -169,7 +171,7 @@ window.PRA = (function () {
   /* ---------- Esercizi ---------- */
   function pEsercizi(app, c) {
     app.innerHTML = band({ back: BK, t: "Esercizi", s: "Guarda la figura, leggi l'errore da evitare, scegli la versione giusta per te", cta: ptabs("esercizi") })
-      + `<section class="wrap section pr-sec">${chips(Z)}<div class="ex-grid pr-zone">${E.map(e => `<article class="pr-box ex" id="e-${e.id}" data-z="${e.z}"><div class="ex-f">${FIG(e.g)}</div><h3>${esc(e.n)}</h3><p class="pr-meta">${esc(e.q)}${e.a ? `. Serve: ${esc(e.a)}` : ""}</p><p>${esc(e.c)}</p><p class="err"><b>Evita:</b> ${esc(e.e)}</p><details><summary>Che cosa allena e varianti</summary><p>${esc(e.m)}</p><dl class="fd"><div><dt>Più facile</dt><dd>${esc(e.f)}</dd></div><div><dt>Più difficile</dt><dd>${esc(e.d)}</dd></div></dl></details></article>`).join("")}</div></section>`;
+      + `<section class="wrap section pr-sec"><h2 class="vh">Tutti gli esercizi</h2>${chips(Z)}<div class="ex-grid pr-zone">${E.map(e => `<article class="pr-box ex" id="e-${e.id}" data-z="${e.z}"><div class="ex-f">${FIG(e.g)}</div><h3>${esc(e.n)}</h3><p class="pr-meta">${esc(e.q)}${e.a ? `. Serve: ${esc(e.a)}` : ""}</p><p>${esc(e.c)}</p><p class="err"><b>Evita:</b> ${esc(e.e)}</p><details><summary>Che cosa allena e varianti</summary><p>${esc(e.m)}</p><dl class="fd"><div><dt>Più facile</dt><dd>${esc(e.f)}</dd></div><div><dt>Più difficile</dt><dd>${esc(e.d)}</dd></div></dl></details></article>`).join("")}</div></section>`;
     bindChips(app); if (Z[c]) $(`[data-f="${c}"]`, app).click();
     if (by(E, c)) setTimeout(() => { const e = $("#e-" + c); if (e) e.scrollIntoView({ block: "center" }); }, 60);
   }
@@ -314,6 +316,8 @@ window.PRA = (function () {
   function stampa(app, h, b) {
     H = h; const tt = /^sport-(individuali|squadra)$/.exec(b || ""), qui0 = location.hash;
     if (tt) { app.innerHTML = `<section class="wrap pr-bar noprint"><a class="crumb" href="#/sport/${tt[1]}">${H.I.back}Torna indietro</a><div class="pr-row"><button class="btn" id="prBtn" type="button">${H.I.print} Stampa o salva in PDF</button></div></section><article class="sheet pr-sheet pr-tutti"><p>Preparo tutte le schede…</p></article>`; $("#prBtn").onclick = () => window.print(); H.setK(0); h.carica("assets/sport.js").then(() => SPO.stampaTutti(h, strumenti(), tt[1] === "squadra" ? "s" : "i")).then(c => { const e = $(".pr-tutti"); if (e && location.hash === qui0) { e.innerHTML = c; e.dataset.ready = "1"; } }); return true; }
+    const tr = /^torneo-(\d)$/.exec(b || "");
+    if (tr) { h.carica("assets/torneo.js").then(() => { if (location.hash !== qui0) return; const f = TORNEO.foglio(h, tr[1] - 1); if (!f) { location.hash = "#/pratica/torneo"; return; } app.innerHTML = `<section class="wrap pr-bar noprint"><a class="crumb" href="#/pratica/torneo/${tr[1]}">${H.I.back}Torna al torneo</a><div class="pr-row"><button class="btn" id="prBtn" type="button">${H.I.print} Stampa o salva in PDF</button><p class="note">Appendi il calendario in palestra: chi non gioca trova qui quando arbitra.</p></div></section><article class="sheet pr-sheet" data-ready="1"><header class="sh-h"><p>Scienze motorie e sportive · Torneo · Liceo Galilei Verona</p><h1>${esc(f.t)}</h1></header>${f.c}</article>`; $("#prBtn").onclick = () => window.print(); }); H.setK(0); return true; }
     const [k, ...r] = String(b || "").split("-"), id = r.join("-"), x = k === "uda" ? by(U, id) : k === "sport" ? by(S, id) : k === "lab" ? by(P.lab, id) : null; if (!x) return false;
     const riga = n => Array.from({ length: n }, () => `<p class="pr-riga"></p>`).join(""), testa = (s, t) => `<header class="sh-h"><p>Scienze motorie e sportive · ${s} · Prof. Andrea Bertelli · Liceo Galilei Verona</p><h1>${esc(t)}</h1></header>`, box = (t, c, u) => `<section class="mp-c${u ? " unito" : ""}"><h2>${t}</h2>${c}</section>`, ul = (l, o) => `<${o || "ul"}>${l.map(y => `<li>${esc(y)}</li>`).join("")}</${o || "ul"}>`;
     let c = "", back = "";

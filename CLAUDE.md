@@ -74,16 +74,19 @@ https://studiarescienzemotorie.vercel.app. Claude è autorizzato a fare commit e
 - **UdA** `#/uda[/<classe>|/<id>]` (`data/uda.js`): **due per classe, una per quadrimestre** (id `1a`…`5b`). Insieme devono coprire tutti gli argomenti
   della classe in `CLASSI`: se si sposta un argomento, aggiornare anche `temi` e `piano`. Ritmo: 2 ore di teoria e 1 di pratica a settimana.
   Contengono esempi di organizzazione (piano settimanale, lezione tipo, otto modelli `UDA_MODELLI`, ruoli, rubrica). Stampa `#/stampa/uda-<id>`.
-- **Laboratorio pratico** `#/pratica` (`/test`, `/esercizi`, `/circuiti`, `/esercitazioni/<id>`, `/esperienze`): `data/pratica.js` e `data/esercizi.js`.
+- **Laboratorio pratico** `#/pratica` (`/test`, `/esercizi`, `/circuiti`, `/esercitazioni/<id>`, `/esperienze`, `/torneo`): `data/pratica.js` e `data/esercizi.js`.
   I calcoli dei test sono in `CALC`, le fasce con la fonte in `PRATICA.fasce`. Beep test sempre **in metri**. Stampa `#/stampa/lab-<id>`.
+- **Torneo e segnapunti** `#/pratica/torneo[/<n>|/s-<sport>|/c/<torneo>]` (`assets/torneo.js`, `window.TORNEO`, caricato quando serve; `mem._tor`, al massimo otto tornei): girone unico, gironi e finali,
+  eliminazione diretta, da 3 a 16 squadre e da 1 a 4 campi. `crea()` non fa mai giocare o arbitrare una squadra due volte nello stesso turno; `classifica()`: punti, scontro diretto (solo tra due squadre), differenza, punti segnati.
+  Chiedere **classi o nomi di squadra, mai nomi e cognomi**. Stampa `#/stampa/torneo-<n>`. Gli sport con il torneo pronto sono in `TOR` (`assets/sport.js`).
 - **Sport** `#/sport[/individuali|/squadra]`: 19 individuali in cinque famiglie (`GRUPPI` in `assets/sport.js`) e 8 di squadra, presi dalla
   programmazione di Discipline sportive 2026/27; **mai indicare la classe o l'annualità**. Vedi «Schede degli sport» qui sotto.
 - Dati dello studente solo nel browser: `mem._tst` (test), `mem._esp` (esercitazioni), `mem._uda` (riflessioni, rubrica); sport: `mem._sp` (tappe),
-  `mem._sq` (quiz), `mem._sg` (parole imparate), `mem._so` (osservazione), `mem._lav` (schemi della lavagna).
+  `mem._sq` (quiz), `mem._sg` (parole imparate), `mem._so` (osservazione), `mem._lav` (schemi della lavagna), `mem._tor` (tornei).
 - Menu: in alto 1ª-5ª, Unità, Pratica, Sport, Sfida; in basso sul telefono Home, Classi, Pratica, Sport, Cerca (Sfida e Trofei restano in home).
 
 ## Schede degli sport (ampliate il 25 dicembre 2026)
-- Un file per sport: `data/sport/<id>.js` (circa 19 KB, si carica solo quando serve). `data/sport/elenco.js` è l'indice leggero caricato subito
+- Un file per sport: `data/sport/<id>.js` (circa 19 KB, caricato quando serve). `data/sport/elenco.js` è l'indice leggero caricato subito
   (nome, colore, campo, etichette `tg` per i filtri, profilo `p`): se cambi nome, colore o etichette, aggiorna **tutti e due**.
 - La scheda ha sei parti, `#/sport/<id>/<parte>`: **regole** (idea, numeri `num`, regole `reg`, novità `nov`, segnali `arb`, misure `mis`, `scu` a scuola, `sic`, parole `glo`),
   **tecnica** (gesti `gst`, fondamentali `fond`), **tattica** (ruoli `ruo`, idee `tat`, schemi `sch`), **allenati** (corpo `cor`: `p` profilo 1-5, `e` energia, `m` muscoli, `d` studio [testo, fonte, doi];
@@ -96,7 +99,8 @@ https://studiarescienzemotorie.vercel.app. Claude è autorizzato a fare commit e
 - `et` cambia i titoli «Regole essenziali» e «Che cosa fischi?» dove non c'è un arbitro (krav maga, rieducazione). Regole verificate a dicembre 2026
   (basket FIBA ottobre 2026, badminton 3×15 dal 4 gennaio 2027, pallavolo 2025-2028, judo 2025-2028 con chiarimenti 2026, pallamano luglio 2025, IFAB 2026/27); primati aggiornati a dicembre 2026
   (corse, salti, lanci, nuoto): `nov` e `rec` da ricontrollare ogni anno. A scuola niente placcaggi, leve, strangolamenti, colpi ai compagni o salti mortali;
-  la scheda di rieducazione serve a capire il percorso, non a curarsi da soli. Il profilo 1-5 è una **stima indicativa**, va sempre detto. Stampa `#/stampa/sport-<id>`.
+  la scheda di rieducazione serve a capire il percorso, non a curarsi da soli. Il profilo 1-5 è una **stima indicativa**, va sempre detto. Stampa `#/stampa/sport-<id>`;
+  tutte insieme `#/stampa/sport-individuali` e `#/stampa/sport-squadra`. Dopo una modifica ai testi, con il server locale acceso: `python3 strumenti/pdf-sport.py` (rifà i due PDF in `docs/`).
 
 ## Aspetto (dicembre 2026, «La pista»)
 - `assets/design.css` si carica dopo `style.css` e contiene il disegno attuale: modificare lì. Un colore pieno per classe,
@@ -108,6 +112,8 @@ https://studiarescienzemotorie.vercel.app. Claude è autorizzato a fare commit e
   a schermo solo parole chiave, perché leggere e ascoltare le stesse frasi distrae: `assets/video/evoluzione-sport-1080.mp4` (computer) e `-720.mp4`
   (telefono), parte **solo al tocco** perché i browser bloccano l'audio automatico; tappe, testo e fonti in `FILM` dentro `assets/app.js`. Disegni e musica originali,
   niente immagini d'archivio o marchi. Sorgenti e istruzioni in `strumenti/video/`. `sw.js` non intercetta gli mp4 (serve agli iPhone).
+- **Leggibilità** (controllata con axe a dicembre 2026): contrasto del testo almeno 4,5:1, titoli in ordine h1-h2-h3 (`.vh` = titolo solo per chi usa il lettore di schermo),
+  `aria-label` che contiene le parole visibili, niente che esce dallo schermo nemmeno a 320 px. Ultimo blocco di `design.css`.
 - Lezione: `#/argomento/<id>/lezione/s<n>` apre la slide n; «Indice», titolo della slide dopo, frecce della tastiera.
 - `#/cerca` cerca anche dentro le slide (`slideIndex()`); tasto `/` da computer. In fondo a ogni argomento: precedente e successivo della classe.
 - Laboratorio: salti rapidi in alto e schede richiudibili sul telefono. I suoni si accendono e spengono dal menu «Aa».
@@ -115,6 +121,6 @@ https://studiarescienzemotorie.vercel.app. Claude è autorizzato a fare commit e
 ## Come lavorare
 1. `gh repo clone mrandrea2/STUDIARESCIENZEMOTORIE` (o `git pull` se già clonato).
 2. Prova locale: `python3 -m http.server 8766` e controllo con Playwright (telefono 390 px e computer 1280 px):
-   nessun errore JS, niente che esce dallo schermo.
+   nessun errore JS, niente che esce dallo schermo (nemmeno a 320 e 360 px). In una scheda sport aprire tutte e sei le parti: se manca un dato compare «Non riesco ad aprire».
 3. Controllo veloce dei dati: `node -e 'global.window={};require("./data/topics.js")'`.
 4. `node strumenti/versioni.mjs`, poi commit e push su `main`, con il trailer di attribuzione indicato dalla sessione.

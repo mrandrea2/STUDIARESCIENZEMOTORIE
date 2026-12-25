@@ -1390,7 +1390,7 @@ html.printing .seg-wrap, html.printing .bnav { display: none; }
 .orl-idea { margin: 16px 18px 6px; font-size: 1.08rem; line-height: 1.5; }
 .orl-g { display: grid; gap: 4px 26px; padding: 0 18px 18px; }
 @media (min-width: 900px) { .orl-g { grid-template-columns: 1.1fr 1fr; } }
-.orl h4 { margin: 14px 0 6px; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--k); }
+.orl h3 { margin: 14px 0 6px; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--k); }
 .orl ol, .orl ul { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
 .orl .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .orl .chips a.chip { text-decoration: none; color: #fff; background: color-mix(in srgb, var(--k) 30%, transparent); font-size: .9rem; padding: 7px 12px; }
