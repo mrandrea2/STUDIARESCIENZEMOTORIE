@@ -271,13 +271,13 @@
     "Rispetta orari, natura e proprietà private."
   ],
   sto: [
-    ["1897", "In Norvegia si tiene la prima gara aperta al pubblico, vicino a Bergen."],
+    ["1897", "In Norvegia si tiene la prima gara aperta al pubblico."],
     ["1919", "In Svezia il maggiore Ernst Killander organizza gare per far tornare i giovani all'atletica e alla natura: è considerato il padre dello sport."],
     ["1933", "Nasce la bussola moderna con piastra trasparente, più rapida da usare sulla carta."],
     ["1966", "Primi campionati mondiali in Finlandia."]
   ],
   gen: [
-    ["Simone Niggli-Luder", "Svizzera, 23 titoli mondiali: nessuna ha vinto di più in questo sport."],
+    ["Simone Niggli-Luder", "Svizzera, 23 titoli mondiali: per anni nessuna ne ha vinti di più."],
     ["Thierry Gueorgiou", "Francese, tra i più grandi di sempre. Nel 2009, nella staffetta mondiale, lui e altri due atleti in lotta per una medaglia si fermano a soccorrere uno svedese ferito gravemente da un ramo. Rinunciano al podio."]
   ],
   ada: "Nell'orienteering di precisione persone con e senza disabilità gareggiano insieme, nella stessa classifica. Si resta sui sentieri e bisogna capire quale lanterna, tra diverse vicine, corrisponde esattamente alla carta.",

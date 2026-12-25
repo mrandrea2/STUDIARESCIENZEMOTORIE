@@ -287,7 +287,7 @@
     ]
   },
   inf: [
-    ["Gomito del tennista", "Si infiammano i tendini esterni del gomito: impugnatura troppo stretta, rovescio colpito in ritardo.", "Esercizi lenti per l'avambraccio, impatto davanti al corpo, corde non troppo tese."],
+    ["Gomito del tennista", "I tendini esterni del gomito reggono più colpi di quanti ne sanno sopportare: impugnatura troppo stretta, rovescio in ritardo.", "Esercizi lenti per l'avambraccio, impatto davanti al corpo, corde non troppo tese."],
     ["Spalla", "Il servizio ripete centinaia di volte lo stesso gesto violento.", "Elastici per i rotatori prima di giocare, pochi servizi al massimo all'inizio."],
     ["Caviglia", "Arresti laterali e palline a terra.", "Scarpe con tenuta laterale, palline sempre raccolte, equilibrio su un piede."]
   ],

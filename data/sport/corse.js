@@ -187,7 +187,7 @@
     v: [
       ["Nei 100 vince chi rallenta di meno", "Si accelera per 50-60 metri, poi si raggiunge la velocità massima e dopo gli 80 metri tutti calano. Restare rilassati nel finale vale più di uno sforzo in extremis."],
       ["Nei 400 non bruciarti subito", "La prima metà di gara è quasi sempre più veloce della seconda, di uno o due secondi. Se la differenza è maggiore, sei partito troppo forte."],
-      ["In curva la strada è più lunga", "Correre un giro intero in seconda corsia costa circa 7 metri e mezzo in più. Nel mezzofondo si sta all'interno e ci si sposta solo per superare."],
+      ["In curva la strada è più lunga", "Correre un giro intero in seconda corsia costa circa 7 metri in più. Nel mezzofondo si sta all'interno e ci si sposta solo per superare."],
       ["Nel fondo il ritmo costante paga", "Molti primati nascono da due metà quasi uguali, con la seconda un po' più veloce."],
       ["Mani alternate nella 4×100", "Prima e terza frazione, che corrono in curva, tengono il testimone nella destra. Seconda e quarta nella sinistra. Così nessuno cambia mano."]
     ]
@@ -370,7 +370,7 @@
     ["Nei 100 metri, quando si raggiunge di solito la velocità massima?", ["Nei primi 10 metri, appena usciti dai blocchi", "Più o meno tra i 50 e i 70 metri", "Negli ultimi 5 metri, durante il tuffo", "Mai: la velocità resta sempre uguale"], 1, "Si accelera per 50-60 metri. Poi la velocità si mantiene per poco e cala."],
     ["Un velocista preme sui blocchi 0,080 secondi dopo lo sparo. Che cosa succede?", ["Partenza valida: ha solo avuto riflessi migliori", "Si riparte tutti, senza penalità per nessuno di loro", "Falsa partenza: è partito prima di poter reagire", "Il tempo si corregge aggiungendo un decimo"], 2, "Sotto 0,100 secondi si considera che l'atleta abbia anticipato il segnale."],
     ["Quale sistema fornisce più energia in una gara di 1500 metri?", ["Quello aerobico, con ossigeno", "La fosfocreatina già pronta nei muscoli", "La glicolisi, che produce lattato", "Tutti e tre nella stessa misura"], 0, "Negli studi il sistema aerobico copre oltre l'80% della spesa dei 1500 metri."],
-    ["Perché nel mezzofondo si cerca di stare vicino alla corda?", ["Perché la pista è più morbida all'interno", "Perché il regolamento vieta la seconda corsia", "Perché lì il vento è sempre a favore", "Perché in curva la strada è più corta"], 3, "Ogni giro corso in seconda corsia costa circa 7 metri e mezzo in più."],
+    ["Perché nel mezzofondo si cerca di stare vicino alla corda?", ["Perché la pista è più morbida all'interno", "Perché il regolamento vieta la seconda corsia", "Perché lì il vento è sempre a favore", "Perché in curva la strada è più corta"], 3, "Ogni giro corso in seconda corsia costa circa 7 metri in più."],
     ["Nella 4×100 chi corre in curva porta il testimone di solito", ["nella mano destra, per stare all'interno", "nella mano sinistra, per equilibrare la curva", "in tutte e due, cambiandola a metà frazione", "nella mano più forte, perché non può cadere"], 0, "Con il testimone a destra chi corre in curva sta vicino alla riga interna e lo passa nella sinistra del compagno."],
     ["Quale esercizio protegge di più gli ischiocrurali?", ["Lo stretching fermo per dieci minuti", "La discesa lenta in ginocchio, frenando", "La corsa lenta per almeno un'ora", "I salti ripetuti su una superficie dura"], 1, "Il muscolo impara a frenare mentre si allunga, cioè nel momento in cui di solito si lesiona."]
   ],

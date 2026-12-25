@@ -334,7 +334,7 @@ window.GAMES = window.GAMES || {};
 
   X["dal-gioco-allo-sport"] = {
     quiz: [
-      ["Chi stabilisce le regole ufficiali di uno sport?", ["Gli arbitri di ogni partita", "Le squadre iscritte", "I ministeri dello sport", "Le federazioni sportive"], 3, "Ad esempio la FIPAV per la pallavolo."],
+      ["Chi stabilisce le regole ufficiali di uno sport?", ["Gli arbitri di ogni partita", "Le squadre iscritte", "I ministeri dello sport", "Le federazioni sportive"], 3, "Per la pallavolo le scrive la FIVB, la federazione internazionale; in Italia le applica la FIPAV."],
       ["Qual è un'abilità continua?", ["Un tiro a canestro", "Nuotare", "Un salto in alto", "Un servizio"], 1, "Non ha un inizio e una fine ben definiti."],
       ["La ricezione nella pallavolo è…", ["Chiusa", "Aperta", "Solo continua", "Non è un'abilità"], 1, "Dipende dalla battuta avversaria, sempre diversa."],
       ["Il fair play significa…", ["Rispettare le regole solo se c'è l'arbitro", "Evitare ogni tipo di contatto fisico", "Rispettare regole, avversari e arbitri", "Lasciar vincere gli avversari più deboli"], 2, "È il gioco leale."],

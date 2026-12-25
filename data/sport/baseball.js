@@ -400,7 +400,7 @@
   casi: [
     ["La battuta viene presa al volo mentre il corridore di prima è già partito. Che cosa deve fare?", "Tornare subito in prima: se la palla arriva lì prima di lui, è eliminato anche lui."],
     ["Baseball5: il primo rimbalzo cade prima della linea a 4,5 metri. Valida?", "No, il battitore è eliminato."],
-    ["Ci sono corridori in prima e in seconda. La palla arriva in terza prima del corridore. È fuori?", "Sì: era obbligato a correre, basta toccare la base."]
+    ["Corridori in prima e in seconda, battuta a terra. La palla arriva in terza prima del corridore. È fuori?", "Sì: era obbligato a correre, basta toccare la base."]
   ],
   qz: [
     ["Corridore in prima, battuta a terra. Qual è il corridore obbligato a correre?", ["Nessuno", "Solo il battitore", "Il battitore e quello in prima", "Quello che sceglie la difesa"], 2, "Il battitore deve andare in prima, quindi chi è lì deve liberarla."],
@@ -429,7 +429,7 @@
     ["Le ragazze della All-American League", "Tra il 1943 e il 1954, con molti uomini in guerra, negli Stati Uniti nasce un campionato professionistico femminile. Oltre seicento donne ci giocano."],
     ["Alex Liddi", "Sanremese: nel 2011 è il primo giocatore nato e cresciuto in Italia a scendere in campo nella Major League."]
   ],
-  ada: "Il baseball per ciechi è un'invenzione italiana, nata a Bologna negli anni Novanta: palla con sonagli, basi che suonano, un assistente vedente in difesa. Oggi si gioca anche all'estero.",
+  ada: "Il baseball per ciechi è un'invenzione italiana, nata a Bologna negli anni Novanta: palla con sonagli, segnali sonori alle basi, un assistente vedente in difesa. Oggi si gioca anche all'estero.",
   lega: [
     ["Storia", "Lo sbarco di Anzio e l'arrivo della cultura americana in Italia."],
     ["Inglese", "Modi di dire nati dal baseball: home run, strike out, out of left field."],

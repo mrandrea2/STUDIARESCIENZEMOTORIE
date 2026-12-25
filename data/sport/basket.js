@@ -23,13 +23,13 @@
     ["Pallone", "misura 7 per gli uomini, 6 per le donne"],
     ["Supplementare", "5 minuti"]
   ],
-  nov: "Dal 1° ottobre 2026 il regolamento FIBA non parla più di fallo antisportivo. Al suo posto ci sono il «disruptive foul», il contatto inutile che ferma un'azione promettente, e il «flagrant foul», il contatto violento o pericoloso.",
+  nov: "Dal 1° ottobre 2026 il regolamento FIBA non parla più di fallo antisportivo. Al suo posto ci sono il «disruptive foul», il contatto inutile che ferma un'azione promettente, e il «flagrant foul», il contatto violento o pericoloso. Solo il secondo conta per l'espulsione.",
   reg: [
     ["Palleggio", "Con una mano. Se fermi la palla non puoi ricominciare: è doppio palleggio."],
     ["Passi", "Dopo la presa puoi fare due appoggi. Da fermo puoi girare su un piede perno."],
-    ["Tempi", "24 secondi per tirare, 8 per superare la metà campo, 5 per la rimessa. Non più di 3 in area senza palla."],
+    ["Tempi", "24 secondi per tirare, 8 per superare la metà campo, 5 per la rimessa. In attacco non puoi restare più di 3 secondi nell'area avversaria."],
     ["Falli", "Contatto che crea svantaggio. Al quinto fallo personale si esce."],
-    ["Bonus", "Dal quinto fallo di squadra in un quarto, chi subisce fallo in difesa tira due liberi."],
+    ["Bonus", "Dal quinto fallo di squadra in un quarto, ogni fallo di chi difende dà due tiri liberi."],
     ["3 contro 3", "Un solo canestro, 10 minuti o primi a 21 punti, 12 secondi per tirare. Canestri da 1 e da 2 punti."]
   ],
   arb: [
@@ -378,7 +378,7 @@
   },
   inf: [
     ["Caviglia", "Atterraggio sul piede di un avversario.", "Equilibrio, saltelli su un piede, scarpe allacciate. Lascia spazio a chi tira."],
-    ["Ginocchio", "Arresti e cambi di direzione con il ginocchio che cade in dentro. In una stagione le atlete si rompono il crociato 1,7 volte più degli atleti.", "Impara a fermarti piegando anche e ginocchia. Rinforza glutei e ischiocrurali."],
+    ["Ginocchio", "Arresti e cambi di direzione con il ginocchio che cade in dentro. Contando tutti gli sport, in una stagione le atlete si rompono il crociato 1,7 volte più degli atleti.", "Impara a fermarti piegando anche e ginocchia. Rinforza glutei e ischiocrurali."],
     ["Dita", "Passaggi presi male.", "Mani pronte con le dita larghe, sguardo sulla palla."]
   ],
   ris: [

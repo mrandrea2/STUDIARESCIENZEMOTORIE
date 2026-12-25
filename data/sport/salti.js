@@ -11,7 +11,7 @@
   num: [
     ["20 cm", "la larghezza dell'asse di battuta"],
     ["3", "errori di fila e nell'alto sei eliminato"],
-    ["3 + 3", "salti nel lungo: gli ultimi tre solo per i migliori otto"],
+    ["3 + 3", "salti nel lungo: gli ultimi tre, di solito, solo per i migliori otto"],
     ["4", "le specialità: lungo, triplo, alto, asta"]
   ],
   mis: [

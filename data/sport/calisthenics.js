@@ -190,7 +190,7 @@
     ],
     d: [
       "In un piegamento a terra le braccia reggono circa due terzi del peso del corpo. Con le mani su un rialzo la quota scende, con i piedi rialzati sale.",
-      "Misure con pedane di forza, Journal of Strength and Conditioning Research",
+      "Ebben e altri, Journal of Strength and Conditioning Research, 2011",
       "10.1519/JSC.0b013e31820c8587"
     ]
   },
@@ -363,5 +363,5 @@
     ["Storia", "Donne ed educazione fisica nell'Ottocento: quali esercizi erano permessi e perché?"]
   ],
   temi: ["sistema-muscolare", "teoria-dellallenamento", "le-capacita-condizionali"],
-  fonti: ["World Street Workout and Calisthenics Federation, regolamenti di gara", "International Streetlifting Federation, regolamento"]
+  fonti: ["World Street Workout and Calisthenics Federation, regolamenti di gara", "International Streetlifting Federation, regolamento", "Ebben e altri, Journal of Strength and Conditioning Research (2011)"]
 };

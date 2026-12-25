@@ -11,7 +11,7 @@
   num: [
     ["2", "le specialità: taolu (forme) e sanda (combattimento)"],
     ["14 × 8 m", "il tappeto delle forme individuali"],
-    ["1 minuto e 10", "la durata minima di una forma di changquan"],
+    ["più di 1 minuto", "la durata di una forma di changquan"],
     ["3-4 minuti", "la durata di una forma di taijiquan"]
   ],
   mis: [

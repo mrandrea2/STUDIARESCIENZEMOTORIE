@@ -23,9 +23,9 @@
     ["Rigore a 11", "a 11 m dalla porta"],
     ["Squadra a 5", "cinque in campo, cambi illimitati"]
   ],
-  nov: "Nel calcio a 11 il portiere che tiene la palla con le mani per più di 8 secondi concede un calcio d'angolo. Dal 2026/27, se una rimessa laterale o un rinvio vengono ritardati, l'arbitro conta 5 secondi: poi la palla passa agli avversari.",
+  nov: "Nel calcio a 11 il portiere che tiene la palla con le mani per più di 8 secondi concede un calcio d'angolo. Dal 2026/27, se una rimessa laterale o un rinvio vengono ritardati, l'arbitro conta 5 secondi: poi la rimessa passa agli avversari e il rinvio diventa calcio d'angolo.",
   reg: [
-    ["Fuorigioco", "Nel calcio a 5 non esiste. Nel calcio a 11 sei in fuorigioco se, al momento del passaggio, sei più vicino alla porta avversaria della palla e del penultimo avversario."],
+    ["Fuorigioco", "Nel calcio a 5 non esiste. Nel calcio a 11 sei in fuorigioco se, al momento del passaggio, sei nella metà campo avversaria e più vicino alla porta della palla e del penultimo avversario."],
     ["Rimessa laterale", "Nel calcio a 5 con i piedi, palla ferma sulla linea. Nel calcio a 11 con le mani."],
     ["Cambi", "Nel calcio a 5 sono liberi e volanti: esci dalla tua zona e il compagno entra."],
     ["Falli cumulativi", "Nel calcio a 5 si contano. Dal sesto in un tempo si tira da 10 metri senza barriera."],
@@ -437,7 +437,7 @@
   ],
   gen: [
     ["Marta Vieira da Silva", "Brasiliana, sei volte miglior giocatrice del mondo. Ha segnato 17 gol ai Mondiali: nessun'altra ne ha fatti tanti."],
-    ["Sara Gama", "Triestina, capitana della nazionale. Si batte per il professionismo delle calciatrici: in Italia arriva nel luglio 2022."],
+    ["Sara Gama", "Triestina, per anni capitana della nazionale. Si è battuta per il professionismo delle calciatrici, arrivato in Italia nel luglio 2022."],
     ["Bruno Neri", "Mediano della Fiorentina. Nel 1931, all'inaugurazione dello stadio, è l'unico della squadra a non fare il saluto fascista. Muore da partigiano nel 1944."]
   ],
   ada: "Nel calcio a 5 per ciechi il pallone suona e il portiere, che vede, guida la difesa con la voce. Chi va verso la palla deve dire «voy». Esistono anche il calcio per amputati, con le stampelle, e quello in carrozzina elettrica.",

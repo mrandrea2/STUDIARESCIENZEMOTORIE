@@ -298,7 +298,6 @@
   temi: ["la-salute-dinamica", "apparato-cardio-circolatorio", "teoria-dellallenamento"],
   fonti: [
     "FIDAL, Regolamento delle competizioni di nordic walking (2023)",
-    "Church e altri, Research Quarterly for Exercise and Sport (2002)",
     "Church e altri, Research Quarterly for Exercise and Sport (2002)"
   ]
 };

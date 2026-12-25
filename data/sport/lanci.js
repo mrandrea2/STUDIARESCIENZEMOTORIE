@@ -30,7 +30,7 @@
     ["Fermapiede", "Nel peso puoi toccare il lato interno del fermapiede, mai la parte superiore."],
     ["Peso", "Si spinge con una mano sola, dalla spalla. La mano non scende e non va dietro la linea delle spalle."],
     ["Giavellotto", "Si impugna sulla corda, si lancia sopra la spalla e deve toccare terra prima con la punta."],
-    ["Prove", "Tre lanci per tutti, poi altri tre per i primi otto."]
+    ["Prove", "Tre lanci per tutti, poi di solito altri tre per i primi otto."]
   ],
   arb: [
     { n: "Lancio valido", d: "Bandiera bianca: si misura.", b: { g: [-84, -90], h: "f", k: "#fff" } },

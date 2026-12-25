@@ -360,8 +360,8 @@
   sto: [
     ["VI secolo a.C.", "Si racconta che Milone di Crotone portasse un vitello sulle spalle ogni giorno, finché diventò un toro: è la prima immagine del carico progressivo."],
     ["1896", "Il sollevamento pesi è nel programma della prima Olimpiade moderna."],
-    ["2000", "A Sydney gareggiano per la prima volta le donne."],
-    ["1984 e oggi", "Il powerlifting per atleti con disabilità è alle Paralimpiadi: si gareggia solo nella panca."]
+    ["Dal 1984", "Il powerlifting per atleti con disabilità è alle Paralimpiadi: oggi si gareggia solo nella panca."],
+    ["2000", "A Sydney gareggiano per la prima volta le donne."]
   ],
   gen: [
     ["Naim Süleymanoğlu", "Alto un metro e quarantasette, solleva più di tre volte il suo peso. Membro della minoranza turca in Bulgaria, è costretto a cambiare nome. Fugge in Turchia nel 1986 e vince tre ori olimpici."],
