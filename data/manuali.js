@@ -65,10 +65,16 @@ window.MANUALI = {
    "Come entra l'aria",
    "Quanta aria: volumi e capacità",
    "Lo scambio dei gas",
+   "Chi comanda il respiro",
    "Il respiro sotto sforzo",
+   "Che cosa cambia con l'allenamento",
    "Fumo, svapo, asma"
   ],
-  "w": 1359
+  "w": 3368,
+  "v": 2,
+  "f": [
+   "apparato-respiratorio"
+  ]
  },
  "dal-gioco-allo-sport":{"q": "Che cosa deve succedere perché un gioco diventi uno sport?",
   "c": [
@@ -94,12 +100,19 @@ window.MANUALI = {
  "i-metabolismi-energetici":{"q": "Perché non puoi correre una maratona alla velocità dei 100 metri?",
   "c": [
    "L'ATP, l'unica moneta accettata",
-   "Il motore da scatto: fosfocreatina",
+   "Tre serbatoi",
+   "Il motore dello scatto: fosfocreatina",
    "Il motore da 400 metri: glicolisi",
    "Il motore da lunga distanza: aerobico",
-   "Non un interruttore, ma un mixer"
+   "Il carburante e il muro",
+   "Non un interruttore, ma un mixer",
+   "Dopo lo sforzo e in allenamento"
   ],
-  "w": 1226
+  "w": 3013,
+  "v": 2,
+  "f": [
+   "i-metabolismi-energetici"
+  ]
  },
  "il-primo-soccorso":{"q": "Durante la partita un compagno si accascia senza che nessuno lo abbia toccato. Che cosa fai nei primi tre minuti?",
   "c": [
