@@ -1,93 +1,102 @@
-/* LEZIONE UNICA — Dal gioco allo sport
-   Lezione costruita da ricerche online: vedi l'ultima slide per le fonti. */
+/* Dal gioco allo sport. Fonti: materiali del prof. Bertelli e opere citate nell'ultima slide. */
 window.LEZIONI = window.LEZIONI || {};
 LEZIONI["dal-gioco-allo-sport"] = {
+  v: 2,
   titolo: "Dal gioco allo sport",
-  sottotitolo: "Perché giochiamo, come nascono le regole e come un gioco diventa uno sport",
+  sottotitolo: "Due zaini per terra e un pallone. Che cosa manca perché diventi uno stadio?",
   slides: [
-    { t: "cover", kicker: "Scienze motorie · Liceo sportivo", title: "Dal gioco allo sport", sub: "Perché giochiamo, come nascono le regole e come un gioco diventa uno sport" },
+    { t: "cover", fig: "gs-cover", alt: "A sinistra una porta fatta con due zaini, a destra una porta vera con il portiere" },
 
-    { t: "cards", kicker: "Per cominciare", title: "Gioco o sport?", cards: [
-      { n: "1", h: "Calcio al parco", p: "Porte fatte con gli zaini, squadre a caso, nessun arbitro." },
-      { n: "2", h: "Partita di campionato", p: "Campo regolamentare, arbitro, classifica, tesseramento." },
-      { n: "3", h: "Che cosa cambia?", p: "Il pallone è lo stesso. Cambiano regole, scopo e organizzazione.", dark: true }
-    ] },
+    { t: "apri", h: "Che cosa deve succedere perché un gioco diventi uno sport?", p: ["Il pallone è lo stesso, il gesto è lo stesso, a volte sono gli stessi anche i giocatori.", "Eppure tra la partita nel parcheggio e la finale di Champions c'è un abisso. Quali tre cose sono cambiate? Scrivile."],
+      sp: "La risposta «i soldi» è comoda, ma arriva tardi: per decenni lo sport è stato praticato da dilettanti. E i professionisti senza un campionato non esisterebbero. Qualcosa è cambiato prima. Per trovarlo costruiremo un gioco da zero, vedremo topi che si nascondono e scopriremo perché lo sport moderno è nato in Inghilterra e non altrove." },
 
-    { t: "points", kicker: "Che cos'è il gioco", title: "Un'attività libera, con le sue regole", items: [
-      ["Libero:", "si gioca per scelta; se è obbligato, smette di essere gioco."],
-      ["Separato:", "ha uno spazio e un tempo propri (il campo, la partita)."],
-      ["Incerto:", "non si sa come andrà a finire: è il bello del gioco."],
-      ["Regolato:", "le regole valgono solo dentro il gioco e tutti le accettano."],
-      ["Fine a sé stesso:", "non produce nulla: si gioca per il piacere di giocare."]
-    ], note: "Sono le caratteristiche indicate da Johan Huizinga («Homo ludens», 1938) e Roger Caillois («I giochi e gli uomini», 1958)." },
+    { t: "prova", min: 8, h: "Inventa un gioco in cinque minuti", l: ["Gruppi di quattro. Avete tre oggetti: una palla, due cinesini, una linea del campo.", "Inventate un gioco con **tre regole** e un modo per vincere. Giocateci per un minuto.", "Scrivete le regole su un foglio, senza disegni.", "Scambiate il foglio con un altro gruppo: deve giocare al vostro gioco **senza farvi domande**."],
+      os: ["Quasi sempre l'altro gruppo gioca a un gioco diverso dal vostro.", "Avete dimenticato di scrivere cose che vi sembravano ovvie: quando si ricomincia, che cosa succede se la palla esce.", "È lo stesso problema che ebbero i ragazzi inglesi nell'Ottocento."],
+      sp: "Quando giocano sempre le stesse persone le regole possono restare nella testa. Appena arriva qualcuno da fuori bisogna scriverle, e scriverle bene è difficile. In quel momento il vostro gioco ha fatto il primo passo verso lo sport. Conservate il foglio: a fine lezione proverete a migliorarlo." },
 
-    { t: "points", kicker: "I tipi di gioco", title: "Le quattro categorie di Caillois", bg: "blue", fig: { svg: "caillois", cap: "Agon, alea, mimicry, ilinx" }, items: [
-      ["Agon:", "la competizione, vince il più bravo. Es. corsa, scacchi, quasi tutti gli sport."],
-      ["Alea:", "la fortuna, vince il caso. Es. dadi, lotterie."],
-      ["Mimicry:", "l'imitazione, fare finta di essere altro. Es. recitare, travestirsi."],
-      ["Ilinx:", "la vertigine, perdere l'equilibrio per gioco. Es. altalena, giostre, sci estremo."]
-    ] },
+    { h: "Giocano anche i topi", fig: "gs-topi", g: 1, src: "A. Reinhold e altri, Science, 2019",
+      l: [["Nessun premio in cibo:", "solo solletico e coccole quando venivano trovati."], ["Hanno imparato", "a nascondersi **e** a cercare, scambiandosi i ruoli."], ["Quando si nascondevano", "stavano anche zitti."]],
+      sp: "Un gruppo di ricercatori di Berlino ha giocato a nascondino con dei ratti. Quando toccava a loro nascondersi preferivano la scatola opaca, quando cercavano no: avevano capito il ruolo. Lo storico olandese **Johan Huizinga** lo aveva intuito nel 1938, nel libro *Homo ludens*: il gioco è più antico della cultura, perché gli animali non hanno aspettato gli uomini per imparare a giocare." },
 
-    { t: "split", kicker: "Due modi di giocare", title: "Paidia e ludus", arrow: true, left: { h: "Paidia", items: ["Gioco spontaneo e libero", "Improvvisazione e fantasia", "Es. rincorrersi in cortile"] }, right: { h: "Ludus", items: ["Gioco organizzato", "Regole precise, impegno, tecnica", "Es. una gara ufficiale"] }, note: "Secondo Caillois ogni gioco sta su una linea tra questi due poli. Lo sport è il gioco più vicino al ludus." },
+    { t: "tab", h: "Che cosa rende gioco un gioco", th: ["Un gioco è…", "Vuol dire che…", "Se manca…"], r: [["Libero", "partecipi perché vuoi", "diventa un compito"], ["Separato", "ha un suo spazio e un suo tempo", "si confonde con la vita vera"], ["Incerto", "non si sa come finirà", "annoia"], ["Regolato", "le regole valgono solo lì dentro", "diventa caos"], ["Improduttivo", "non serve a produrre beni", "diventa lavoro"], ["Fittizio", "tutti sanno che è una realtà a parte", "qualcuno si fa male davvero"]],
+      sp: "Sono le sei caratteristiche indicate nel 1958 dal sociologo francese **Roger Caillois**, che partiva da Huizinga e lo precisava. La colonna di destra è il modo migliore per ricordarle: togline una alla volta e guarda che cosa succede. Prova con un professionista di Serie A: ha un contratto e muove milioni. Secondo Caillois sta ancora giocando?" },
 
-    { t: "key", kicker: "L'idea chiave", title: "Lo sport è un gioco che si è dato delle regole ufficiali", lead: "Lo sport nasce dal gioco quando le regole vengono scritte, uguali per tutti, e qualcuno le fa rispettare.", defs: [["Regolamento", "regole scritte e valide ovunque"], ["Istituzione", "federazioni, arbitri, campionati"]] },
+    { t: "graf", h: "Il bello è non sapere come finisce", fig: "gs-sorprese", g: 1, cap: "Quante volte vince la squadra con la classifica peggiore", src: "E. Ben-Naim e altri, 2006: oltre 300.000 partite di campionato",
+      l: [["Se vincesse sempre il più forte,", "sarebbe zero. Se contasse solo il caso, 50."], ["Nel calcio", "si segna poco: un episodio basta."], ["Nel basket", "si segna tanto: alla lunga il più forte esce."]],
+      sp: "Tre fisici hanno misurato la caratteristica dell'**incertezza** in un secolo di campionati inglesi e americani. Il calcio è risultato lo sport più imprevedibile, e forse è uno dei motivi per cui è il più seguito al mondo. Prova a ragionare: che cosa succederebbe al 45 per cento se le porte fossero larghe il doppio? Cambiando una regola si cambia la dose di fortuna." },
 
-    { t: "points", kicker: "Il percorso", title: "Dal cortile al campionato", fig: { svg: "giocosport", cap: "Ogni gradino aggiunge regole e organizzazione" }, items: [
-      ["Gioco libero:", "regole inventate e cambiate mentre si gioca."],
-      ["Gioco con regole:", "le regole si decidono prima e valgono per tutti i giocatori."],
-      ["Gioco-sport:", "regole semplificate di uno sport, adatte all'età (minivolley, minibasket)."],
-      ["Sport:", "regolamento ufficiale, arbitro, federazione, classifiche."]
-    ] },
+    { t: "quiz", h: "Una partita tra amici è sul 15 a 0 dopo dieci minuti e tutti si annoiano. Quale caratteristica si è persa?",
+      o: ["La libertà, perché nessuno può più andarsene", "L'incertezza, perché si sa già come finirà", "La separazione, perché il campo è troppo piccolo", "La regola, perché qualcuno sta sicuramente barando"], ok: 1,
+      pq: "Senza **incertezza** il gioco perde senso, anche per chi vince. Per questo al parco si rifanno le squadre, e nei campionati si inventano serie, sorteggi e scelte dei giocatori più equilibrate.",
+      sp: "Anche i bambini lo sanno senza averlo studiato: quando uno è troppo più forte gli si dà uno svantaggio, o gli si affianca il più piccolo. Nel golf e nell'ippica esiste addirittura una regola scritta, l'*handicap*, che serve a rendere di nuovo incerto il risultato tra persone di livello diverso." },
 
-    { t: "cards", kicker: "Le caratteristiche dello sport", title: "Che cosa rende sport uno sport", bg: "blue", grid: 2, cards: [
-      { h: "Movimento", p: "Impegno fisico e abilità motorie." },
-      { h: "Competizione", p: "Confronto con gli altri, con sé stessi o con il cronometro." },
-      { h: "Regole codificate", p: "Scritte e uguali in tutto il mondo." },
-      { h: "Organizzazione", p: "Federazioni, società, arbitri e calendari di gara.", dark: true }
-    ] },
+    { h: "Quattro motivi per giocare", fig: "gs-caillois", g: 1, cap: "Le categorie di Roger Caillois",
+      l: [["Agon:", "vince il più bravo."], ["Alea:", "decide il caso."], ["Mimicry:", "faccio finta di essere un altro."], ["Ilinx:", "cerco il brivido."]],
+      sp: "Le parole sono greche, latine e inglesi, e all'interrogazione vanno sapute così. Quasi tutti i giochi reali sono una miscela: la briscola unisce *alea* e *agon*, il parkour *ilinx* e *agon*. In uno stadio trovi tutte e quattro: l'agon in campo, l'alea del palo colpito, la mimicry di chi indossa la maglia del campione e l'ilinx della curva che salta." },
 
-    { t: "steps", kicker: "Un po' di storia", title: "Dai giochi antichi allo sport moderno", steps: [
-      { h: "Antica Grecia", p: "I Giochi di Olimpia, dal 776 a.C.: corsa, lotta, pentathlon." },
-      { h: "Medioevo", p: "Tornei, palio, calcio fiorentino: giochi legati alle feste." },
-      { h: "Inghilterra, '800", p: "Nelle scuole nascono i regolamenti di calcio, rugby, tennis." },
-      { h: "1896", p: "Pierre de Coubertin fa rinascere i Giochi Olimpici ad Atene." }
-    ], lastDark: true },
+    { h: "Una linea tra due estremi", fig: "gs-ludus", g: 1, cap: "Dove metteresti il gioco che avete inventato?",
+      l: [["Paidia:", "gioco spontaneo, chiassoso, che si inventa facendolo."], ["Ludus:", "gioco con regole, impegno, difficoltà."], ["Lo sport", "è il gioco più vicino al ludus."]],
+      sp: "È la seconda scala di Caillois, e si incrocia con le quattro categorie. Non c'è un estremo migliore: chi conosce solo la paidia non impara a perfezionarsi, chi conosce solo il ludus a volte smette di divertirsi. Molti ragazzi lasciano lo sport durante l'adolescenza, e uno dei motivi che raccontano più spesso è che non si divertono più. Un buon allenatore si muove avanti e indietro lungo la linea." },
 
-    { t: "table", kicker: "Classificare gli sport", title: "Come si possono raggruppare", head: ["Criterio", "Gruppo", "Esempi"], rows: [
-      ["Numero di atleti", "Individuali / di squadra", "Atletica, tennis / calcio, pallavolo"],
-      ["Contatto", "Con o senza contatto", "Rugby, judo / pallavolo, tennis"],
-      ["Tipo di gesto", "Ciclici / aciclici", "Corsa, nuoto / salti, lanci"],
-      ["Ambiente", "Abilità chiuse / aperte", "Ginnastica, tuffi / basket, scherma"]
-    ], note: "Abilità chiuse: ambiente stabile, gesto sempre uguale. Abilità aperte: devi adattarti di continuo all'avversario e alla palla." },
+    { h: "Dal cortile al campionato", fig: "gs-scala", g: 1,
+      l: [["Gioco libero:", "le regole cambiano mentre si gioca."], ["Gioco con regole:", "si fissano prima di iniziare."], ["Gioco-sport:", "minivolley, minibasket."], ["Sport:", "regolamento, arbitro, federazione."]],
+      sp: "Ogni gradino aggiunge regole e organizzazione, e allarga il numero di persone che possono sfidarsi: prima gli amici, poi la classe, poi il quartiere, poi il mondo. Il **gioco-sport** è un gradino spesso sottovalutato: campi più piccoli, palloni più leggeri e meno giocatori fanno toccare molte più volte la palla a ognuno. È per questo che i bambini imparano prima." },
 
-    { t: "split", kicker: "Regole e valori", title: "Le regole servono a giocare", left: { h: "Regole scritte", items: ["Rendono la gara uguale per tutti", "Proteggono la salute degli atleti", "Le fa rispettare l'arbitro"] }, right: { h: "Fair play", items: ["Il rispetto oltre il regolamento", "Rispetto di avversari, arbitro e compagni", "Vincere bene, perdere bene"] }, note: "Senza regole condivise non c'è gioco: se uno bara, il gioco finisce per tutti." },
+    { t: "graf", h: "Quanto ci mette un gioco a diventare olimpico", fig: "gs-olimpici", g: 1, cap: "In blu gli sport nati nelle palestre, in rosso quelli nati in strada o all'aperto",
+      l: [["Il breaking", "nasce alle feste del Bronx, nel 1973."], ["L'arrampicata sportiva", "ha avuto la prima gara a Bardonecchia, in Piemonte, nel 1985."], ["Per lo skateboard", "ci sono voluti più di sessant'anni."]],
+      sp: "Il percorso si ripete sempre uguale. Qualcuno inventa un modo di divertirsi; gli altri lo imitano; nascono le prime sfide, poi giudici e punteggi, infine una federazione mondiale, che il Comitato Olimpico pretende. Ogni volta c'è chi protesta: «così perde la sua anima». Tu che cosa ne pensi? Quale gioco di oggi vedremo alle Olimpiadi tra trent'anni?" },
 
-    { t: "cards", kicker: "Ruoli in campo", title: "Nel gioco di squadra ognuno ha un compito", grid: 2, line: true, cards: [
-      { h: "Giocatore", p: "Rispetta compiti e schemi, collabora con i compagni." },
-      { h: "Capitano", p: "Fa da ponte tra squadra, arbitro e allenatore." },
-      { h: "Arbitro", p: "Applica il regolamento in modo imparziale." },
-      { h: "Allenatore", p: "Prepara la squadra e decide la tattica." }
-    ] },
+    { t: "passi", h: "Una storia di duemilaottocento anni", v: [["776 a.C.", "A Olimpia le gare sono un rito religioso in onore di Zeus."], ["Medioevo", "Tornei, palio, calcio fiorentino: giochi legati alle feste, diversi in ogni città."], ["Ottocento", "Nelle scuole inglesi si scrivono i regolamenti."], ["1896", "Pierre de Coubertin fa rinascere i Giochi olimpici ad Atene."]],
+      sp: "A Olimpia si correva, si lottava, si lanciava, ma non c'erano primati: nessuno misurava per confrontarsi con chi aveva gareggiato altrove. Le gare durarono quasi dodici secoli. Il **record** è un'idea moderna, che ha bisogno di cronometri, piste uguali e regole uguali. È forse la differenza più profonda tra lo sport antico e il nostro." },
 
-    { t: "cards", kicker: "Perché fare sport", title: "Molto più che vincere", bg: "blue", cards: [
-      { h: "Salute", p: "Muoversi ogni giorno protegge cuore, ossa, peso e umore." },
-      { h: "Relazioni", p: "Collaborare, rispettare, gestire vittorie e sconfitte." },
-      { h: "Crescita", p: "Disciplina, costanza e fiducia in sé stessi.", dark: true }
-    ] },
+    { h: "Trent'anni che hanno cambiato tutto", fig: "gs-nascite", g: 1, cap: "Quando sono nati i regolamenti",
+      l: [["Il problema:", "ogni scuola inglese giocava a modo suo."], ["Il treno", "permetteva di sfidare scuole lontane."], ["1863:", "si decide che con le mani non si gioca. Chi non è d'accordo farà nascere il rugby."]],
+      sp: "Se vuoi sfidare qualcuno che abita a cento chilometri, prima devi accordarti sulle regole: è il problema che avete avuto con il foglio. Basket e pallavolo invece nascono a tavolino, negli Stati Uniti: James Naismith cercava un gioco da palestra per l'inverno, William Morgan uno meno faticoso del basket. Due sport oggi mondiali inventati da due insegnanti di educazione fisica." },
 
-    { t: "end", kicker: "In sintesi", title: "Le cinque cose da ricordare", items: [
-      "Il gioco è libero, separato, incerto, regolato e fine a sé stesso.",
-      "Caillois distingue quattro tipi di gioco: agon, alea, mimicry e ilinx.",
-      "Lo sport nasce quando un gioco si dà regole ufficiali e un'organizzazione.",
-      "Gli sport si classificano per numero di atleti, contatto, gesto e ambiente.",
-      "Le regole rendono possibile il gioco; il fair play gli dà valore."
-    ] },
+    { t: "graf", h: "Uno sport per tutti? Non subito", fig: "gs-donne", g: 1, cap: "Le atlete ai Giochi estivi", src: "Comitato Olimpico Internazionale",
+      l: [["1896:", "nessuna. De Coubertin era contrario."], ["1900:", "22 su 997, soprattutto nel tennis e nel golf."], ["2024:", "per la prima volta stessi posti per uomini e donne."]],
+      sp: "Per ottant'anni la linea resta quasi piatta. Dal 1984 sale in fretta: è l'anno della prima maratona olimpica femminile. Prima si sosteneva che una distanza così lunga fosse pericolosa per le donne, senza alcuna prova. Le regole dello sport non cadono dal cielo: le scrivono delle persone, e dicono molto della società in cui nascono." },
 
-    { t: "fonti", kicker: "Fonti", title: "Per approfondire", items: [
-      "J. Huizinga, Homo ludens, 1938 (ed. it. Einaudi).",
-      "R. Caillois, I giochi e gli uomini. La maschera e la vertigine, 1958 (ed. it. Bompiani).",
-      "metropolisweb.it, «Come funziona la classificazione dei giochi secondo Caillois», 2022.",
-      "Comitato Olimpico Internazionale, olympics.com: storia dei Giochi antichi e moderni."
-    ] }
+    { t: "graf", h: "Una regola può salvare uno sport", fig: "gs-24", g: 1, cap: "Il campionato americano di basket prima e dopo la regola dei 24 secondi",
+      l: [["Il problema:", "chi era in vantaggio teneva la palla per minuti."], ["L'idea:", "24 secondi per tirare."], ["Il risultato:", "17 per cento di punti in più in una sola stagione."]],
+      sp: "Nel 1950 una partita finì 19 a 18, e il pubblico se ne andava. Danny Biasone, proprietario di una squadra, fece un conto: nelle partite divertenti si tirava circa 120 volte in 2880 secondi, cioè un tiro ogni 24. Le regole non servono solo a vietare: servono a rendere il gioco bello, veloce e sicuro. Quale regola cambieresti nel tuo sport?" },
+
+    { t: "tab", h: "Come si classificano gli sport", th: ["Criterio", "Si distinguono in", "Esempi"], r: [["Numero di atleti", "individuali, di squadra", "atletica, tennis; calcio, pallavolo"], ["Contatto", "con contatto, senza contatto", "rugby, judo; pallavolo, nuoto"], ["Struttura del gesto", "ciclici, aciclici", "corsa, nuoto; salti, lanci"], ["Ambiente", "abilità chiuse, abilità aperte", "tuffi, ginnastica; basket, scherma"], ["Risultato", "misurato, giudicato, a punti", "salto in alto; tuffi; tennis"]],
+      sp: "Classificare non è un esercizio di memoria: serve a capire come ci si allena. Un gesto **ciclico** si ripete sempre uguale, un gesto **aciclico** ha un inizio e una fine. L'ultima riga spiega molte discussioni: in uno sport misurato decide il metro, in uno giudicato decidono delle persone. Non è un difetto, ma richiede giudici preparati e criteri scritti." },
+
+    { h: "Abilità chiuse, abilità aperte", fig: "gs-aperte", g: 1, cap: "Non due scatole, ma una linea continua",
+      l: [["Chiuse:", "si allenano **ripetendo** con precisione."], ["Aperte:", "si allenano **variando** le situazioni."], ["Nello stesso sport", "convivono: il servizio è quasi chiuso, la ricezione è aperta."]],
+      sp: "Uno studio ha confrontato tennisti, nuotatori e persone sedentarie in un compito al computer: premere un tasto, ma bloccarsi se compariva un segnale di stop. I tennisti si fermavano prima di tutti; tra nuotatori e sedentari nessuna differenza. Non dimostra che il tennis renda più svegli, ma suggerisce che gli sport aperti allenino anche la capacità di cambiare idea all'ultimo istante." },
+
+    { t: "tab", h: "Ogni sport pone un problema diverso", th: ["Sport", "La domanda a cui rispondere"], r: [["1500 metri", "Come distribuisco le forze? Due ritmi diversi possono dare lo stesso tempo"], ["Nuoto", "Più bracciate o bracciate più lunghe? Velocità = frequenza × metri per ciclo"], ["Tennis", "Dove rispondo? In uno scambio di circa 8 secondi freno, riparto e decido"], ["Pallavolo", "Dove andrà la palla? Conta il ruolo, più del numero di salti"], ["Calcio, basket", "Dov'è lo spazio libero? Se cambi le misure del campo, cambia il gioco"], ["Sport adattati", "Come facciamo a giocare tutti? Spazio, compito, attrezzi, persone"]],
+      sp: "La tabella viene dal manuale «Metodologia dell'allenamento» del prof. Bertelli. L'idea è semplice: per capire uno sport non chiederti quali muscoli usa, ma **quale problema ti mette davanti**. Se sai rispondere, sai anche che cosa allenare. Prova ad aggiungere una riga con il tuo sport, scrivendo la domanda in una frase sola." },
+
+    { t: "conf", h: "Le regole e qualcosa di più", c: [{ h: "Regolamento", l: ["Rende la gara uguale per tutti", "Protegge chi gioca", "Lo fa rispettare l'arbitro", "Chi sbaglia viene punito"] }, { h: "Fair play", l: ["Va oltre ciò che è scritto", "Rispetta avversari, compagni, arbitro", "Lo scegli tu, anche se nessuno guarda", "Chi lo fa a volte ci rimette"] }],
+      sp: "Chi bara non infrange solo una regola: distrugge il gioco di cui ha bisogno per vincere, perché se tutti barassero nessuno giocherebbe più. Vale anche per il doping e le partite truccate. Dal 2023 lo sport è entrato nella **Costituzione**: l'articolo 33 ne riconosce il valore educativo e sociale e il contributo al benessere psicofisico, in tutte le sue forme." },
+
+    { h: "Il bullone di Eugenio Monti", fig: "gs-bullone", g: 1,
+      p: "Olimpiadi invernali, bob a due. Agli avversari britannici si rompe un bullone. L'italiano **Eugenio Monti**, favorito, smonta il suo e glielo manda.",
+      l: [["I britannici", "vincono l'oro."], ["Monti", "arriva terzo."]],
+      sp: "A chi lo criticava rispose che Tony Nash non aveva vinto grazie al bullone, ma perché era stato il più veloce. Monti fu il primo atleta a ricevere la medaglia Pierre de Coubertin per lo spirito sportivo. Quattro anni dopo, a Grenoble, a quarant'anni, vinse due ori. Nessun regolamento lo obbligava: è la definizione perfetta di fair play." },
+
+    { t: "tab", h: "In campo ognuno ha un compito", th: ["Ruolo", "Che cosa fa", "Che cosa non è"], r: [["Giocatore", "rispetta compiti e compagni", "una prima donna"], ["Capitano", "fa da ponte tra squadra, arbitro e allenatore", "il più forte"], ["Arbitro", "applica le regole allo stesso modo per tutti", "un nemico"], ["Allenatore", "prepara, sceglie, insegna", "uno che urla"], ["Giuria e segnapunti", "registrano ciò che succede", "un compito minore"]],
+      sp: "A scuola conviene cambiare ruolo spesso. Dopo aver arbitrato dieci minuti si protesta molto meno, perché si scopre quanto è difficile vedere tutto e decidere in un secondo. Nel laboratorio pratico del sito trovi tabelloni e segnapunti per organizzare un torneo di classe in cui ognuno, a turno, fa qualcosa di diverso." },
+
+    { t: "caso", h: "Gli e-sport sono sport?", p: "Finale mondiale di un videogioco: diecimila spettatori, arbitri, squadre professionistiche, allenamenti di otto ore al giorno. Una compagna dice: «È sport come il tennis». Un compagno: «Non si suda, quindi no».",
+      l: ["Quali criteri visti oggi soddisfa?", "Quale manca o è discutibile?", "Prendete posizione, con un argomento a testa."],
+      a: "Ha regole ufficiali, organizzazione, competizione, incertezza, allenamento e abilità fine. Il punto discusso è il **movimento**: la definizione europea di sport parla di attività **fisica**, e qui il corpo resta quasi fermo. Ma allora tiro con l'arco e tiro a segno, che sono olimpici? Lì il controllo del corpo decide il risultato. Non c'è una risposta unica: conta usare i criteri, non i gusti.",
+      sp: "È una discussione ottima per imparare ad argomentare. Regola del gioco: prima di rispondere bisogna ripetere con parole proprie l'argomento dell'altro. Noterete che molti disaccordi nascono da definizioni diverse di «sport», non da fatti diversi. Qualunque sia la vostra conclusione, restare seduti otto ore al giorno fa male alla salute: su questo non c'è dibattito." },
+
+    { t: "miti", h: "Vero o falso", v: [["Il gioco non ha regole, lo sport sì", false, "Anche il gioco ha regole. Nello sport sono scritte, uguali per tutti e fatte rispettare da un'organizzazione."], ["De Coubertin ha inventato le Olimpiadi", false, "Le ha fatte rinascere nel 1896, ispirandosi ai Giochi dell'antica Olimpia."], ["Il rigore è un'abilità quasi chiusa per chi tira e aperta per chi para", true, "Chi tira ha palla ferma e tempo suo. Il portiere deve leggere l'avversario e reagire."], ["Gli sport di squadra sono fatti solo di abilità aperte", false, "Al loro interno ci sono gesti chiusi, come il servizio e il tiro libero."], ["In uno stesso gioco possono esserci agon e alea", true, "La briscola ne è un esempio: contano le carte che ricevi e come le giochi."]],
+      sp: "La prima è l'errore più frequente nelle verifiche. Se ti viene da scrivere «il gioco è senza regole», fermati e pensa a nascondino: chi conta, dove si fa tana, quando si ricomincia. Le regole ci sono, e i bambini le difendono con molta più passione di certi professionisti." },
+
+    { t: "chiudi", h: "Allora, che cosa deve cambiare?", fig: "gs-scala", cap: "Il pallone resta lo stesso",
+      p: ["**Le regole** vengono scritte e diventano uguali per tutti.", "**Un'organizzazione** le fa rispettare: arbitri, federazioni, campionati.", "**Il risultato** comincia a contare anche fuori dal campo.", "Il piacere di giocare può restare. Riprendi il foglio con il gioco inventato: che cosa gli manca per diventare uno sport?"],
+      sp: "Guarda che cosa manca alla lista: non c'è scritto che lo sport sia migliore del gioco. Sono due modi diversi di fare una cosa che gli animali fanno da milioni di anni. La maggior parte delle persone che si muovono non farà mai una gara ufficiale, e va benissimo così: per il corpo una partita al parco conta quanto una di campionato." },
+
+    { t: "fine", h: "Sei cose da ricordare", l: ["Il gioco è libero, separato, incerto, regolato, improduttivo e fittizio (Huizinga, Caillois).", "Le quattro categorie: agon, alea, mimicry, ilinx. E la linea tra paidia e ludus.", "Un gioco diventa sport con regole scritte, organizzazione e un risultato che conta.", "Lo sport moderno nasce nell'Ottocento inglese. Le Olimpiadi rinascono nel 1896.", "Gli sport si classificano per atleti, contatto, gesto e ambiente: abilità aperte e chiuse.", "Il fair play comincia dove finisce il regolamento."],
+      sp: "Per ripassare prendi un gioco che ami, anche da tavolo, e descrivilo usando tutte le parole della lezione: quali caratteristiche ha, a quale categoria appartiene, dove sta tra paidia e ludus, quale regola lo tiene in piedi. Se ci riesci in due minuti, l'interrogazione è già pronta." },
+
+    { t: "fonti", h: "Fonti", l: ["J. Huizinga, Homo ludens, 1938 (ed. it. Einaudi).", "R. Caillois, I giochi e gli uomini. La maschera e la vertigine, 1958 (ed. it. Bompiani).", "A. Bertelli, Metodologia dell'allenamento, manuale di studio, Liceo Galilei, 2026.", "A. Reinhold e altri, 2019, ratti che giocano a nascondino. doi 10.1126/science.aax4705", "E. Ben-Naim, F. Vazquez, S. Redner, 2006, quale sport è più incerto. arXiv physics/0608007", "C. H. Wang e altri, 2013, sport aperti e chiusi. doi 10.1371/journal.pone.0055773", "Comitato Olimpico Internazionale, olympics.com: storia dei Giochi e partecipazione femminile.", "Costituzione della Repubblica italiana, articolo 33, come modificato dalla legge costituzionale 26 settembre 2023, n. 1."] }
   ]
 };

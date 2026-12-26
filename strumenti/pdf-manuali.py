@@ -1,7 +1,7 @@
 """Rigenera i PDF docs/mini-manuali-<classe>.pdf dalla pagina di stampa del sito.
 Da rilanciare ogni volta che cambiano i testi in data/manuali/.
-Uso: python3 -m http.server 8766  (in un'altra finestra)  e poi  python3 strumenti/pdf-manuali.py"""
-import pathlib
+Uso: python3 -m http.server 8766  (in un'altra finestra)  e poi  python3 strumenti/pdf-manuali.py [3 4]  (senza numeri: tutte le classi)"""
+import pathlib, sys
 from playwright.sync_api import sync_playwright
 
 DOCS = pathlib.Path(__file__).resolve().parent.parent / "docs"
@@ -10,6 +10,8 @@ PIE = '<div style="font:8px sans-serif;color:#46506B;width:100%;padding:0 15mm;d
 with sync_playwright() as p:
     b = p.chromium.launch()
     for n, nome in CLASSI.items():
+        if sys.argv[1:] and str(n) not in sys.argv[1:]:
+            continue
         g = b.new_page()
         g.goto(f"http://localhost:8766/#/stampa/classe-{n}")
         g.wait_for_selector(".mp-s[data-ready]")

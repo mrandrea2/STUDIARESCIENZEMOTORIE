@@ -22,6 +22,8 @@ https://studiarescienzemotorie.vercel.app. Claude è autorizzato a fare commit e
   `assets/style.css`, blocchi v9.x); Ripasso/Gioca su fondo arancio. Mantenere questo stile.
 
 ## Organizzazione delle classi (data/topics.js → CLASSI)
+- **Le terze non ripetono gli argomenti delle seconde** (richiesta del prof., 26 dicembre 2026): metabolismi energetici, teoria dell'allenamento e capacità condizionali stanno solo in seconda
+  (la teoria dell'allenamento anche in quarta). Nei testi di terza si richiamano in una riga, senza rispiegarli.
 - Capacità coordinative: **terza**. L'apprendimento motorio (teorie): **quarta**, dopo il sistema nervoso.
 - Cardio-circolatorio e respiratorio: solo **seconda**. Primo soccorso: seconda.
 - Quinta: sezione «Percorsi per l'esame» che rimanda a `#/orale/<n>` (dati in `data/orale.js`).
@@ -42,7 +44,7 @@ https://studiarescienzemotorie.vercel.app. Claude è autorizzato a fare commit e
 - Tipi di slide: cover, cards, steps, points (con `fig: {svg}` da `ILL`), split, list, end, fonti.
 - Approfondimenti (laboratori esterni del prof.): `data/approfondimenti.js` (`window.APPROF`). Sono **riquadri
   cliccabili, mai link visibili**; compaiono (non in home) nelle pagine di classe indicate in `classi` e, tramite `temi`,
-  in Lezione e Laboratorio dell'argomento. Metabolismo 3D: classi **seconde e terze**; Cellule in equilibrio: classi **quarte e quinte**.
+  in Lezione e Laboratorio dell'argomento. Metabolismo 3D: classi **seconde**; Cellule in equilibrio: classi **quarte e quinte**.
   Ora: «Metabolismo 3D» (metabolismi energetici) e «Cellule in equilibrio» (PNEI, sistema immunitario, salute dinamica, sana alimentazione).
 - Strumenti di studio in `assets/app.js`: **Ripasso mirato** `#/ripasso` (gli errori di quiz, V/F, sfida e simulazioni
   tornano dopo 1, 3 e 7 giorni; `mem._err`), **Simulazione di verifica** `#/argomento/<id>/gioca/verifica`

@@ -79,12 +79,18 @@ window.MANUALI = {
  "dal-gioco-allo-sport":{"q": "Che cosa deve succedere perché un gioco diventi uno sport?",
   "c": [
    "Che cos'è un gioco",
+   "Il bello è non sapere come finisce",
    "Le quattro famiglie di Caillois",
    "Dal cortile al campionato",
+   "Una storia lunga ventotto secoli",
    "Classificare gli sport",
    "Regole, fair play e valori"
   ],
-  "w": 1188
+  "w": 2495,
+  "v": 2,
+  "f": [
+   "dal-gioco-allo-sport"
+  ]
  },
  "disabilita-e-sport-le-paralimpiadi":{"q": "La disabilità sta nella persona o nell'ambiente?",
   "c": [
