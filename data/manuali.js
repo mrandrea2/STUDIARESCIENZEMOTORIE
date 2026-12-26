@@ -150,9 +150,15 @@ window.MANUALI = {
    "La catena di comando",
    "Le ghiandole principali",
    "Insulina e glucagone",
-   "Gli ormoni sotto sforzo"
+   "Gli ormoni sotto sforzo",
+   "Il corpo ha un orologio",
+   "Pubertà, ciclo ed energia"
   ],
-  "w": 1219
+  "w": 2337,
+  "v": 2,
+  "f": [
+   "il-sistema-endocrino"
+  ]
  },
  "il-sistema-immunitario":{"q": "Perché la varicella di solito si prende una volta sola e il raffreddore ogni anno?",
   "c": [
@@ -165,16 +171,21 @@ window.MANUALI = {
   ],
   "w": 1255
  },
- "il-sistema-nervoso":{"q": "Come fai a togliere la mano da una pentola che scotta prima ancora di accorgerti del dolore?",
+ "il-sistema-nervoso":{"q": "Come fai a togliere la mano da una pentola che scotta prima ancora di sentire il dolore?",
   "c": [
    "Una rete con un centro e una periferia",
    "Il neurone e il suo messaggio",
+   "A che velocità viaggia un'idea",
    "Chi fa che cosa",
    "I riflessi",
    "Un cervello che cambia",
    "Proteggere il cervello"
   ],
-  "w": 1395
+  "w": 2266,
+  "v": 2,
+  "f": [
+   "il-sistema-nervoso"
+  ]
  },
  "l-apprendimento-motorio":{"q": "Perché in allenamento il gesto riesce e in partita no?",
   "c": [
@@ -183,9 +194,14 @@ window.MANUALI = {
    "Le teorie: tre modi di spiegare",
    "Le fasi",
    "Come organizzare la pratica",
-   "Feedback e attenzione"
+   "Feedback e attenzione",
+   "Osservare, immaginare, trasferire"
   ],
-  "w": 1334
+  "w": 2315,
+  "v": 2,
+  "f": [
+   "l-apprendimento-motorio"
+  ]
  },
  "la-salute-dinamica":{"q": "Se ti alleni tre volte a settimana, puoi stare seduto tutto il resto del tempo?",
   "c": [

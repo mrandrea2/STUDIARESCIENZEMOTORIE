@@ -1,82 +1,117 @@
-/* LEZIONE UNICA — Il sistema endocrino
-   Fonti: «Sistema endocrino» (prof. Andrea Bertelli) + slide del libro di testo. */
+/* Il sistema endocrino. Fonti: materiali del prof. Bertelli e opere citate nell'ultima slide. */
 window.LEZIONI = window.LEZIONI || {};
 LEZIONI["il-sistema-endocrino"] = {
+  v: 2,
   titolo: "I messaggeri del corpo",
-  sottotitolo: "Ormoni, ghiandole, feedback e risposta endocrina all'attività fisica",
+  sottotitolo: "Gli ormoni: chi li spedisce, chi li legge e che cosa cambia quando ti alleni",
   slides: [
-    { t: "cover", kicker: "Scienze motorie · Classe quarta", title: "I messaggeri del corpo", sub: "Ormoni, ghiandole, feedback e risposta endocrina all'attività fisica" },
+    { t: "cover", fig: "en-cover", alt: "Molecole di forma diversa viaggiano in un vaso sanguigno, una sola ha la forma giusta per il bersaglio" },
 
-    { t: "cards", kicker: "Per cominciare", title: "Prima della gara", cards: [
-      { n: "1", h: "Il cuore batte forte", p: "Le mani sudano, sei più sveglio." },
-      { n: "2", h: "Chi lo ha deciso?", p: "Le surrenali hanno messo in circolo adrenalina." },
-      { n: "3", h: "Un messaggio nel sangue", p: "Gli ormoni regolano quasi tutte le funzioni del corpo.", dark: true }
-    ] },
+    { t: "apri", h: "Come fa lo zucchero nel sangue a restare stabile mentre corri per un'ora?", p: ["Nel tuo sangue ci sono circa **5 grammi** di glucosio: un cucchiaino.", "I muscoli, quando corri forte, ne bruciano uno al minuto. Eppure dopo un'ora il cucchiaino è ancora lì."],
+      sp: "Qualcuno lo riempie mentre i muscoli lo svuotano, e lo fa con una precisione notevole. Se riempisse troppo poco sverresti, se riempisse troppo ti ammaleresti. Chi dà gli ordini? E come arrivano dal pancreas al fegato, che non sono collegati da nessun nervo che tu possa comandare? In questa lezione seguiamo i messaggi che viaggiano nel sangue." },
 
-    { t: "key", kicker: "Definizioni", title: "Ghiandole e ormoni", lead: "Il sistema endocrino è l'insieme delle ghiandole che producono ormoni: molecole messaggere che viaggiano nel sangue e agiscono solo sulle cellule con il recettore giusto.", defs: [["Ghiandola endocrina", "versa i suoi prodotti nel sangue"], ["Cellula bersaglio", "ha il recettore per quell'ormone"]] },
+    { t: "prova", min: 5, h: "La prova dell'attesa", l: ["Da seduto, conta i battiti al polso per 30 secondi e raddoppia.", "L'insegnante annuncia: «Tra un minuto uno di voi, estratto a sorte, parla davanti a tutti».", "Aspetta un minuto **senza muoverti** e conta di nuovo."],
+      os: ["In molti il battito è salito, anche di 10-20 colpi.", "Nessuno si è mosso: i muscoli non chiedevano più ossigeno.", "Qualcuno ha le mani umide o lo stomaco chiuso."],
+      sp: "È la stessa cosa che succede prima di una gara. L'attesa ha attivato il sistema nervoso simpatico, che ha avvisato le ghiandole surrenali: pochi istanti dopo nel sangue c'era più **adrenalina**. Il corpo si prepara a uno sforzo che non è ancora cominciato. Tranquilli, nessuno verrà estratto: era solo un esperimento. Ripetete la misura dopo due minuti e guardate quanto ci mette a tornare giù." },
 
-    { t: "split", kicker: "Due sistemi di comunicazione", title: "Endocrino e nervoso", left: { h: "Sistema nervoso", items: ["Segnali elettrici e neurotrasmettitori", "Effetto in millisecondi", "Agisce in un punto preciso"] }, right: { h: "Sistema endocrino", items: ["Ormoni nel sangue", "Effetti da minuti a mesi", "Agisce a distanza su molti organi"] }, note: "Lavorano insieme: l'ipotalamo è il ponte tra i due sistemi." },
+    { h: "Due modi di far arrivare un messaggio", fig: "en-messaggi", g: 1,
+      l: [["Il nervo", "raggiunge un punto preciso e smette subito."], ["L'ormone", "va ovunque con il sangue, e l'effetto dura."], ["Collaborano:", "l'ipotalamo appartiene a tutti e due i sistemi."]],
+      sp: "La parola «ormone» è nata nel 1905 da un verbo greco che significa mettere in moto. Tre anni prima due fisiologi inglesi, William Bayliss ed Ernest Starling, avevano tagliato tutti i nervi diretti al pancreas di un cane: il pancreas continuava a rispondere al cibo arrivato nell'intestino. Il messaggio passava quindi da un'altra strada, il sangue. Fino ad allora si pensava che comandasse soltanto il sistema nervoso." },
 
-    { t: "table", kicker: "Gli ormoni", title: "Come agiscono", head: ["Tipo", "Esempio", "Come agisce"], rows: [
-      ["Peptidici (idrosolubili)", "Insulina, GH", "Si legano a recettori sulla membrana"],
-      ["Steroidei (liposolubili)", "Testosterone, estrogeni, cortisolo", "Entrano nella cellula e agiscono sul nucleo"],
-      ["Derivati da aminoacidi", "Adrenalina, ormoni tiroidei", "Membrana o nucleo, a seconda dell'ormone"]
-    ], note: "Endocrini: agiscono a distanza. Paracrini: su cellule vicine. Autocrini: sulla cellula che li produce." },
+    { h: "Serve la chiave giusta", l: [["Ghiandola endocrina:", "versa ormoni **nel sangue**."], ["Recettore:", "la proteina che riconosce quell'ormone e solo quello."], ["Cellula bersaglio:", "quella che possiede il recettore."], ["Senza recettore", "il messaggio passa e nessuno lo legge."]],
+      sp: "Le ghiandole **esocrine**, come quelle del sudore o della saliva, versano invece i loro prodotti all'esterno o nell'intestino. Il pancreas fa entrambe le cose. Il numero di recettori cambia: chi si allena con regolarità ha muscoli più sensibili all'insulina, quindi gliene basta meno per ottenere lo stesso effetto. Conta il messaggio, ma conta anche quanto bene ascolta chi lo riceve." },
 
-    { t: "points", kicker: "Le ghiandole", title: "La mappa del sistema endocrino", bg: "blue", fig: { svg: "ghiandole", cap: "Le principali ghiandole endocrine" }, items: [
-      ["Ipotalamo e ipofisi:", "la centrale di comando."],
-      ["Tiroide e paratiroidi:", "metabolismo e calcio."],
-      ["Pancreas:", "zucchero nel sangue."],
-      ["Surrenali:", "stress e sali minerali."],
-      ["Gonadi, epifisi, timo:", "sviluppo sessuale, ritmo sonno-veglia, difese."]
-    ] },
+    { t: "tab", h: "Tre famiglie di molecole", th: ["Tipo", "Esempi", "Come agisce"], r: [["Peptidi", "insulina, GH, EPO", "bussano alla **membrana**"], ["Steroidi", "testosterone, estrogeni, cortisolo", "**entrano** e agiscono sul DNA"], ["Derivati da aminoacidi", "adrenalina, ormoni tiroidei", "la prima bussa, gli altri entrano"]],
+      sp: "Gli steroidi derivano dal **colesterolo**, che quindi non è soltanto un nemico. Sono grassi e attraversano la membrana, però per cambiare l'attività dei geni servono ore. I peptidi restano fuori ma agiscono in fretta. Questo spiega un dettaglio pratico: l'insulina è una proteina, e se la prendessi in compressa verrebbe digerita come una bistecca. Per questo si inietta." },
 
-    { t: "points", kicker: "La regolazione", title: "Il feedback negativo", fig: { svg: "feedback", cap: "L'asse ipotalamo-ipofisi-ghiandola" }, items: [
-      ["Asse:", "l'ipotalamo stimola l'ipofisi, l'ipofisi stimola un'altra ghiandola."],
-      ["Feedback negativo:", "quando l'ormone finale è abbastanza, frena ipotalamo e ipofisi. Come un termostato."],
-      ["Feedback positivo:", "più raro, amplifica la risposta (es. ossitocina nel parto)."],
-      ["Scopo:", "mantenere l'omeostasi, l'equilibrio interno."]
-    ] },
+    { h: "La mappa", fig: "en-mappa", g: 1,
+      l: [["Ipotalamo e ipofisi", "comandano."], ["Tiroide, surrenali, pancreas", "regolano energia e stress."], ["Gonadi", "sviluppo sessuale, ossa, muscoli."], ["Anche altri organi", "producono ormoni: rene, cuore, grasso, intestino, muscolo."]],
+      sp: "Il rene produce **EPO**, che fa aumentare i globuli rossi: la ritroveremo parlando di quota e di doping. Il tessuto adiposo produce **leptina**, che informa il cervello sulle riserve. I muscoli che lavorano liberano sostanze chiamate **miochine**, che parlano con fegato, grasso e difese. Non è quindi un elenco di sette ghiandole, è un corpo intero che si scambia messaggi." },
 
-    { t: "table", kicker: "L'ipofisi", title: "La ghiandola maestra", head: ["Ormone", "Che cosa fa"], rows: [
-      ["GH · ormone della crescita", "Crescita di ossa e muscoli, sintesi proteica; picco nel sonno profondo"],
-      ["TSH", "Stimola la tiroide"],
-      ["ACTH", "Stimola le surrenali a produrre cortisolo"],
-      ["FSH e LH", "Stimolano ovaie e testicoli"],
-      ["ADH (neuroipofisi)", "Fa trattenere acqua ai reni"],
-      ["Ossitocina (neuroipofisi)", "Contrazioni del parto, allattamento, legami affettivi"]
-    ] },
+    { t: "tab", h: "Chi produce che cosa", th: ["Ghiandola", "Ormone", "Effetto principale"], r: [["Ipofisi", "GH, TSH, ACTH, FSH, LH", "crescita, comando delle altre"], ["Neuroipofisi", "ADH, ossitocina", "acqua, parto, allattamento"], ["Tiroide", "T3 e T4, calcitonina", "velocità del metabolismo"], ["Paratiroidi", "paratormone", "alza il calcio nel sangue"], ["Surrenali", "adrenalina, cortisolo, aldosterone", "stress, energia, sali"], ["Epifisi", "melatonina", "segnale della notte"]],
+      sp: "Non impararla a memoria tutta in una volta. Copri la terza colonna e prova a ricostruirla partendo da una situazione: hai freddo, hai sete, hai paura, è mezzanotte. Un trucco per calcio e ossa: la **calcitonina** calma il calcio, cioè lo abbassa; il **paratormone** lo porta su, prendendolo dalle ossa. Lavorano come insulina e glucagone, in direzioni opposte." },
 
-    { t: "split", kicker: "Tiroide e paratiroidi", title: "Metabolismo e calcio", left: { h: "Tiroide", items: ["T3 e T4: regolano il metabolismo, l'energia, il calore", "Calcitonina: abbassa il calcio nel sangue", "Iper e ipotiroidismo cambiano energia e peso"] }, right: { h: "Paratiroidi", items: ["Paratormone (PTH): alza il calcio nel sangue", "Prende calcio dalle ossa e lo trattiene nei reni", "Calcitonina e PTH lavorano in coppia"] } },
+    { h: "Il termostato di casa", fig: "en-asse", g: 1, cap: "L'asse della tiroide",
+      l: [["Feedback negativo:", "l'ormone finale **frena** chi lo ha ordinato."], ["Risultato:", "il livello oscilla poco attorno al valore giusto."], ["Feedback positivo:", "raro, amplifica. Per esempio nel parto."]],
+      sp: "Quando la stanza è calda il termostato spegne la caldaia: non serve che qualcuno controlli. Lo stesso schema, ipotalamo, ipofisi, ghiandola, regola la tiroide, il cortisolo e gli ormoni sessuali. Imparane uno e li hai capiti tutti e tre. Il feedback positivo invece si alimenta da solo: durante il parto l'ossitocina provoca contrazioni, che fanno liberare altra ossitocina, fino alla nascita." },
 
-    { t: "points", kicker: "Il pancreas", title: "Insulina e glucagone", bg: "blue", fig: { svg: "glicemia", cap: "Due ormoni, un equilibrio" }, items: [
-      ["Insulina:", "dopo il pasto fa entrare il glucosio nelle cellule e lo trasforma in glicogeno."],
-      ["Glucagone:", "a digiuno e sotto sforzo libera glucosio dal glicogeno del fegato."],
-      ["Perché conta:", "il cervello usa quasi solo glucosio: la glicemia deve restare stabile."],
-      ["Diabete:", "tipo 1, il pancreas non produce insulina; tipo 2, le cellule non rispondono. Il movimento migliora la sensibilità all'insulina."]
-    ] },
+    { t: "quiz", h: "Una persona è sempre stanca e ha freddo. Le analisi: TSH alto, T4 basso. Dov'è il guasto?",
+      o: ["Nell'ipofisi, che produce troppo TSH senza motivo", "Nell'ipotalamo, che ha smesso di mandare ordini", "Nella tiroide, che non risponde agli ordini ricevuti", "Nel sangue, che non trasporta gli ormoni"], ok: 2,
+      pq: "L'ipofisi funziona: vede pochi ormoni tiroidei e «alza la voce» con molto TSH. È la **tiroide** che non risponde. Si chiama ipotiroidismo e si cura bene.",
+      sp: "Ragionare sul feedback permette di trovare il guasto con due soli numeri. Se fossero bassi entrambi, il sospetto cadrebbe sull'ipofisi. Il caso opposto, tiroide che lavora troppo, dà battito accelerato, caldo, nervosismo e TSH quasi a zero. Chi ha questi sintomi per settimane non deve cercare su internet: basta un prelievo prescritto dal medico." },
 
-    { t: "split", kicker: "Le surrenali", title: "Gli ormoni dello stress", left: { h: "Midollare", items: ["Adrenalina e noradrenalina", "Risposta immediata: battito, pressione, glucosio", "Lotta o fuga"] }, right: { h: "Corticale", items: ["Cortisolo: mobilita energia, frena l'infiammazione", "Aldosterone: trattiene sodio e acqua", "Se lo stress è cronico, il cortisolo alto fa male"] } },
+    { h: "Insulina e glucagone", fig: "en-glicemia", g: 1,
+      l: [["Insulina:", "fa entrare glucosio nelle cellule e riempie le scorte."], ["Glucagone:", "ordina al fegato di svuotarle."], ["Perché conta:", "il cervello vive soprattutto di glucosio."]],
+      sp: "I due ormoni nascono nello stesso posto, le **isole di Langerhans** del pancreas, in cellule vicine. Dopo una merenda sale il primo, dopo ore senza mangiare o durante uno sforzo sale il secondo. Il fegato fa da magazzino: contiene circa 100 grammi di glicogeno e può rimetterli in circolo. Il muscolo ne contiene molto di più, ma lo tiene per sé: non ha l'enzima per restituirlo al sangue." },
 
-    { t: "cards", kicker: "Le altre ghiandole", title: "Gonadi, epifisi, timo", cards: [
-      { h: "Gonadi", p: "Testosterone (testicoli), estrogeni e progesterone (ovaie): sviluppo sessuale, massa muscolare e ossea." },
-      { h: "Epifisi", p: "Melatonina: alta di notte, regola il ritmo sonno-veglia. La luce degli schermi la blocca." },
-      { h: "Timo", p: "Fa maturare i linfociti T. Si riduce dopo la pubertà.", dark: true }
-    ] },
+    { t: "conto", h: "Quanto durerebbe quel cucchiaino?", p: "Glicemia normale: 90 milligrammi ogni 100 millilitri di sangue.", f: "tempo = glucosio in circolo ÷ consumo al minuto", r: [["In un litro", "0,9 g"], ["In 5 litri di sangue", "0,9 × 5 = 4,5 g"], ["Consumo dei muscoli", "circa 1 g al minuto"], ["Durata", "4,5 ÷ 1 = 4 minuti e mezzo"]], e: "Senza il fegato, dopo cinque minuti di corsa saresti a terra.",
+      sp: "Il conto è semplificato, perché una parte del glucosio sta anche nei liquidi fuori dai vasi, ma l'ordine di grandezza è giusto. Mostra che la glicemia stabile non è una quantità ferma, è un **equilibrio tra ciò che entra e ciò che esce**, come il livello di una vasca con rubinetto e scarico aperti. Nelle gare lunghe il magazzino del fegato si svuota, e allora servono carboidrati da fuori." },
 
-    { t: "table", kicker: "Ormoni e attività fisica", title: "Che cosa succede quando ti alleni", head: ["Ormone", "Durante l'esercizio", "Effetto"], rows: [
-      ["Adrenalina e noradrenalina", "Salgono subito", "Più battito, più glucosio e grassi disponibili"],
-      ["Glucagone e cortisolo", "Salgono negli sforzi lunghi", "Mantengono la glicemia"],
-      ["Insulina", "Scende", "Il muscolo usa glucosio anche senza molta insulina"],
-      ["GH e testosterone", "Salgono negli sforzi intensi", "Riparazione e crescita muscolare"]
-    ] },
+    { h: "Il muscolo ha una seconda chiave", fig: "en-glut4", g: 1, cap: "Due strade per aprire la stessa porta",
+      l: [["GLUT4:", "le porte del glucosio, di solito tenute dentro la cellula."], ["L'insulina", "le porta in superficie dopo un pasto."], ["La contrazione", "fa lo stesso, anche con **poca insulina**."]],
+      sp: "Ecco un pezzo della risposta alla domanda iniziale: mentre corri l'insulina può scendere, perché il muscolo che lavora si apre le porte da solo. L'effetto non finisce con l'allenamento. Per molte ore il muscolo resta più sensibile all'insulina, ed è uno dei motivi per cui muoversi ogni giorno protegge dal diabete di tipo 2. Chi porta un sensore della glicemia lo vede benissimo: basta una camminata dopo pranzo e la curva si abbassa." },
 
-    { t: "end", kicker: "In sintesi", title: "Le cinque cose da ricordare", items: [
-      "Gli ormoni sono messaggeri che viaggiano nel sangue e agiscono su cellule con il recettore giusto.",
-      "L'ipotalamo comanda l'ipofisi, che comanda le altre ghiandole; il feedback negativo regola tutto.",
-      "Insulina abbassa e glucagone alza lo zucchero nel sangue.",
-      "Le surrenali producono adrenalina e cortisolo, gli ormoni dello stress.",
-      "Durante l'esercizio salgono adrenalina, glucagone, cortisolo e GH; l'insulina scende."
-    ] }
+    { t: "conf", h: "Diabete: due malattie diverse", c: [{ h: "Tipo 1", l: ["Le difese distruggono le cellule che fanno insulina", "Compare spesso da bambini o ragazzi", "Non dipende da ciò che hai mangiato", "Si cura con l'insulina, per sempre"] }, { h: "Tipo 2", l: ["L'insulina c'è, le cellule rispondono male", "Di solito in età adulta", "Contano genetica, età, sedentarietà, peso", "Movimento e cure aiutano molto"] }],
+      sp: "Nel gennaio 1922, a Toronto, un ragazzo di quattordici anni di nome Leonard Thompson ricevette la prima iniezione di insulina. Fino a pochi mesi prima quella diagnosi era una condanna. Se in classe avete un compagno con il tipo 1, ricordate due cose: può fare ogni sport, e se diventa pallido, sudato o confuso gli servono **zuccheri rapidi, subito**. Se perde conoscenza non dategli nulla da bere e chiamate il 112." },
+
+    { t: "caso", h: "Il torneo di Pietro", p: "Pietro ha il diabete di tipo 1. A metà del torneo d'istituto è confuso, trema, risponde male. Il sensore segna 55 e i compagni pensano che sia arrabbiato per un gol subito.", l: ["Che cosa sta succedendo?", "Che cosa fate nei primi due minuti?", "Che cosa si poteva preparare prima?"],
+      a: "È una **ipoglicemia**. Il muscolo che lavora ha consumato glucosio e l'insulina iniettata, a differenza di quella naturale, non scende quando ci si muove. Si ferma il gioco, gli si danno zuccheri rapidi (succo, bustine, compresse di glucosio), si ricontrolla dopo un quarto d'ora e non lo si lascia solo. Prima: avvisare i compagni, tenere gli zuccheri a bordo campo, adattare insulina e carboidrati con il medico.",
+      sp: "Irritabilità e confusione non sono un capriccio: è il cervello che resta senza carburante. Vale la pena di parlarne prima, con il permesso dell'interessato, così nessuno deve indovinare. Ci sono campioni olimpici con il diabete di tipo 1 e una squadra di ciclismo professionistica formata da corridori con questa diagnosi. La malattia chiede organizzazione, non rinuncia." },
+
+    { t: "graf", h: "Un'ora e mezza di corsa", fig: "en-corsa", g: 1, cap: "Andamento indicativo durante uno sforzo moderato",
+      l: [["Subito:", "sale l'adrenalina."], ["Poi:", "l'insulina scende, il glucagone sale."], ["Se continui:", "sale il cortisolo, che libera grassi e aminoacidi."]],
+      sp: "Leggi il grafico così: chi risparmia zucchero nel sangue sale, chi lo toglie dal sangue scende. L'insulina bassa ha un doppio vantaggio, perché lascia lavorare il fegato e permette al tessuto adiposo di liberare grassi. L'allenamento cambia queste curve: dopo alcuni mesi, alla **stessa velocità**, la risposta di adrenalina e cortisolo è più piccola. Lo stesso sforzo è diventato meno stressante." },
+
+    { h: "Le surrenali: due ghiandole in una", l: [["La parte interna:", "**adrenalina**. Risposta in pochi secondi."], ["La parte esterna:", "**cortisolo**. Risposta in minuti e ore."], ["Sempre all'esterno:", "**aldosterone**, che trattiene sodio e quindi acqua."]],
+      sp: "Pensa a un allarme antincendio. L'adrenalina è la sirena: cuore, bronchi, glucosio, attenzione. Il cortisolo è la squadra che arriva dopo e organizza le risorse: mette a disposizione energia e tiene a freno l'infiammazione. Per questo i suoi parenti di laboratorio, i **cortisonici**, sono farmaci molto usati, e nello sport sono regolati dalle norme antidoping." },
+
+    { t: "graf", h: "Il cortisolo non è il cattivo", fig: "en-cortisolo", g: 1, cap: "Andamento tipico in chi dorme di notte",
+      l: [["Al mattino", "è alto: ti mette in moto."], ["La sera", "deve essere basso, per dormire."], ["Il problema", "è quando resta alto per **settimane**."]],
+      sp: "Molti prodotti promettono di «abbattere il cortisolo». Senza cortisolo però si muore: è una malattia vera, si chiama morbo di Addison. Un picco dopo un allenamento o prima di una verifica è normale e utile. Quando invece carichi pesanti, stress e poco sonno si sommano per settimane, il ritmo si appiattisce e il recupero peggiora. La cura non è in un barattolo: è togliere una delle cause." },
+
+    { t: "graf", h: "Perché a mezzanotte non hai sonno", fig: "en-melatonina", g: 1,
+      l: [["Melatonina:", "l'ormone della notte, prodotto dall'epifisi."], ["In adolescenza", "arriva più tardi, anche di due ore."], ["Luce e schermi", "la ritardano ancora."]],
+      sp: "Non è pigrizia, è un orologio che si sposta durante la pubertà e torna indietro dopo i vent'anni. Uno studio ha confrontato chi leggeva prima di dormire su uno schermo luminoso e chi leggeva un libro di carta: i primi avevano meno melatonina, ci mettevano di più ad addormentarsi ed erano meno svegli al mattino. La sveglia della scuola però non si sposta. Il margine che hai è la sera." },
+
+    { t: "graf", h: "Si cresce dormendo", fig: "en-gh", g: 1,
+      l: [["GH:", "il picco più grande arriva nelle prime ore, nel **sonno profondo**."], ["Che cosa fa:", "crescita delle ossa, sintesi delle proteine, riparazione."], ["Anche lo sforzo intenso", "ne provoca un aumento, ma breve."]],
+      sp: "Il GH lavora in gran parte facendo produrre al fegato un altro ormone, l'**IGF-1**. Le ossa si allungano nelle **cartilagini di accrescimento**, che avete visto con lo scheletro. A chiuderle, alla fine della pubertà, sono soprattutto gli **estrogeni**, nelle ragazze e anche nei ragazzi. Per questo chi prende ormoni da adolescente rischia di fermare la propria crescita in anticipo." },
+
+    { h: "Ormoni sessuali: non solo sesso", l: [["Testosterone:", "testicoli, e in piccola parte ovaie e surrenali. Massa muscolare, ossa, globuli rossi."], ["Estrogeni:", "ovaie, e in piccola parte anche negli uomini. Ossa, vasi, ciclo."], ["Progesterone:", "seconda metà del ciclo, gravidanza."], ["Tutti hanno tutti:", "cambiano le quantità."]],
+      sp: "Prima della pubertà ragazzi e ragazze hanno livelli simili e prestazioni simili. Poi nei maschi il testosterone aumenta di molte volte, e questo spiega gran parte della differenza media in forza e velocità. «Media» è la parola importante: le due curve si sovrappongono e molte ragazze sono più veloci di molti ragazzi. Nelle ragazze gli estrogeni proteggono le ossa, un bene che si accumula proprio adesso." },
+
+    { t: "graf", h: "Il ciclo e l'allenamento", fig: "en-ciclo", g: 1, cap: "Un ciclo di 28 giorni: la durata normale varia molto",
+      l: [["La ricerca:", "78 studi, differenze di prestazione **minime** tra le fasi."], ["Le persone:", "molto diverse tra loro."], ["La cosa utile:", "un diario, per conoscere il proprio andamento."]],
+      sp: "Su internet trovi programmi divisi per fase del ciclo venduti come scienza. La revisione più ampia dice altro: in media la prestazione cala pochissimo nei primi giorni, e gli studi sono di qualità modesta. Non si possono dare regole uguali per tutte. Ci si può allenare e gareggiare in ogni giorno del ciclo, se ci si sente bene, e chi ha dolori forti non deve sopportarli in silenzio: ne parli con il medico." },
+
+    { h: "Quando il corpo spegne le luci", l: [["Se l'energia non basta", "per allenarsi e per vivere, il corpo **risparmia**."], ["Che cosa taglia:", "ormoni sessuali, riparazione dell'osso, difese, umore."], ["Il segnale:", "un ciclo che sparisce per mesi, infortuni da stress ripetuti, stanchezza che non passa."], ["Riguarda", "ragazze e ragazzi."]],
+      sp: "Gli esperti del Comitato olimpico internazionale la chiamano **REDs**, carenza relativa di energia nello sport. Può capitare anche senza volerlo, per esempio a chi aumenta gli allenamenti e non ha tempo di mangiare abbastanza. Un ciclo che si interrompe non è il segno di un allenamento fatto bene: è un campanello d'allarme. Se ti riconosci, o riconosci un'amica, parlane con un adulto di cui ti fidi e con un medico." },
+
+    { t: "graf", h: "Una settimana di sonno corto", fig: "en-sonno", g: 1, cap: "R. Leproult ed E. Van Cauter, 2011",
+      l: [["Dieci giovani sani,", "otto notti da cinque ore."], ["Testosterone di giorno:", "dal 10 al 15 per cento in meno."], ["Per confronto:", "con l'età cala dell'1-2 per cento all'anno."]],
+      sp: "Una sola settimana di notti corte ha prodotto un calo pari a quello di dieci anni di vita. Il campione è piccolo, quindi il numero va preso con prudenza, ma la direzione è confermata da altre ricerche. Chi cerca integratori miracolosi per il testosterone ha a disposizione qualcosa di gratuito che funziona meglio: andare a letto un'ora prima. Vale anche per te, che hai bisogno di 8-10 ore." },
+
+    { h: "Ingannare il termostato", fig: "en-doping", g: 1, cap: "Che cosa fanno gli anabolizzanti",
+      l: [["L'ipofisi legge", "«ce n'è già troppo» e spegne la produzione."], ["Nei maschi:", "testicoli più piccoli, fertilità in calo, seno che cresce."], ["Nelle femmine:", "voce e peli maschili, spesso per sempre."], ["In tutti:", "cuore, fegato, umore. E crescita bloccata."]],
+      sp: "È la conseguenza logica del feedback negativo: più ne metti da fuori, meno ne fai tu. Smettendo, la produzione può impiegare mesi o anni a ripartire, e a volte non riparte. Le sostanze vendute online o in palestra sono spesso contraffatte, con dosi sbagliate o altri principi attivi. Sono vietate dallo sport e, in Italia, la legge punisce chi le procura. Ne riparleremo in quinta." },
+
+    { h: "Acqua: l'ormone della sete", l: [["ADH:", "quando sudi, dice ai reni di trattenere acqua."], ["Boston 2002:", "su 488 maratoneti analizzati, il **13 per cento** aveva troppo poco sodio nel sangue."], ["Perché:", "avevano bevuto **troppo**, non troppo poco."]],
+      sp: "Durante uno sforzo l'ADH resta alto e i reni eliminano poca acqua. Chi continua a bere oltre la sete diluisce il sodio: compaiono nausea, mal di testa, confusione, e nei casi estremi si muore. Succede soprattutto a chi corre piano per molte ore. La regola è semplice: nelle attività normali segui la sete, in quelle lunghe e calde bevi poco e spesso, con un po' di sale, senza forzarti." },
+
+    { t: "miti", h: "Vero o falso?", v: [["Mettersi in una posa da vincente aumenta il testosterone.", false, "Uno studio del 2010 lo sosteneva. Ripetuto con 200 persone, gli ormoni non cambiavano. Ci si sentiva però un po' più sicuri."], ["L'euforia del corridore dipende dalle endorfine.", false, "Bloccando le endorfine con un farmaco, 63 corridori si sentivano euforici lo stesso. Contano di più gli endocannabinoidi."], ["Il diabete di tipo 1 viene perché si mangiano troppi dolci.", false, "È una malattia autoimmune. Nessuno ne ha colpa."], ["Anche il muscolo produce messaggeri.", true, "Si chiamano miochine e agiscono su fegato, grasso, cervello e difese."]],
+      sp: "I primi due miti hanno una storia interessante. Le endorfine nel sangue aumentano davvero quando corri, ma faticano a entrare nel cervello: per capirlo è servito un esperimento in cui venivano bloccate. La «posa da potere» invece è diventata famosissima prima che qualcuno provasse a ripetere lo studio. È il motivo per cui nella scienza un risultato conta solo quando qualcun altro lo ritrova." },
+
+    { t: "quiz", h: "Perché durante la corsa conviene che l'insulina scenda?",
+      o: ["Perché il muscolo in movimento non usa più glucosio", "Perché così il fegato può liberare glucosio e il muscolo lo prende lo stesso", "Perché l'insulina rende i muscoli più lenti", "Perché il pancreas si stanca e smette di produrla"], ok: 1,
+      pq: "Il muscolo che si contrae apre le porte **GLUT4** anche con poca insulina. Se questa restasse alta, il fegato non rilascerebbe glucosio e la glicemia crollerebbe.",
+      sp: "È anche la spiegazione del caso di Pietro: la sua insulina, iniettata, non poteva scendere. Ed è il motivo per cui una bibita molto zuccherata mezz'ora prima di partire può dare a qualcuno un calo passeggero, perché l'insulina sale proprio quando i muscoli cominciano a consumare. Nella maggior parte delle persone il corpo rimedia in pochi minuti." },
+
+    { t: "chiudi", h: "Torniamo al cucchiaino di zucchero", fig: "en-corsa", p: ["Appena parti l'**insulina scende**, il **glucagone** e l'**adrenalina** salgono.", "Il fegato libera glucosio alla stessa velocità con cui i muscoli lo prendono, e i muscoli lo prendono grazie ai **GLUT4**.", "Il cucchiaino è sempre pieno perché lo riempi mentre lo svuoti."],
+      sp: "Ora puoi rispondere anche a domande nuove. Perché a digiuno da molte ore corri peggio? Il magazzino del fegato è mezzo vuoto. Perché chi ha il tipo 1 deve ridurre l'insulina prima di allenarsi? La sua non scende da sola. Perché chi è allenato resiste di più? Usa più grassi e risparmia glucosio. Un solo meccanismo spiega molte cose: è questo il vantaggio di capirlo." },
+
+    { t: "fine", h: "Sei cose da ricordare", l: ["Gli **ormoni** viaggiano nel sangue e agiscono solo dove c'è il **recettore**.", "**Ipotalamo e ipofisi** comandano, il **feedback negativo** tiene stabile il livello.", "L'**insulina** abbassa la glicemia, il **glucagone** la alza. Il muscolo che lavora assorbe glucosio anche con poca insulina.", "Durante lo sforzo salgono adrenalina, glucagone, cortisolo e GH, **scende l'insulina**.", "Il **cortisolo** è indispensabile. Fa male solo se resta alto a lungo.", "**Sonno** ed energia sufficiente tengono in ordine gli ormoni. Quelli presi da fuori spengono i tuoi."],
+      sp: "Per ripassare, disegna su un foglio il termostato: tre caselle in colonna e due frecce che tornano su. Poi cambia le parole nelle caselle e ottieni tiroide, cortisolo, testosterone. Se riesci a spiegare a voce che cosa succede quando aggiungi l'ormone finale dall'esterno, hai capito il capitolo. Il prossimo passo è vedere come questi messaggi parlano con le difese." },
+
+    { t: "fonti", h: "Fonti e approfondimenti", l: ["A. Bertelli, materiali di lezione, Liceo Galilei, Verona.", "E. N. Marieb, Il corpo umano, Zanichelli: sistema endocrino.", "E. A. Richter, M. Hargreaves, 2013, esercizio e GLUT4. doi 10.1152/physrev.00038.2012", "K. L. McNulty e altri, 2020, ciclo mestruale e prestazione. doi 10.1007/s40279-020-01319-3", "M. Mountjoy e altri, 2023, REDs, documento del CIO. doi 10.1136/bjsports-2023-106994", "R. Leproult, E. Van Cauter, 2011, sonno e testosterone. doi 10.1001/jama.2011.710", "A. M. Chang e altri, 2015, schermi e melatonina. doi 10.1073/pnas.1418490112", "C. S. D. Almond e altri, 2005, iponatriemia a Boston. doi 10.1056/NEJMoa043901", "M. Siebers e altri, 2021, euforia del corridore. doi 10.1016/j.psyneuen.2021.105173", "E. Ranehill e altri, 2015, posa da vincente. doi 10.1177/0956797614553946"] }
   ]
 };

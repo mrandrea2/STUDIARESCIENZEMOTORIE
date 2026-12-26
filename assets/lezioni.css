@@ -31,7 +31,7 @@
 /* copertina */
 .dia.dia-cover { padding: 0; background: #14213F; }
 .dia-cl { padding: 34px 22px 26px; color: #fff; }
-.dia-cl h2 { margin: 0 0 12px; font-family: var(--sans); font-weight: 900; font-size: clamp(2.1rem, 10vw, 3rem); line-height: 1.02; letter-spacing: -.025em; color: #fff; text-wrap: balance; }
+.dia-cl h2 { margin: 0 0 12px; font-family: var(--sans); font-weight: 900; font-size: clamp(1.75rem, 9.3vw, 3rem); line-height: 1.02; letter-spacing: -.025em; color: #fff; text-wrap: balance; }
 .dia-cl p { font-size: 1.25rem; line-height: 1.4; color: #DCE3F2; }
 .dia-cl small { display: flex; align-items: center; gap: 12px; margin-top: 24px; font-family: var(--sans); font-size: .95rem; font-weight: 600; color: #DCE3F2; }
 .dia-cl img { width: auto; height: 42px; border-radius: 6px; background: #fff; padding: 3px; }
