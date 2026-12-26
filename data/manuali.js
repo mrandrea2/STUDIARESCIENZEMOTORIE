@@ -116,14 +116,20 @@ window.MANUALI = {
  },
  "il-primo-soccorso":{"q": "Durante la partita un compagno si accascia senza che nessuno lo abbia toccato. Che cosa fai nei primi tre minuti?",
   "c": [
+   "Perché tocca a te",
    "Prima regola: non diventare la seconda vittima",
    "Risponde? Respira?",
    "Le compressioni e il DAE",
    "Soffocamento e malori",
+   "Troppo caldo, troppo freddo",
    "I traumi in palestra",
-   "Sangue e ustioni"
+   "Il sangue"
   ],
-  "w": 1594
+  "w": 3115,
+  "v": 2,
+  "f": [
+   "il-primo-soccorso"
+  ]
  },
  "il-sistema-endocrino":{"q": "Come fa il corpo a tenere stabile lo zucchero nel sangue mentre corri per un'ora?",
   "c": [
@@ -203,13 +209,20 @@ window.MANUALI = {
  },
  "le-capacita-condizionali":{"q": "Si può diventare insieme forti, veloci e resistenti?",
   "c": [
-   "Condizionali e coordinative",
-   "La forza",
-   "La resistenza",
+   "Due famiglie e una zona di confine",
+   "La forza: che cos'è",
+   "La forza: come si allena",
+   "La resistenza: che cos'è",
+   "La resistenza: come si allena",
    "La velocità",
-   "La flessibilità"
+   "La flessibilità",
+   "Tutto insieme?"
   ],
-  "w": 1162
+  "w": 2927,
+  "v": 2,
+  "f": [
+   "le-capacita-condizionali"
+  ]
  },
  "le-capacita-coordinative":{"q": "Perché chi da piccolo ha praticato molti sport impara più in fretta un gesto nuovo?",
   "c": [
@@ -302,13 +315,19 @@ window.MANUALI = {
  "teoria-dellallenamento":{"q": "Perché si dice che si migliora mentre si riposa?",
   "c": [
    "Come il corpo risponde al carico",
+   "Due tracce: miglioramento e fatica",
    "Il carico: quello che fai e quello che ti costa",
    "Le regole che valgono in ogni sport",
-   "Obiettivo, mezzo, metodo",
-   "Dalla seduta alla stagione",
-   "Quando è troppo"
+   "Obiettivo, mezzo, metodo, dose",
+   "La seduta",
+   "Dalla settimana alla stagione",
+   "Quando è troppo, e come accorgersene"
   ],
-  "w": 1394
+  "w": 2973,
+  "v": 2,
+  "f": [
+   "teoria-dellallenamento"
+  ]
  },
  "test-motori":{"q": "Hai saltato 4 cm in più rispetto a settembre. Sei migliorato davvero?",
   "c": [
