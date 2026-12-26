@@ -38,11 +38,16 @@ window.MANUALI = {
    "Una pompa doppia",
    "Che cosa succede in un battito",
    "I vasi: ogni tubo ha la sua forma",
+   "Il sangue",
    "La formula più importante",
    "Usare il battito per allenarsi",
    "Il cuore che si allena"
   ],
-  "w": 1476
+  "w": 2725,
+  "v": 2,
+  "f": [
+   "apparato-cardio-circolatorio"
+  ]
  },
  "apparato-digerente":{"q": "Perché un panino mangiato mezz'ora prima della partita può farti stare male?",
   "c": [
