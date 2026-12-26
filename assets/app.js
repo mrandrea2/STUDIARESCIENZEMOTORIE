@@ -178,6 +178,7 @@
   const star = on => `<svg viewBox="0 0 24 24"><path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" fill="${on ? "#FFD23F" : "rgba(255,255,255,.12)"}" stroke="${on ? "#FFD23F" : "rgba(255,255,255,.35)"}" stroke-width="1.5" stroke-linejoin="round"/></svg>`;
 
   /* ---------- File caricati solo quando servono ---------- */
+  const LX = window.LEZIONI_IDX || {}; /* indice leggero delle lezioni: n slide, m minuti, f disegni da caricare */
   const url = f => { const v = (window.VERSIONI || {})[f]; return v ? f + "?v=" + v : f; }, CAR = {};
   const carica = f => CAR[f] || (CAR[f] = new Promise((ok, no) => { const s = document.createElement("script"); s.src = url(f); s.onload = () => ok(); s.onerror = () => { delete CAR[f]; s.remove(); no(new Error(f)); }; document.head.appendChild(s); }));
 
@@ -321,7 +322,7 @@
   }
   function resumeHtml(t) {
     if (!t || t.evidenza) return "";
-    const n = L[t.id] ? L[t.id].slides.length : 0, at = (mem._pref["lez-" + t.id] || 0) + 1, nx = pathSteps(t).find(s => !pathDone(t.id, s.k));
+    const n = LX[t.id] ? LX[t.id].n : 0, at = (mem._pref["lez-" + t.id] || 0) + 1, nx = pathSteps(t).find(s => !pathDone(t.id, s.k));
     const inLez = n && !pathDone(t.id, "lezione"), mp = nx && nx.k === "manuale" ? manSt(t.id) : null;
     const what = inLez ? (at > 1 ? `Lezione, slide ${at} di ${n}` : "Inizia la lezione") : mp && mp.done ? `Mini manuale, ${mp.done} capitoli su ${mp.n}` : nx ? `Prossimo passo: ${nx.h.toLowerCase()}` : "Percorso completato: tieniti in forma con un quiz";
     const href = inLez ? `#/argomento/${t.id}/lezione${at > 1 ? "/s" + at : ""}` : nx ? nx.href : `#/argomento/${t.id}/gioca`;
@@ -525,7 +526,7 @@
 
   let SIDX = null;
   const flat = x => x == null ? "" : typeof x === "string" ? x : Array.isArray(x) ? x.map(flat).join(" ") : typeof x === "object" ? Object.entries(x).filter(([k]) => !["t", "svg", "bg", "src", "fig", "credit"].includes(k)).map(([, v]) => flat(v)).join(" ") : "";
-  const slideIndex = () => SIDX || (SIDX = T.filter(t => L[t.id]).flatMap(t => L[t.id].slides.map((s, i) => ({ t, i, s })).filter(x => !["cover", "fonti"].includes(x.s.t)).map(x => { const tx = flat([x.s.lead, x.s.big, x.s.cards, x.s.items, x.s.left, x.s.right, x.s.steps, x.s.stats, x.s.rows, x.s.defs, x.s.cols, x.s.note]).replace(/\s+/g, " ").trim(); return { t: x.t, i: x.i, h: x.s.title || "", tx, n: norm(tx), nh: norm(x.s.title || "") }; })));
+  const slideIndex = () => SIDX || (SIDX = carica("assets/lezioni.js").then(() => Promise.all(T.filter(t => LX[t.id]).map(t => (L[t.id] ? Promise.resolve() : carica(`data/lezioni/${t.id}.js`)).then(() => t).catch(() => null)))).then(l => l.filter(t => t && L[t.id]).flatMap(t => L[t.id].slides.map((s, i) => ({ t, i, s })).filter(x => !["cover", "fonti"].includes(x.s.t)).map(x => { const tx = (L[t.id].v === 2 ? LEZ.piatto(x.s).join(" ") : flat([x.s.lead, x.s.big, x.s.cards, x.s.items, x.s.left, x.s.right, x.s.steps, x.s.stats, x.s.rows, x.s.defs, x.s.cols, x.s.note])).replace(/\s+/g, " ").trim(), h = sTit(L[t.id], x.s); return { t: x.t, i: x.i, h, tx, n: norm(tx), nh: norm(h) }; }))));
   const cut = (tx, at, len) => { const a = Math.max(0, at - 45), b = Math.min(tx.length, at + len + 75); return (a ? "…" : "") + esc(tx.slice(a, at)) + "<mark>" + esc(tx.slice(at, at + len)) + "</mark>" + esc(tx.slice(at + len, b)) + (b < tx.length ? "…" : ""); };
   let PIDX = null;
   const praIndex = () => PIDX || (PIDX = window.PRA.indice().map(x => { const tx = x.tx.replace(/\s+/g, " ").trim(); return { ...x, tx, n: norm(tx), nh: norm(x.h) }; }));
@@ -555,13 +556,14 @@
         return norm([t.titolo, t.sottotitolo, ...(t.obiettivi || []), ...((t.sintesi || []).flat()), ...((g.flash || []).flat())].join(" ")).includes(n);
       });
       res.innerHTML = out.length ? `<p class="note" style="margin:0 0 12px">${out.length} ${out.length === 1 ? "argomento trovato" : "argomenti trovati"}</p><div class="grid">${out.map((t, i) => topicCard(t, i)).join("")}</div>` : `<div class="empty">Nessun risultato per «${esc(inp.value)}». Prova con un'altra parola.</div>`;
-      const sl = n.length > 2 ? slideIndex().filter(x => x.nh.includes(n) || x.n.includes(n)).sort((a, b) => b.nh.includes(n) - a.nh.includes(n)) : [];
-      if (sl.length) {
-        if (!out.length) res.innerHTML = "";
-        res.insertAdjacentHTML(out.length > 3 ? "afterbegin" : "beforeend", `<section class="s-sl"><h2>Dentro le lezioni</h2><p class="muted">${sl.length} slide ne parlano${sl.length > 8 ? ", ecco le prime 8" : ""}.</p>${sl.slice(0, 8).map(x => { const at = x.n.length === x.tx.length ? x.n.indexOf(n) : -1; return `<a href="#/argomento/${x.t.id}/lezione/s${x.i + 1}" style="${kVars(topicClass(x.t))}"><b>${esc(x.h)}</b><small>${esc(x.t.titolo)}, slide ${x.i + 1}</small><span>${at >= 0 ? cut(x.tx, at, n.length) : esc(x.tx.slice(0, 120)) + "…"}</span></a>`; }).join("")}</section>`);
-      }
+      if (n.length > 2) slideIndex().then(ix => {
+        if (!res.isConnected || norm(inp.value.trim()) !== n || $(".s-lz", res)) return;
+        const sl = ix.filter(x => x.nh.includes(n) || x.n.includes(n)).sort((a, b) => b.nh.includes(n) - a.nh.includes(n)); if (!sl.length) return;
+        const em = $(".empty", res); if (em) em.remove();
+        res.insertAdjacentHTML(out.length > 3 ? "afterbegin" : "beforeend", `<section class="s-sl s-lz"><h2>Dentro le lezioni</h2><p class="muted">${sl.length} slide ne parlano${sl.length > 8 ? ", ecco le prime 8" : ""}.</p>${sl.slice(0, 8).map(x => { const at = x.n.length === x.tx.length ? x.n.indexOf(n) : -1; return `<a href="#/argomento/${x.t.id}/lezione/s${x.i + 1}" style="${kVars(topicClass(x.t))}"><b>${esc(x.h)}</b><small>${esc(x.t.titolo)}, slide ${x.i + 1}</small><span>${at >= 0 ? cut(x.tx, at, n.length) : esc(x.tx.slice(0, 120)) + "…"}</span></a>`; }).join("")}</section>`);
+      }).catch(() => null);
       const pr = n.length > 2 ? praIndex().filter(x => x.nh.includes(n) || x.n.includes(n)).sort((a, b) => b.nh.includes(n) - a.nh.includes(n)) : [];
-      if (pr.length) { if (!out.length && !sl.length) res.innerHTML = ""; res.insertAdjacentHTML(pr[0].nh.includes(n) ? "afterbegin" : "beforeend", `<section class="s-sl s-pr"><h2>Pratica e unità</h2><p class="muted">${pr.length} ${pr.length === 1 ? "risultato" : "risultati"}${pr.length > 8 ? ", ecco i primi 8" : ""}.</p>${pr.slice(0, 8).map(x => { const at = x.n.length === x.tx.length ? x.n.indexOf(n) : -1; return `<a href="${x.u}" style="${kVars(0)}"><b>${esc(x.h)}</b><small>${esc(x.k)}</small>${at >= 0 ? `<span>${cut(x.tx, at, n.length)}</span>` : ""}</a>`; }).join("")}</section>`); }
+      if (pr.length) { if (!out.length) res.innerHTML = ""; res.insertAdjacentHTML(pr[0].nh.includes(n) ? "afterbegin" : "beforeend", `<section class="s-sl s-pr"><h2>Pratica e unità</h2><p class="muted">${pr.length} ${pr.length === 1 ? "risultato" : "risultati"}${pr.length > 8 ? ", ecco i primi 8" : ""}.</p>${pr.slice(0, 8).map(x => { const at = x.n.length === x.tx.length ? x.n.indexOf(n) : -1; return `<a href="${x.u}" style="${kVars(0)}"><b>${esc(x.h)}</b><small>${esc(x.k)}</small>${at >= 0 ? `<span>${cut(x.tx, at, n.length)}</span>` : ""}</a>`; }).join("")}</section>`); }
       if (n.length > 2) spoIndex().then(ix => {
         if (!res.isConnected || norm(inp.value.trim()) !== n || $(".s-sp", res)) return;
         const hit = ix.filter(x => x.nh.includes(n) || x.n.includes(n)).sort((a, b) => b.nh.includes(n) - a.nh.includes(n)); if (!hit.length) return;
@@ -595,7 +597,7 @@
     tab = tab || "studia";
     const g = G[t.id];
         if (t.evidenza) { pageMetodo(t, game || (tab === "manuale" ? "c1" : "")); return; }
-    const hasLez = !!L[t.id];
+    const hasLez = !!LX[t.id];
     if (hasLez && tab === "studia") tab = "lezione";
     const tabs = [
       hasLez ? ["lezione", "Lezione", I.slides] : ["studia", "Studia", I.book],
@@ -940,8 +942,11 @@
   }
 
   /* ================= Lezione a slide ================= */
-  const L = window.LEZIONI || {};
+  const L = window.LEZIONI = window.LEZIONI || {}; /* si riempie quando si apre una lezione */
   const LAB = window.LAB || {};
+  const apriFig = f => carica("assets/illustrazioni.js").then(() => carica("assets/lezioni.js")).then(() => Promise.all((f || []).map(x => carica(`data/figure/${x}.js`))));
+  const apriLez = id => apriFig(LX[id].f).then(() => L[id] || carica(`data/lezioni/${id}.js`)).then(() => L[id]);
+  const sTit = (D, s) => s.t === "cover" ? D.titolo : String(s.h || s.title || "").replace(/\*+/g, "");
   const rich = s => esc(s).replace(/&lt;em&gt;/g, "<em>").replace(/&lt;\/em&gt;/g, "</em>");
   function slideHtml(s, i, n, deckTitle) {
     const bg = s.t === "key" || s.dark ? "dark" : s.bg || (i % 3 === 2 ? "blue" : "ivory");
@@ -1000,22 +1005,26 @@
         <button class="dbtn tts" id="dkTts" aria-label="Ascolta la slide" aria-pressed="false">${I.ear}<span>Ascolta</span></button>
         <button class="dbtn tx" id="dkIdx" aria-expanded="false" aria-controls="dkList">${sv('<path d="M4 6h16M4 12h16M4 18h10"/>')}<span>Indice</span></button>
         <button class="dbtn" id="dkFs" aria-label="Schermo intero">${sv('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>')}</button></div>
-      <div class="deck-stage" id="dkS">${D.slides.map((s, i) => `<section class="slide${i ? "" : " on"}" data-i="${i}" aria-hidden="${i ? "true" : "false"}">${slideHtml(s, i, n, D.titolo)}</section>`).join("")}</div>
+      <div class="deck-stage" id="dkS">${D.slides.map((s, i) => `<section class="slide${i ? "" : " on"}" data-i="${i}" aria-hidden="${i ? "true" : "false"}">${D.v === 2 ? LEZ.slide(s, i, D) + LEZ.spiega(s) : slideHtml(s, i, n, D.titolo)}</section>`).join("")}</div>
       <div class="deck-nav"><button class="dnav" id="dkPrev" aria-label="Slide precedente">${I.back}</button>
         <div class="deck-mid"><p id="dkT"></p><div class="deck-dots" aria-hidden="true">${D.slides.map((_, i) => `<i data-i="${i}"${i ? "" : ' class="on"'}></i>`).join("")}</div></div>
         <button class="dnav nx" id="dkNext" aria-label="Slide successiva">${I.arr}</button></div>
-      <div class="deck-index" id="dkList" hidden><ol>${D.slides.map((s, i) => `<li><button data-go="${i}"><span>${i + 1}</span>${esc(s.title)}</button></li>`).join("")}</ol></div>
+      <div class="deck-index" id="dkList" hidden><ol>${D.slides.map((s, i) => `<li><button data-go="${i}"><span>${i + 1}</span>${esc(sTit(D, s))}</button></li>`).join("")}</ol></div>
+      ${D.v === 2 ? '<div class="dk-sp" id="dkSp" aria-live="polite"></div>' : ""}
     </div>`;
   }
 
   function bindDeck(root, t) {
     const deck = $("#deck", root); if (!deck) return;
-    const slides = $$(".slide", deck), dots = $$(".deck-dots i", deck), n = slides.length;
+    const slides = $$(".slide", deck), dots = $$(".deck-dots i", deck), n = slides.length, D = L[t.id];
     let cur = 0;
     const key = "lez-" + t.id;
+    let pronto = false;
+    if (D.v === 2) $("#dkS", deck).addEventListener("click", e => LEZ.clic(e, sfx));
     const label = () => {
       dots.forEach((d, j) => { d.classList.toggle("on", j === cur); d.classList.toggle("ok", j < cur); });
-      $("#dkT", deck).innerHTML = cur < n - 1 ? `<span>Dopo:</span> ${esc(L[t.id].slides[cur + 1].title)}` : "Lezione finita: passa agli schemi";
+      $("#dkT", deck).innerHTML = cur < n - 1 ? `<span>Dopo:</span> ${esc(sTit(D, D.slides[cur + 1]))}` : "Lezione finita: passa agli schemi";
+      const sp = $("#dkSp", deck); if (sp) sp.innerHTML = LEZ.spiega(D.slides[cur]).replace(/^<div class="dia-sp">|<\/div>$/g, "");
     };
     label();
     const go = (k, dir) => {
@@ -1032,6 +1041,7 @@
       mem._pref[key] = k; save(); sfx("flip");
       if (k === n - 1) { markActive(); markStep(t.id, "lezione"); }
       if (deck._onGo) deck._onGo(k);
+      if (pronto && !document.fullscreenElement && !deck.classList.contains("fake-fs") && deck.getBoundingClientRect().top < 40) deck.scrollIntoView({ block: "start" }); /* si riparte dall'alto della slide */
     };
     deck._go = go; deck._cur = () => cur;
     $("#dkPrev", deck).onclick = () => go(cur - 1);
@@ -1039,6 +1049,7 @@
     dots.forEach(d => d.onclick = () => go(Number(d.dataset.i)));
     const onKey = e => {
       if (e.altKey || e.ctrlKey || e.metaKey || deck.classList.contains("read") || $("#viewer").classList.contains("open") || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+      if (e.key === "PageDown" || e.key === "PageUp") { if (!document.fullscreenElement && !deck.classList.contains("fake-fs")) return; e.preventDefault(); return go(cur + (e.key === "PageDown" ? 1 : -1)); } /* telecomando per le presentazioni */
       if (e.key === "ArrowRight") go(cur + 1); else if (e.key === "ArrowLeft") go(cur - 1); else if (e.key === "Escape") showIdx(false);
     };
     document.addEventListener("keydown", onKey); stopOnLeave(() => document.removeEventListener("keydown", onKey));
@@ -1060,6 +1071,7 @@
     $("#dkP", deck).style.width = (1 / n * 100) + "%";
     const saved = mem._pref[key];
     if (saved > 0 && saved < n) go(saved, 1);
+    pronto = true;
     bindTts(deck, t);
   }
 
@@ -1068,6 +1080,11 @@
     return `<button class="vid" data-m="${i}"><span class="vth dv"><i>${m.tipo === "audio" ? I.audio : I.play}</i></span><b>${esc(m.titolo)}</b><small>${m.tipo === "audio" ? "Podcast" : "Video"} del prof.</small></button>`;
   }
   function tabLezione(body, t, sub) {
+    if (!L[t.id] || !window.LEZ) {
+      body.innerHTML = `<p class="dia-wait" role="status">Apro la lezione…</p>`;
+      apriLez(t.id).then(() => { if (body.isConnected && $(".dia-wait", body)) tabLezione(body, t, sub); }).catch(() => { if (body.isConnected) body.innerHTML = `<div class="empty">Non riesco ad aprire la lezione. Controlla la connessione e riprova.<br><button class="btn small" style="margin-top:14px" type="button" onclick="location.reload()">Riprova</button></div>`; });
+      return;
+    }
     const m = t.materiali || [];
     const vids = m.map((x, i) => [x, i]).filter(([x]) => ["yt", "video", "audio"].includes(x.tipo));
     const docs = m.map((x, i) => [x, i]).filter(([x]) => ["pdf", "slides", "link", "form", "la"].includes(x.tipo));
@@ -1144,7 +1161,7 @@
     const m = t.materiali || [], out = [];
     const vi = m.findIndex(x => ["yt", "video", "audio"].includes(x.tipo));
     if (vi >= 0) out.push({ k: "video", s: "Video", h: m[vi].tipo === "audio" ? "Ascolta il podcast" : "Guarda il video", min: 10, href: `#/argomento/${t.id}/lezione/video` });
-    out.push(L[t.id] ? { k: "lezione", s: "Lezione", h: "Leggi la lezione", min: Math.max(10, Math.round(L[t.id].slides.length * 1.3)), href: `#/argomento/${t.id}/lezione` } : { k: "lezione", s: "Materiali", h: "Studia i materiali", min: 20, href: `#/argomento/${t.id}/studia` });
+    out.push(LX[t.id] ? { k: "lezione", s: "Lezione", h: "Leggi la lezione", min: LX[t.id].m, href: `#/argomento/${t.id}/lezione` } : { k: "lezione", s: "Materiali", h: "Studia i materiali", min: 20, href: `#/argomento/${t.id}/studia` });
     if (MN[t.id]) out.push({ k: "manuale", s: "Manuale", h: "Studia il mini manuale", min: manMin(t.id), href: `#/argomento/${t.id}/manuale` });
     if (S[t.id]) out.push({ k: "schema", s: "Schema", h: "Guarda lo schema", min: 5, href: `#/argomento/${t.id}/schemi` });
     if (G[t.id]) out.push({ k: "quiz", s: "Quiz", h: "Fai il quiz", min: Math.max(5, Math.ceil(G[t.id].quiz.length * .6)), href: `#/argomento/${t.id}/gioca/quiz` });
@@ -1194,7 +1211,7 @@
 
   /* ---------- Accessibilità: banner in home ---------- */
   function a11yHtml(lastT) {
-    const lz = lastT && L[lastT.id] ? lastT.id : "sistema-scheletrico";
+    const lz = lastT && LX[lastT.id] ? lastT.id : "sistema-scheletrico";
     return `<section class="wrap section"><div class="a11y rv">
       <div class="a11y-h"><span class="a11y-ic">${I.access}</span><div><h2>Leggi meglio, ascolta, studia a modo tuo</h2><p class="a11y-s">Accessibilità per DSA e per tutti</p></div></div>
       <div class="a11y-g">
@@ -1299,7 +1316,7 @@
     const speak = k => {
       const my = ++tok; try { synth.cancel(); } catch (e) { /* niente */ }
       slides.forEach((s, j) => s.classList.toggle("speaking", j === k && deck.classList.contains("read")));
-      const parts = slideParts(slides[k]); let i = 0;
+      const D = L[t.id], parts = D.v === 2 ? [sTit(D, D.slides[k])].concat(k ? LEZ.piatto(D.slides[k]) : [D.sottotitolo]).map(x => x.replace(/→/g, ", ").replace(/≈/g, "circa ").replace(/×/g, " per ").replace(/–/g, " - ")) : slideParts(slides[k]); let i = 0;
       const next = () => {
         if (!on || my !== tok) return;
         if (i >= parts.length) {
@@ -1353,8 +1370,9 @@
   }
   function pageStampa(id) {
     const t = byId[id];
-    if (!t || !L[t.id]) return pageHome();
+    if (!t || !LX[t.id]) return pageHome();
     setK(topicClass(t));
+    if (!L[t.id] || !window.LEZ) { app.innerHTML = `<p class="dia-wait" role="status">Preparo le pagine…</p>`; apriLez(id).then(() => { if ($(".dia-wait", app)) pageStampa(id); }).catch(() => { app.innerHTML = `<p class="dia-wait">Non riesco a caricare la lezione. Controlla la connessione e riprova.</p>`; }); return; }
     const Z = L[t.id], fonti = Z.slides.find(s => s.t === "fonti"), Q = D[t.id] || [];
     const d = new Date().toLocaleDateString("it-IT");
     app.innerHTML = `
@@ -1365,12 +1383,12 @@
       </section>
       <article class="sheet">
         <header class="sh-h"><p>Scienze motorie e sportive · ${esc(classLabel(t.classi))} · Prof. Andrea Bertelli · Liceo Galilei Verona</p>
-          <h1>${esc(t.titolo)}</h1><p class="sh-sub">${esc(Z.titolo)}: ${esc(Z.sottotitolo)}</p></header>
+          <h1>${esc(t.titolo)}</h1><p class="sh-sub">${esc(Z.titolo)}${Z.v === 2 ? "." : ":"} ${esc(Z.sottotitolo)}</p></header>
         ${(t.obiettivi || []).length ? `<section class="sh-box"><h2>Che cosa devi sapere</h2><ol>${t.obiettivi.map(o => `<li>${esc(o)}</li>`).join("")}</ol></section>` : ""}
-        ${Z.slides.map(slidePrint).join("")}
+        ${Z.v === 2 ? LEZ.stampa(Z) : Z.slides.map(slidePrint).join("")}
         ${(t.sintesi || []).length ? `<section class="sh-s"><h2>Parole chiave</h2><dl class="sh-dl">${t.sintesi.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}</dl></section>` : ""}
         ${Q.length ? `<section class="sh-s sh-q"><h2>Domande per il ripasso</h2>${Q.map(([q, r], i) => `<div class="sh-qa"><p><b>${i + 1}. ${esc(q)}</b></p><p>${esc(r)}</p></div>`).join("")}</section>` : ""}
-        ${fonti ? `<section class="sh-s sh-fonti"><h2>Fonti</h2><ul>${fonti.items.map(x => `<li>${esc(x)}</li>`).join("")}</ul></section>` : ""}
+        ${fonti ? `<section class="sh-s sh-fonti"><h2>Fonti</h2><ul>${(fonti.l || fonti.items).map(x => `<li>${esc(x)}</li>`).join("")}</ul></section>` : ""}
         <footer class="sh-foot">Studiare Scienze Motorie e Sportive · sintesi stampata il ${d}</footer>
       </article>`;
     $("#prBtn").onclick = () => window.print();
@@ -1949,7 +1967,7 @@
   /* ================= Verso la verifica: piano di studio giorno per giorno ================= */
   function planTasks(t) {
     const out = [], id = t.id, a = `#/argomento/${id}`;
-    out.push({ h: L[id] ? "Studia la lezione" : "Studia i materiali", s: "Leggi una volta, poi chiudi e ripeti a voce i punti chiave.", href: a + (L[id] ? "/lezione" : "/studia"), done: pathDone(id, "lezione") });
+    out.push({ h: LX[id] ? "Studia la lezione" : "Studia i materiali", s: "Leggi una volta, poi chiudi e ripeti a voce i punti chiave.", href: a + (LX[id] ? "/lezione" : "/studia"), done: pathDone(id, "lezione") });
     if (MN[id]) out.push({ h: "Studia il mini manuale", s: "Un capitolo alla volta: rispondi alla domanda prima di guardare la soluzione.", href: a + "/manuale", done: pathDone(id, "manuale") });
     if (S[id]) out.push({ h: "Ripassa con gli schemi", s: "Copri lo schema e prova a rifarlo sul quaderno.", href: a + "/schemi", done: pathDone(id, "schema") });
     if (G[id]) out.push({ h: "Flashcard", s: "Rispondi a voce prima di girare la carta.", href: a + "/ripassa", done: getBest(id, "flash") > 0 });
@@ -2197,43 +2215,47 @@
 
   /* ================= Mini manuali (testi in data/manuali/*.md, caricati solo quando servono) ================= */
   const MN = window.MANUALI || {};
-  const manMem = id => { mem._man = mem._man || {}; const m = mem._man[id] = mem._man[id] || {}; m.s = m.s || {}; return m; };
-  const manSt = id => { const n = MN[id].c.length, st = (mem._man && mem._man[id] && mem._man[id].s) || {}, k = Object.keys(st).filter(i => i < n); return { n, done: k.length, bad: k.filter(i => st[i] === 0).map(Number) }; };
+  const manMem = id => { mem._man = mem._man || {}; const m = mem._man[id] = mem._man[id] || {}, v = MN[id].v || 1; if ((m.v || 1) !== v) { m.s = {}; m.p = 0; m.v = v; } m.s = m.s || {}; return m; }; /* capitoli cambiati: si riparte, restano le risposte scritte */
+  const manSt = id => { const n = MN[id].c.length, mm = (mem._man && mem._man[id]) || {}, st = ((mm.v || 1) === (MN[id].v || 1) && mm.s) || {}, k = Object.keys(st).filter(i => i < n); return { n, done: k.length, bad: k.filter(i => st[i] === 0).map(Number) }; };
   const manMin = id => Math.max(5, Math.round(MN[id].w / 170));
   const manCache = {};
   function parseMan(src) {
-    const M = { prima: [], cap: [], errori: [], collega: [], voce: [], fonti: [] }; let sez = "", cur = null, li = null;
+    const M = { prima: [], cap: [], breve: [], parole: [], errori: [], collega: [], voce: [], fonti: [] }; let sez = "", cur = null, li = null;
     src.split(/\r?\n/).forEach(l => {
       l = l.trim(); if (!l) { li = null; return; }
       let m;
       if ((m = l.match(/^## (\w+)$/))) { sez = m[1]; cur = null; return; }
       if (sez) {
-        if (sez === "errori") M.errori.push(l.split(" => ")); else if (sez === "collega") { const i = l.indexOf(":"); M.collega.push([l.slice(0, i), l.slice(i + 1).trim()]); } else if (M[sez]) M[sez].push(l);
+        if (sez === "errori") M.errori.push(l.split(" => ")); else if (sez === "parole") M.parole.push(l.split(" = ")); else if (sez === "collega") { const i = l.indexOf(":"); M.collega.push([l.slice(0, i), l.slice(i + 1).trim()]); } else if (M[sez]) M[sez].push(l);
         return;
       }
       if ((m = l.match(/^# (.+)$/))) { cur = { h: m[1], b: [], q: "", a: "" }; M.cap.push(cur); li = null; return; }
       if (!cur) { if ((m = l.match(/^(\w+): (.+)$/))) M[m[1]] = m[1] === "prima" ? m[2].split(", ") : m[2]; return; }
       if ((m = l.match(/^\? (.+?) \|\| (.+)$/))) { cur.q = m[1]; cur.a = m[2]; return; }
-      if ((m = l.match(/^\[fig (\S+)\] ?(.*)$/))) { cur.b.push({ t: "fig", k: m[1], c: m[2] }); li = null; return; }
-      if ((m = l.match(/^\[(esempio|sport|attenzione|formula)\] (.+?) \| (.+)$/))) { cur.b.push({ t: m[1], h: m[2], p: m[3] }); li = null; return; }
+      if ((m = l.match(/^\[fig (\S+)\] ?(.*?)(?: @ (.+))?$/))) { cur.b.push({ t: "fig", k: m[1], c: m[2], f: m[3] }); li = null; return; }
+      if ((m = l.match(/^\[tab\] ?(.*)$/))) { li = { t: "tab", h: m[1], r: [] }; cur.b.push(li); return; }
+      if (l[0] === "|" && li && li.t === "tab") { li.r.push(l.replace(/^\|\s*|\s*\|$/g, "").split(/\s*\|\s*/)); return; }
+      if ((m = l.match(/^\[caso\] (.+?) \| (.+?) \|\| (.+)$/))) { cur.b.push({ t: "caso", h: m[1], p: m[2], a: m[3] }); li = null; return; }
+      if ((m = l.match(/^\[(esempio|sport|attenzione|formula|appr|palestra|storia)\] (.+?) \| (.+)$/))) { cur.b.push({ t: m[1], h: m[2], p: m[3] }); li = null; return; }
       if ((m = l.match(/^(- |\d+\. )(.+)$/))) { const t = m[1] === "- " ? "ul" : "ol"; if (!li || li.t !== t) { li = { t, i: [] }; cur.b.push(li); } li.i.push(m[2]); return; }
       li = null; cur.b.push({ t: "p", p: l });
     });
     return M;
   }
-  const loadMan = id => manCache[id] || (manCache[id] = fetch(url(`data/manuali/${id}.md`)).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }).then(parseMan).catch(e => { delete manCache[id]; throw e; }));
+  const loadMan = id => manCache[id] || (manCache[id] = Promise.all([fetch(url(`data/manuali/${id}.md`)).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }), apriFig(MN[id].f)]).then(a => parseMan(a[0])).catch(e => { delete manCache[id]; throw e; }));
   const inl = x => esc(x).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*(.+?)\*/g, "<em>$1</em>");
   const plain = x => x.replace(/\*+/g, "");
   const capT = h => esc(h) + (/[?!:]$|: /.test(h) ? "" : ":");
-  const BOX = { esempio: "Esempio", sport: "Nello sport", attenzione: "Attenzione" };
-  function manBlock(b) {
+  const BOX = { esempio: "Esempio", sport: "Nello sport", attenzione: "Attenzione", appr: "Per chi vuole saperne di più", palestra: "Prova in palestra", storia: "Una storia", caso: "Caso da risolvere" };
+  function manBlock(b, sol) { /* sol: elenco delle soluzioni, solo nella stampa */
     if (b.t === "p") return `<p>${inl(b.p)}</p>`;
     if (b.t === "ul" || b.t === "ol") return `<${b.t}>${b.i.map(x => `<li>${inl(x)}</li>`).join("")}</${b.t}>`;
-    if (b.t === "fig") { const v = (window.ILL || {})[b.k]; return v ? `<figure class="mn-fig"><div role="img" aria-label="${esc(plain(b.c))}">${v}</div>${b.c ? `<figcaption>${inl(b.c)}</figcaption>` : ""}</figure>` : ""; }
+    if (b.t === "fig") { const v = (window.ILL || {})[b.k]; return v ? `<figure class="mn-fig"><div role="img" aria-label="${esc(plain(b.c))}">${v}</div>${b.c ? `<figcaption>${inl(b.c)}${b.f ? `<small class="mn-src">${inl(b.f)}</small>` : ""}</figcaption>` : ""}</figure>` : ""; }
+    if (b.t === "tab") { const [th, ...r] = b.r; return `<div class="mn-tb">${b.h ? `<b>${inl(b.h)}</b>` : ""}<table><thead><tr>${th.map(x => `<th scope="col">${inl(x)}</th>`).join("")}</tr></thead><tbody>${r.map(q => `<tr>${q.map((x, k) => k ? `<td data-h="${esc(plain(th[k] || ""))}">${inl(x)}</td>` : `<th scope="row">${inl(x)}</th>`).join("")}</tr>`).join("")}</tbody></table></div>`; }
     if (b.t === "formula") return `<div class="mn-fo"><b>${inl(b.h)}</b><span>${inl(b.p)}</span></div>`;
-    return `<div class="mn-box bx-${b.t}"><b><i>${BOX[b.t]}</i> ${inl(b.h)}</b><p>${inl(b.p)}</p></div>`;
+    return `<div class="mn-box bx-${b.t}"><b><i>${BOX[b.t]}</i> ${inl(b.h)}</b>${b.p.split(" // ").map(x => `<p>${inl(x)}</p>`).join("")}${b.a ? (sol ? `<p class="mp-so"><b>Soluzione ${sol.push(b.a)} in fondo.</b></p>` : `<details class="mn-ca"><summary>Mostra la soluzione</summary>${b.a.split(" // ").map(x => `<p>${inl(x)}</p>`).join("")}</details>`) : ""}</div>`;
   }
-  const manText = c => [c.h].concat(c.b.flatMap(b => b.t === "p" ? [b.p] : b.i ? b.i : b.t === "fig" ? [] : [b.h + ".", b.p])).map(plain);
+  const manText = c => [c.h].concat(c.b.flatMap(b => b.t === "p" ? [b.p] : b.i ? b.i : b.t === "fig" ? [] : b.t === "tab" ? [b.h + "."].concat(b.r.slice(1).map(r => r.map((x, k) => k ? `${b.r[0][k]}: ${x}` : x).join(", ") + ".")) : [b.h + ".", ...b.p.split(" // ")])).filter(x => x && x !== ".").map(plain);
   const voceIt = () => { const vs = (speechSynthesis.getVoices() || []).filter(v => /^it/i.test(v.lang)); return vs.find(v => v.localService) || vs[0]; };
   /* legge ad alta voce un capitolo; un secondo tocco ferma */
   function bindSay(btn, parts) {
@@ -2272,12 +2294,15 @@
             <textarea id="mnA" rows="2" placeholder="Secondo me…">${esc(mm.a || "")}</textarea>
             ${M.prima.length ? `<p class="mn-pre">Ti aiuta sapere già: ${M.prima.map(k => `<a href="${link(k)}">${esc(byId[k].titolo)}</a>`).join(", ")}.</p>` : ""}</header>
           ${M.cap.map((c, i) => `<section class="mn-c" id="mnc${i}"><div class="mn-h"><h3>${capT(c.h)}</h3><button class="mn-say" type="button"></button></div>
-            ${c.b.map(manBlock).join("")}
+            ${c.b.map(b => manBlock(b)).join("")}
             <div class="mn-stop" data-i="${i}"><b>Fermati e rispondi</b><p>${inl(c.q)}</p>
               <button class="btn small mn-show" type="button" aria-expanded="false">Mostra la risposta</button>
               <div class="mn-ans" hidden><p>${inl(c.a)}</p><div class="mn-rate" role="group" aria-label="Com'è andata?"><button type="button" data-v="1">${I.check} La sapevo</button><button type="button" data-v="0">${I.flip} Da rivedere</button></div></div></div></section>`).join("")}
-          <section class="mn-c mn-end" id="mncfine"><div class="mn-h"><h3>Gli errori più comuni:</h3></div>
+          <section class="mn-c mn-end" id="mncfine">${M.breve.length ? `<div class="mn-h"><h3>In breve:</h3></div><ul>${M.breve.map(x => `<li>${inl(x)}</li>`).join("")}</ul>` : ""}
+            ${M.parole.length ? `<div class="mn-h"><h3>Le parole da saper definire:</h3></div><dl class="mn-pa">${M.parole.map(([a, b]) => `<div><dt>${inl(a)}</dt><dd>${inl(b)}</dd></div>`).join("")}</dl>` : ""}
+            <div class="mn-h"><h3>Gli errori più comuni:</h3></div>
             <dl class="mn-err">${M.errori.map(([a, b]) => `<div><dt>«${inl(a.replace(/\.$/, ""))}»</dt><dd>${inl(b)}</dd></div>`).join("")}</dl>
+            ${(D[id] || []).length ? `<div class="mn-h"><h3>Le domande dell'interrogazione:</h3></div><p>Rispondi a voce, poi apri e controlla.</p><ul class="mn-iq">${D[id].map(([q, a]) => `<li><details><summary>${esc(q)}</summary><p>${esc(a)}</p></details></li>`).join("")}</ul>` : ""}
             <div class="mn-h"><h3>Spiegalo in un minuto:</h3></div>
             <p>Chiudi gli occhi e prova a esporre tutto l'argomento a voce, come all'interrogazione. Poi confronta con questo esempio.</p>
             <details class="mn-voce"><summary>Leggi l'esempio</summary>${M.voce.map(x => `<p>${inl(x)}</p>`).join("")}<button class="mn-say" type="button"></button></details>
@@ -2343,12 +2368,16 @@
 
   /* versione da stampare: le risposte sono in fondo, così ci si può mettere alla prova sulla carta */
   function manPrint(t, M) {
+    const sol = [], Q = D[t.id] || [];
     return `<section class="mp"><header class="sh-h"><p>Scienze motorie e sportive · Mini manuale · ${esc(classLabel(t.classi))} · Prof. Andrea Bertelli · Liceo Galilei Verona</p><h1>${esc(t.titolo)}</h1></header>
       <div class="sh-box"><h2>${esc(M.domanda)}</h2><p>${inl(M.perche)}</p></div>
-      ${M.cap.map((c, i) => `<section class="mp-c"><h2>${i + 1}. ${capT(c.h)}</h2>${c.b.map(manBlock).join("")}<p class="mp-q"><b>Fermati e rispondi.</b> ${inl(c.q)}</p></section>`).join("")}
+      ${M.cap.map((c, i) => `<section class="mp-c"><h2>${i + 1}. ${capT(c.h)}</h2>${c.b.map(b => manBlock(b, sol)).join("")}<p class="mp-q"><b>Fermati e rispondi.</b> ${inl(c.q)}</p></section>`).join("")}
+      ${M.breve.length ? `<section class="mp-c"><h2>In breve:</h2><ul>${M.breve.map(x => `<li>${inl(x)}</li>`).join("")}</ul></section>` : ""}
+      ${M.parole.length ? `<section class="mp-c"><h2>Le parole da saper definire:</h2><dl class="sh-dl">${M.parole.map(([a, b]) => `<dt>${inl(a)}</dt><dd>${inl(b)}</dd>`).join("")}</dl></section>` : ""}
       <section class="mp-c"><h2>Gli errori più comuni:</h2><table><thead><tr><th>Si sente dire</th><th>In realtà</th></tr></thead><tbody>${M.errori.map(([a, b]) => `<tr><td>${inl(a)}</td><td>${inl(b)}</td></tr>`).join("")}</tbody></table></section>
       <section class="mp-c"><h2>Spiegalo in un minuto:</h2>${M.voce.map(x => `<p>${inl(x)}</p>`).join("")}</section>
-      <section class="mp-c mp-r"><h2>Risposte:</h2><p><b>Domanda guida.</b> ${inl(M.risposta)}</p><ol>${M.cap.map(c => `<li>${inl(c.a)}</li>`).join("")}</ol></section>
+      ${Q.length ? `<section class="mp-c"><h2>Le domande dell'interrogazione:</h2>${Q.map(([q, a]) => `<p><b>${esc(q)}</b> ${esc(a)}</p>`).join("")}</section>` : ""}
+      <section class="mp-c mp-r"><h2>Risposte:</h2><p><b>Domanda guida.</b> ${inl(M.risposta)}</p><ol>${M.cap.map(c => `<li>${inl(c.a)}</li>`).join("")}</ol>${sol.length ? `<h2>Soluzioni dei casi:</h2><ol>${sol.map(x => `<li>${inl(x.replace(/ \/\/ /g, " "))}</li>`).join("")}</ol>` : ""}</section>
       <section class="mp-c sh-fonti"><h2>Per approfondire:</h2><ul>${M.fonti.map(x => `<li>${inl(x)}</li>`).join("")}</ul></section></section>`;
   }
   function pageStampaMan(ids, tit, back) {

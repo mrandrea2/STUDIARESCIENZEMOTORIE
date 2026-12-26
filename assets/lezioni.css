@@ -1,0 +1,147 @@
+/* LEZIONI v2 — slide, spiegazione, blocchi nuovi dei manuali (motore in assets/lezioni.js).
+   Fondo con un significato: avorio = spiego, blu notte = pensa, corallo = prova tu. Misure in cqw: la slide cresce con lo schermo. */
+.deck { --so: #E2532F; display: flex; flex-direction: column; }
+.fgl { display: block; width: 100%; height: auto; }
+.fgl text { font-family: var(--sans); }
+
+.dia { --ink: #172038; --nv: #14213F; --ac: #B5341A; --ri: #CFC6B0; position: relative; display: flex; flex-direction: column; padding: 26px 20px 46px; color: var(--ink); background: #F5F2EA; font-family: var(--serif); }
+.dia.fo-blu { --ink: #EEF1F8; --nv: #fff; --ac: #FFB199; --ri: #3B4A72; background: #14213F; }
+.dia.fo-cor { --ink: #fff; --nv: #fff; --ac: #fff; --ri: #E39581; background: #B93A1B; }
+.dia p, .dia ul, .dia ol, .dia dl { margin: 0; }
+.dia-et { font-family: var(--sans); font-weight: 700; font-size: 1rem; line-height: 1.3; color: var(--ac); }
+.dia-et + .dia-t { margin-top: 4px; }
+.dia-t { margin: 0 0 16px; font-family: var(--sans); font-weight: 900; font-size: clamp(1.5rem, 6.6vw, 1.95rem); line-height: 1.12; letter-spacing: -.015em; color: var(--nv); text-wrap: balance; }
+.dia-b { display: grid; gap: 20px; flex: 1; align-content: start; }
+.dia-x { display: grid; gap: 14px; align-content: start; min-width: 0; }
+.dia-x > p { font-size: 1.16rem; line-height: 1.48; }
+.dia b { font-weight: 700; color: var(--nv); }
+.dia em { font-style: italic; }
+.dia-l { list-style: none; padding: 0; display: grid; gap: 11px; }
+.dia-l li { position: relative; padding-left: 20px; font-size: 1.12rem; line-height: 1.42; }
+.dia-l li::before { content: ""; position: absolute; left: 0; top: .52em; width: 9px; height: 9px; border-radius: 50%; background: var(--ac); }
+.dia-f { margin: 0; min-width: 0; align-self: center; }
+.dia-f svg { display: block; width: 100%; height: auto; max-width: 460px; margin: 0 auto; }
+.dia-f figcaption { margin-top: 8px; font-family: var(--sans); font-size: .95rem; line-height: 1.35; font-weight: 600; text-align: center; color: var(--ink); }
+.dia-f small { display: block; margin-top: 3px; font-size: .84rem; font-weight: 500; opacity: .82; }
+/* un disegno chiaro resta leggibile anche sulle slide scure */
+.fo-blu .dia-f > div, .fo-cor .dia-f > div { background: #F5F2EA; border-radius: 14px; padding: 14px; color: #14213F; }
+.dia-pie { position: absolute; left: 20px; right: 20px; bottom: 14px; display: flex; justify-content: space-between; font-family: var(--sans); font-size: .82rem; font-weight: 600; color: var(--ink); opacity: .72; }
+
+/* copertina */
+.dia.dia-cover { padding: 0; background: #14213F; }
+.dia-cl { padding: 34px 22px 26px; color: #fff; }
+.dia-cl h2 { margin: 0 0 12px; font-family: var(--sans); font-weight: 900; font-size: clamp(2.1rem, 10vw, 3rem); line-height: 1.02; letter-spacing: -.025em; color: #fff; text-wrap: balance; }
+.dia-cl p { font-size: 1.25rem; line-height: 1.4; color: #DCE3F2; }
+.dia-cl small { display: flex; align-items: center; gap: 12px; margin-top: 24px; font-family: var(--sans); font-size: .95rem; font-weight: 600; color: #DCE3F2; }
+.dia-cl img { width: auto; height: 42px; border-radius: 6px; background: #fff; padding: 3px; }
+.dia-cr { display: grid; place-items: center; background: #F5F2EA; padding: 24px; }
+.dia-cf { margin: 0; width: 100%; } .dia-cf svg { display: block; width: 100%; max-width: 400px; height: auto; margin: 0 auto; }
+
+/* passi, confronti, tabelle, conti */
+.dia-p { list-style: none; padding: 0; display: grid; }
+.dia-p li { position: relative; padding: 0 0 16px 48px; }
+.dia-p li:not(:last-child)::before { content: ""; position: absolute; left: 16px; top: 34px; bottom: 0; width: 2px; background: var(--ri); }
+.dia-p i { position: absolute; left: 0; top: 0; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: #CF4226; color: #fff; font: 800 1.02rem/1 var(--sans); }
+.dia-p b { display: block; padding-top: 5px; font-family: var(--sans); font-weight: 800; font-size: 1.1rem; line-height: 1.25; }
+.dia-p span { display: block; margin-top: 3px; font-size: 1.07rem; line-height: 1.4; }
+.dia-c { display: grid; gap: 18px; }
+.dia-c > div { border-top: 4px solid #CF4226; padding-top: 10px; } .dia-c > div:nth-child(even) { border-color: #2F5FB8; } .dia-c > div:nth-child(3) { border-color: var(--nv); }
+.dia-c b { font-family: var(--sans); font-weight: 800; } .dia-c > div > b { display: block; margin-bottom: 8px; font-size: 1.2rem; line-height: 1.2; }
+.dia-c ul { padding-left: 1.05em; display: grid; gap: 7px; } .dia-c li { font-size: 1.07rem; line-height: 1.4; } .dia-c li::marker { color: var(--ac); } .dia-c li b { font-family: inherit; font-weight: 700; }
+.dia-tb table { width: 100%; border-collapse: collapse; font-size: 1.05rem; line-height: 1.35; }
+.dia-tb th, .dia-tb td { padding: 10px 12px 10px 0; text-align: left; vertical-align: top; border-bottom: 1.5px solid var(--ri); }
+.dia-tb thead th { font-family: var(--sans); font-weight: 800; font-size: .98rem; color: var(--ac); border-bottom: 2.5px solid var(--nv); }
+.dia-tb tbody th { font-family: var(--sans); font-weight: 800; color: var(--nv); }
+.dia-fo { font-family: var(--sans); font-weight: 800; font-size: 1.3rem !important; line-height: 1.25 !important; color: var(--ac); }
+.dia-k { display: grid; } .dia-k div { display: grid; gap: 2px; padding: 9px 0; border-top: 1.5px solid var(--ri); }
+.dia-k dt { font-size: 1.05rem; line-height: 1.35; } .dia-k dd { margin: 0; font-family: var(--sans); font-weight: 800; font-size: 1.12rem; color: var(--nv); }
+.dia-e { font-weight: 700; }
+
+/* prova tu, quiz, caso, vero o falso */
+.dia-n { padding-left: 1.35em; display: grid; gap: 10px; } .dia-n li { font-size: 1.13rem; line-height: 1.42; padding-left: 4px; } .dia-n li::marker { font-family: var(--sans); font-weight: 800; color: var(--ac); }
+.dia-sv { justify-self: start; min-height: 48px; padding: 0 20px; border: 0; border-radius: 12px; background: #fff; color: #14213F; font: 800 1.05rem/1.2 var(--sans); cursor: pointer; }
+.dia-ss { padding: 14px 16px; border-radius: 12px; background: #fff; } .dia-ss p { color: #172038; font-size: 1.1rem; line-height: 1.45; } .dia-ss p + p { margin-top: 8px; } .dia-ss b { color: #14213F; }
+.dia-o { display: grid; gap: 9px; }
+.dia-o button { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: center; width: 100%; min-height: 54px; padding: 9px 14px 9px 10px; border: 2px solid #5B6B96; border-radius: 12px; background: transparent; color: #fff; font: 600 1.08rem/1.3 var(--sans); text-align: left; cursor: pointer; }
+.dia-o i { width: 34px; height: 34px; border-radius: 8px; display: grid; place-items: center; background: #2B3A63; font: 800 1rem/1 var(--sans); }
+.dia-o .si { background: #0B6B4C; border-color: #59D3A6; } .dia-o .si i { background: #084B35; }
+.dia-o .no { background: #7E2A16; border-color: #FF9E84; } .dia-o .no i { background: #591B0D; }
+.dia-pq { padding: 13px 16px; border-radius: 12px; background: #F5F2EA; color: #172038; } .dia-pq b { color: #14213F; }
+.dia-mt { display: grid; } .dia-mt button { width: 100%; padding: 13px 34px 13px 0; border: 0; border-top: 1.5px solid var(--ri); background: transparent; color: var(--ink); font: inherit; text-align: left; cursor: pointer; position: relative; }
+.dia-mt button:last-child { border-bottom: 1.5px solid var(--ri); }
+.dia-mt button > b { display: block; font-family: var(--sans); font-weight: 700; font-size: 1.12rem; line-height: 1.32; }
+.dia-mt button::after { content: "?"; position: absolute; right: 2px; top: 12px; width: 26px; height: 26px; border-radius: 50%; background: #2B3A63; color: #fff; display: grid; place-items: center; font: 800 1rem/1 var(--sans); } .dia-mt [aria-expanded=true]::after { content: "–"; }
+.dia-mt span { display: block; margin-top: 7px; font-size: 1.07rem; line-height: 1.42; } .dia-mt span[hidden] { display: none; } .dia-mt strong { font-family: var(--sans); } .dia-mt .ve { color: #7CE3BD; } .dia-mt .fa { color: #FFB199; }
+.dia-ft { padding-left: 1.1em; display: grid; gap: 8px; } .dia-ft li { font-size: 1.02rem; line-height: 1.4; } .dia-ft li::marker { color: var(--ac); }
+.dia button:focus-visible, .dk-sp button:focus-visible { outline: 3px solid #F6C453; outline-offset: 2px; }
+
+/* spiegazione: sotto la slide in modalità slide, dentro la lezione in «Leggi tutto», nascosta a schermo intero */
+.dk-sp, .dia-sp { background: #fff; color: #172038; font-family: var(--serif); padding: 18px 20px 22px; }
+.dk-sp b:first-child, .dia-sp > b:first-child { display: block; margin-bottom: 6px; font-family: var(--sans); font-weight: 800; font-size: 1.02rem; color: #B5341A; }
+.dk-sp p, .dia-sp p { margin: 0; max-width: 72ch; font-size: 1.12rem; line-height: 1.55; } .dk-sp p + p, .dia-sp p + p { margin-top: 10px; } .dk-sp p b { color: #0B1530; }
+.dk-sp:empty { display: none; }
+.deck:not(.read) .dia-sp { display: none; } .deck.read .dk-sp { display: none; }
+.deck:fullscreen .dk-sp, .deck.fake-fs .dk-sp { display: none; }
+.deck.read .dia { min-height: 0; } .deck.read .dia-pie { opacity: .6; }
+.dia-wait { padding: 60px 0; text-align: center; font-weight: 700; }
+@media (max-width: 759px) { .deck .deck-nav { order: 3; } .deck .dk-sp { order: 2; } }
+
+@media (min-width: 760px) {
+  .dia { min-height: 56.25cqw; padding: 4.2cqw 4.6cqw 5.2cqw; }
+  .dia-et { font-size: 1.55cqw; } .dia-et + .dia-t { margin-top: .5cqw; }
+  .dia-t { font-size: 3.45cqw; margin-bottom: 2.4cqw; max-width: 26em; } .dia-t.lu { font-size: 3cqw; }
+  .dia-b { gap: 3.4cqw; align-content: center; } .dia:not(.cf) .dia-b { align-content: start; padding-top: .8cqw; } .dia-apri:not(.cf) { justify-content: center; } .dia-apri:not(.cf) .dia-b { flex: none; } .cf .dia-b { grid-template-columns: 1.02fr 1fr; align-items: center; } .gr .dia-b { grid-template-columns: .74fr 1.2fr; } .dia-tab .dia-b, .dia-miti .dia-b, .dia-fonti .dia-b { align-content: start; }
+  .dia-x { gap: 1.7cqw; align-content: center; }
+  .dia-x > p { font-size: calc(1.95cqw * var(--z, 1)); line-height: 1.45; max-width: 40em; } .dia:not(.cf) .dia-x > p { max-width: 46em; }
+  .dia-l { gap: 1.25cqw; } .dia-l li { font-size: calc(1.82cqw * var(--z, 1)); line-height: 1.38; padding-left: 2.1cqw; } .dia-l li::before { width: .85cqw; height: .85cqw; } .dia:not(.cf) .dia-l li { max-width: 50em; }
+  .dia-f svg { max-width: none; max-height: 38cqw; } .gr .dia-f svg { max-height: 41cqw; }
+  .dia-f figcaption { font-size: 1.4cqw; margin-top: .9cqw; } .dia-f small { font-size: 1.2cqw; }
+  .fo-blu .dia-f > div, .fo-cor .dia-f > div { padding: 1.6cqw; border-radius: 1.2cqw; } .fo-blu .dia-f svg, .fo-cor .dia-f svg { max-height: 34cqw; }
+  .dia-pie { left: 4.6cqw; right: 4.6cqw; bottom: 1.9cqw; font-size: 1.2cqw; }
+  .dia-cover { display: grid; grid-template-columns: 1.12fr 1fr; } .dia-cl { padding: 5cqw 4.6cqw; display: flex; flex-direction: column; justify-content: center; } .dia-cl h2 { font-size: 6cqw; margin-bottom: 2cqw; } .dia-cl p { font-size: 2.2cqw; } .dia-cl small { margin-top: 5cqw; font-size: 1.5cqw; } .dia-cl img { height: 5cqw; } .dia-cr { padding: 3cqw; } .dia-cf svg { max-width: none; max-height: 48cqw; }
+  .dia-apri .dia-t { font-size: 4.6cqw; max-width: 20em; } .dia-apri .dia-x > p { font-size: 2.2cqw; } .cf.dia-apri .dia-t { font-size: 3.9cqw; max-width: none; }
+  .dia:not(.cf) .dia-p { grid-auto-flow: column; grid-auto-columns: 1fr; gap: 0; } .dia:not(.cf) .dia-p li { padding: 5.2cqw 2cqw 0 0; } .dia:not(.cf) .dia-p li:not(:last-child)::before { left: 4.4cqw; right: .6cqw; top: 1.6cqw; bottom: auto; width: auto; height: .25cqw; }
+  .dia-p i { width: 3.4cqw; height: 3.4cqw; font-size: 1.7cqw; } .dia-p b { font-size: calc(1.85cqw * var(--z, 1)); padding-top: 0; } .dia-p span { font-size: calc(1.68cqw * var(--z, 1)); margin-top: .5cqw; }
+  .cf .dia-p li { padding: 0 0 1.5cqw 5cqw; } .cf .dia-p li:not(:last-child)::before { left: 1.6cqw; top: 3.6cqw; width: .25cqw; } .cf .dia-p b { padding-top: .5cqw; } .cf .dia-p span { margin-top: .15cqw; }
+  .dia-c { grid-auto-flow: column; grid-auto-columns: 1fr; gap: 3.4cqw; } .dia-c > div { border-top-width: .5cqw; padding-top: 1.3cqw; } .dia-c > div > b { font-size: calc(2.15cqw * var(--z, 1)); margin-bottom: 1cqw; } .dia-c ul { gap: .9cqw; } .dia-c li { font-size: calc(1.78cqw * var(--z, 1)); } .cf .dia-c { grid-auto-flow: row; gap: 1.8cqw; }
+  .dia-tb table { font-size: calc(1.68cqw * var(--z, 1)); } .dia-tb th, .dia-tb td { padding: 1.15cqw 1.6cqw 1.15cqw 0; } .dia-tb thead th { font-size: 1.55cqw; }
+  .dia-fo { font-size: 2.5cqw !important; } .dia-k div { grid-template-columns: 1fr auto; gap: 2cqw; align-items: baseline; padding: 1.05cqw 0; } .dia-k dt { font-size: calc(1.75cqw * var(--z, 1)); } .dia-k dd { font-size: calc(1.85cqw * var(--z, 1)); text-align: right; } .dia:not(.cf) .dia-k { max-width: 78cqw; }
+  .dia-n { gap: 1.25cqw; } .dia-n li { font-size: calc(1.85cqw * var(--z, 1)); } .dia-sv { min-height: 4.4cqw; padding: 0 2cqw; font-size: 1.6cqw; border-radius: 1cqw; } .dia-ss { padding: 1.5cqw 1.8cqw; } .dia-ss p { font-size: 1.75cqw; }
+  .dia-o { gap: 1.1cqw; } .dia:not(.cf) .dia-o { grid-template-columns: 1fr 1fr; } .dia-o button { min-height: 6.2cqw; font-size: calc(1.75cqw * var(--z, 1)); grid-template-columns: 3.4cqw 1fr; gap: 1.4cqw; padding: 1cqw 1.4cqw 1cqw 1.1cqw; } .dia-o i { width: 3.4cqw; height: 3.4cqw; font-size: 1.6cqw; } .dia-pq { font-size: 1.75cqw !important; padding: 1.4cqw 1.8cqw; max-width: none !important; }
+  .dia-mt button { padding: 1.35cqw 4cqw 1.35cqw 0; } .dia-mt button > b { font-size: calc(1.95cqw * var(--z, 1)); } .dia-mt span { font-size: calc(1.72cqw * var(--z, 1)); } .dia-mt button::after { width: 2.6cqw; height: 2.6cqw; font-size: 1.5cqw; top: 1.3cqw; }
+  .dia-ft { gap: 1cqw; } .dia-ft li { font-size: 1.5cqw; }
+  .dia:not(.cf) .dia-n { max-width: 80cqw; }
+  .dk-sp, .dia-sp { padding: 22px 34px 26px; } .dk-sp p, .dia-sp p { font-size: 1.16rem; }
+}
+/* tabelle sul telefono: ogni riga diventa una scheda */
+@media (max-width: 599px) {
+  .dia-tb thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .dia-tb table, .dia-tb tbody, .dia-tb tr, .dia-tb th, .dia-tb td { display: block; } .dia-tb tr { padding: 11px 0; border-top: 2px solid var(--nv); } .dia-tb tbody th, .dia-tb td { padding: 2px 0; border: 0; } .dia-tb tbody th { font-size: 1.15rem; }
+  .dia-tb td::before { content: attr(data-h) ": "; font-family: var(--sans); font-weight: 700; color: var(--ac); }
+}
+html.dsa .dia em { font-style: normal; text-decoration: underline; text-underline-offset: 3px; }
+html.big .dia-x > p, html.big .dia-l li, html.big .dk-sp p, html.big .dia-sp p { line-height: 1.6; }
+
+/* ---------- blocchi nuovi dei mini manuali ---------- */
+.mn-tb { margin: 6px 0 20px; } .mn-tb > b { display: block; margin-bottom: 6px; font-family: var(--sans); font-weight: 800; font-size: 1.05rem; line-height: 1.3; }
+.mn-tb table { width: 100%; border-collapse: collapse; font-size: 1.02rem; line-height: 1.4; } .mn-tb th, .mn-tb td { padding: 9px 12px 9px 0; text-align: left; vertical-align: top; border-bottom: 1px solid #CFC6B0; }
+.mn-tb thead th { font-family: var(--sans); font-weight: 800; font-size: .96rem; color: #B5341A; border-bottom: 2px solid #14213F; } .mn-tb tbody th { font-family: var(--sans); font-weight: 700; }
+@media (max-width: 599px) {
+  .mn-tb thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .mn-tb table, .mn-tb tbody, .mn-tb tr, .mn-tb th, .mn-tb td { display: block; } .mn-tb tr { padding: 10px 0; border-top: 2px solid #14213F; } .mn-tb tbody th, .mn-tb td { padding: 2px 0; border: 0; } .mn-tb tbody th { font-size: 1.1rem; }
+  .mn-tb td::before { content: attr(data-h) ": "; font-family: var(--sans); font-weight: 700; color: #B5341A; }
+}
+.mn-box p + p { margin-top: 8px; }
+.bx-palestra { background: #B93A1B; } .mn-sheet .bx-palestra > b, .mn-sheet .bx-palestra > b i, .mn-sheet .bx-palestra p, .mn-sheet .bx-palestra p b { color: #fff; }
+.bx-storia { background: transparent; border: 0; border-left: 4px solid #14213F; border-radius: 0; padding: 2px 0 2px 18px; }
+.bx-appr { background: #14213F; } .mn-sheet .bx-appr > b, .mn-sheet .bx-appr p, .mn-sheet .bx-appr p b { color: #fff; } .mn-sheet .bx-appr > b i { color: #A9C3F5; }
+.bx-caso { background: #F9E3DA; } .mn-sheet .bx-caso > b i { color: #A02C12; } .mn-ca { margin-top: 12px; } .mn-ca summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 800; color: #14213F; }
+.mn-br { margin: 18px 0 0; padding: 16px 18px; border-radius: 12px; background: #fff; } .mn-br ul { margin: 0; } .mn-br b:first-child { font-family: var(--sans); }
+.mn-pa { margin: 0; } .mn-pa div { padding: 9px 0; border-top: 1px solid #D5CDBA; } .mn-pa dt { font-family: var(--sans); font-weight: 800; } .mn-pa dd { margin: 2px 0 0; }
+.mn-iq { list-style: none; padding: 0 !important; } .mn-iq li { border-top: 1px solid #D5CDBA; margin: 0 !important; } .mn-iq summary { cursor: pointer; padding: 12px 0; font-weight: 700; line-height: 1.35; } .mn-iq p { margin-bottom: 12px; }
+.mn-src { display: block; margin-top: 3px; font-size: .84rem; font-weight: 500; }
+@media (min-width: 900px) { .mn-fig.larga { max-width: 600px; } }
+/* stampa */
+.sh-fig .fgl { width: 100%; height: auto; } .sh-fig small { display: block; } .sh-abc { list-style: upper-alpha; } .sh-r { color: #46506B; }
+.sheet .dia-tb table { font-size: .92rem; line-height: 1.35; } .sheet .dia-fo { color: #14213F; font-size: 1.15rem !important; } .sheet .dia-k div { display: flex; justify-content: space-between; gap: 14px; padding: 4px 0; border-top: 1px solid #D5D9E4; } .sheet .dia-l { list-style: disc; padding-left: 22px; display: block; } .sheet .dia-l li { padding: 0; font-size: inherit; line-height: inherit; margin: 2px 0; } .sheet .dia-l li::before { display: none; } .sheet .dia-n li, .sheet .dia-ft li { font-size: inherit; line-height: inherit; }
+.mp-s .bx-appr, .mp-s .bx-palestra, .mp-s .bx-caso { background: #F1F3F8; } .mp-s .bx-palestra { background: #FBE7DB; } .mp-s .bx-storia { background: #fff; border-left: 3px solid #14213F; } .mp-s .mn-box b, .mp-s .mn-box p, .mp-s .mn-box i { color: #172038 !important; } .mp-s .mn-tb table { font-size: .92em; } .mp-s .mn-tb thead th { background: transparent; } .mp-c .mn-fig.larga { width: 46%; }

@@ -237,13 +237,20 @@ window.MANUALI = {
  },
  "sistema-muscolare":{"q": "Perché il giorno dopo una lunga discesa in montagna le cosce fanno più male che dopo una salita?",
   "c": [
-   "Tre tipi di muscolo",
-   "Una matrioska di fibre",
+   "Che cosa fa un muscolo",
+   "Dal muscolo al sarcomero",
+   "La contrazione, passo per passo",
+   "I muscoli da conoscere",
    "I muscoli lavorano in squadra",
+   "Il dolore del giorno dopo",
    "Fibre lente e fibre veloci",
-   "Come il cervello dosa la forza"
+   "Come dosi la forza e come cresce il muscolo"
   ],
-  "w": 1176
+  "w": 3226,
+  "v": 2,
+  "f": [
+   "sistema-muscolare"
+  ]
  },
  "sistema-scheletrico":{"q": "Perché le ossa del braccio con cui un tennista gioca sono più robuste di quelle dell'altro braccio?",
   "c": [
