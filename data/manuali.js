@@ -52,12 +52,19 @@ window.MANUALI = {
  "apparato-digerente":{"q": "Perché un panino mangiato mezz'ora prima della partita può farti stare male?",
   "c": [
    "Quattro compiti, un solo tubo",
+   "Perché bisogna digerire",
    "Dalla bocca allo stomaco",
-   "L'intestino tenue: qui succede quasi tutto",
-   "L'intestino crasso e i suoi abitanti",
-   "Il fegato, la glicemia e lo sport"
+   "Il duodeno: arrivano i rinforzi",
+   "L'intestino tenue: qui si entra nel corpo",
+   "Il crasso e i suoi abitanti",
+   "Muscoli contro intestino",
+   "Mangiare con l'orologio"
   ],
-  "w": 1232
+  "w": 2551,
+  "v": 2,
+  "f": [
+   "apparato-digerente"
+  ]
  },
  "apparato-respiratorio":{"q": "Quando hai il fiatone, è davvero l'ossigeno che ti manca?",
   "c": [
@@ -233,12 +240,18 @@ window.MANUALI = {
  "le-capacita-coordinative":{"q": "Perché chi da piccolo ha praticato molti sport impara più in fretta un gesto nuovo?",
   "c": [
    "Forti non basta",
+   "Tre tipi di movimento",
    "Generali e speciali",
-   "Dal segnale al gesto",
    "L'equilibrio",
+   "Dal segnale al gesto",
+   "Giocare un attimo prima",
    "Come si allenano"
   ],
-  "w": 1154
+  "w": 2471,
+  "v": 2,
+  "f": [
+   "le-capacita-coordinative"
+  ]
  },
  "metodo-di-studio":{"q": "Perché a volte studi per ore e il giorno dopo ricordi poco?",
   "c": [
@@ -265,13 +278,19 @@ window.MANUALI = {
  "principi-per-una-sana-alimentazione":{"q": "Esistono cibi buoni e cibi cattivi?",
   "c": [
    "A che cosa serve mangiare",
-   "Le proporzioni",
-   "Il piatto e la giornata",
-   "L'acqua",
-   "Il peso e le parole giuste",
+   "Leggere un'etichetta",
+   "Carboidrati, grassi, proteine",
+   "Vitamine, minerali e fibra",
+   "Il piatto e la piramide",
+   "L'acqua e le altre bevande",
+   "Abitudini, corpo e parole giuste",
    "Buono anche per il pianeta"
   ],
-  "w": 1337
+  "w": 2459,
+  "v": 2,
+  "f": [
+   "principi-per-una-sana-alimentazione"
+  ]
  },
  "psicologia-dello-sport":{"q": "Perché un tiro libero che in allenamento entra nove volte su dieci può uscire all'ultimo secondo della finale?",
   "c": [
@@ -340,9 +359,15 @@ window.MANUALI = {
    "Da una sensazione a una misura",
    "Quando un test è buono",
    "Come si esegue bene",
-   "I test che farai",
-   "Leggere il risultato"
+   "Misurare un salto",
+   "Misurare la resistenza e il resto",
+   "Progresso o rumore?",
+   "Con chi ti confronti"
   ],
-  "w": 1162
+  "w": 2428,
+  "v": 2,
+  "f": [
+   "test-motori"
+  ]
  }
 };
