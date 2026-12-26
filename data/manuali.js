@@ -39,9 +39,13 @@ window.MANUALI = {
    "Bere",
    "Integratori: quando sì, quando no",
    "Il doping",
-   "Perché si cade nel doping"
+   "Quanto è diffuso, e perché"
   ],
-  "w": 1498
+  "w": 2199,
+  "v": 2,
+  "f": [
+   "alimentazione-e-sport-integratori-e-doping"
+  ]
  },
  "apparato-cardio-circolatorio":{"q": "Perché a riposo il cuore di un maratoneta può battere solo 45 volte al minuto?",
   "c": [
@@ -118,7 +122,11 @@ window.MANUALI = {
    "Gli sport e gli adattamenti",
    "Inclusione, diritti, identità"
   ],
-  "w": 1574
+  "w": 2234,
+  "v": 2,
+  "f": [
+   "disabilita-e-sport-le-paralimpiadi"
+  ]
  },
  "i-metabolismi-energetici":{"q": "Perché non puoi correre una maratona alla velocità dei 100 metri?",
   "c": [
@@ -289,11 +297,16 @@ window.MANUALI = {
    "Riconoscere non è ricordare",
    "Mettiti alla prova, non solo alla fine",
    "Dividi lo studio nei giorni",
+   "Che cosa funziona davvero",
    "Capire prima di memorizzare",
    "Attenzione, pause e sonno",
    "Il tuo giro di studio su questo sito"
   ],
-  "w": 1355
+  "w": 1937,
+  "v": 2,
+  "f": [
+   "metodo-di-studio"
+  ]
  },
  "pnei-lifestyle-e-salute":{"q": "Perché ci si ammala più facilmente dopo un periodo di forte stress?",
   "c": [

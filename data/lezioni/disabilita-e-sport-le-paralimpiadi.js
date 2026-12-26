@@ -1,84 +1,98 @@
-/* LEZIONE UNICA — Disabilità e sport, le Paralimpiadi
-   Fonti: «Oltre i limiti» (prof. Andrea Bertelli); «Sport e disabilità» (dott.ssa G. Cenci); OMS, ICF 2001; Convenzione ONU 2006. */
+/* Disabilità e sport, le Paralimpiadi. Fonti: materiali del prof. Bertelli e opere citate nell'ultima slide. */
 window.LEZIONI = window.LEZIONI || {};
 LEZIONI["disabilita-e-sport-le-paralimpiadi"] = {
+  v: 2,
   titolo: "Oltre i limiti",
-  sottotitolo: "Disabilità, inclusione e sport paralimpico",
+  sottotitolo: "Disabilità, sport paralimpico e il modo in cui costruiamo spazi, regole e parole",
   slides: [
-    { t: "cover", kicker: "Scienze motorie · Classe quinta", title: "Oltre i limiti", sub: "Disabilità, inclusione e sport paralimpico" },
+    { t: "cover", fig: "dp-cover", alt: "Un atleta in carrozzina da corsa, con il casco, piegato in avanti sulle ruote" },
 
-    { t: "cards", kicker: "Per cominciare", title: "Una parte della condizione umana", cards: [
-      { n: "1 su 6", h: "Persone nel mondo", p: "Vive con una forma di disabilità, secondo l'OMS." },
-      { n: "Tutti", h: "Prima o poi", p: "Quasi tutti, nella vita, vivremo una limitazione, anche temporanea." },
-      { n: "?", h: "La domanda", p: "La disabilità sta nella persona o nell'ambiente?", dark: true }
-    ] },
+    { t: "apri", h: "La disabilità sta nella persona o nell'ambiente?", p: ["Una ragazza in carrozzina arriva in palestra. Davanti all'ingresso ci sono tre gradini.", "La stessa ragazza, la stessa carrozzina, un'altra palestra: c'è una rampa. Che cosa è cambiato?"],
+      sp: "Prendi una posizione prima di andare avanti, e scrivi il perché. È una domanda che ha diviso medici, giuristi e movimenti per cinquant'anni, e la risposta ha cambiato leggi, città e regole dello sport. Alla fine la riprenderemo con uno strumento preciso, usato in tutto il mondo. È anche uno dei temi più ricchi per il colloquio d'esame." },
 
-    { t: "points", kicker: "Sguardi sulla disabilità", title: "Dal modello medico al modello sociale", fig: { svg: "modelli", cap: "Come è cambiato lo sguardo sulla disabilità" }, items: [
-      ["Modello medico:", "la disabilità è un problema individuale da curare."],
-      ["Modello sociale:", "la disabilità nasce dalle barriere dell'ambiente."],
-      ["Approccio bio-psico-sociale:", "il funzionamento dipende da salute, fattori personali e ambiente."],
-      ["Le parole contano:", "«persona con disabilità»: la disabilità è una dimensione, non tutta la persona."]
-    ] },
+    { t: "prova", min: 12, h: "La palestra vista da un'altra altezza", l: ["A gruppi, con metro e carta: percorrete la strada dall'ingresso della scuola alla palestra e agli spogliatoi.", "Segnate gradini, porte più strette di 80 centimetri, maniglie alte, cartelli piccoli, rumori forti.", "Per ogni ostacolo scrivete **chi** ferma e **quanto costerebbe** toglierlo."],
+      os: ["Molti ostacoli costano poco o niente: zaini per terra, un cartello, una porta chiusa.", "Alcuni li nota solo chi li incontra ogni giorno.", "Parecchi danno fastidio anche a chi ha le stampelle o un passeggino."],
+      sp: "Non fingete di essere persone con disabilità, per esempio bendandovi e girando per i corridoi: dopo dieci minuti si prova smarrimento, che non assomiglia alla vita di chi ha imparato a muoversi così. Meglio **misurare** e, se possibile, chiedere a chi lo sa. La mappa che ottenete è un documento vero: consegnatela al Consiglio d'istituto. È educazione civica in senso letterale." },
 
-    { t: "points", kicker: "L'ICF", title: "La classificazione dell'OMS", bg: "blue", fig: { svg: "icf", cap: "Il modello ICF" }, items: [
-      ["1980 · ICIDH:", "menomazione → disabilità → handicap: una visione «al negativo»."],
-      ["2001 · ICF:", "si parla di funzionamento: funzioni e strutture del corpo, attività, partecipazione."],
-      ["Fattori ambientali:", "barriere o facilitatori, come una rampa, un ausilio, un allenatore preparato."],
-      ["Conseguenza:", "la disabilità diventa relativa: cambia se cambia l'ambiente."]
-    ] },
+    { h: "Non sono «gli altri»", fig: "dp-unosusei", g: 1,
+      l: [["Una persona su sei", "vive una disabilità importante."], ["Può esserci dalla nascita", "o arrivare dopo."], ["Quasi tutti,", "nella vita, ne vivremo una: un gesso, la vecchiaia."]],
+      sp: "Il dato è dell'Organizzazione mondiale della sanità: un miliardo e trecento milioni di persone. In una scuola di mille studenti ci si aspetterebbe di vederne molte, e se non le vediamo è una domanda da farsi. Le disabilità possono essere fisiche, visive, uditive, intellettive, e molte **non si vedono**. Nessuna di queste parole dice chi è una persona, che cosa le piace o quanto è forte." },
 
-    { t: "split", kicker: "Le tipologie", title: "Come si distinguono", left: { h: "Per origine", items: ["Congenita: presente dalla nascita", "Acquisita: per malattia o trauma"] }, right: { h: "Per tipo (nello sport)", items: ["Fisica", "Sensoriale: visiva o uditiva", "Intellettivo-relazionale", "«Les autres»: altre condizioni"] } },
+    { h: "Tre modi di guardare", fig: "dp-modelli", g: 1,
+      l: [["Medico:", "guarisci tu."], ["Sociale:", "cambiamo noi."], ["Bio-psico-sociale:", "che cosa succede tra te e il mondo?"]],
+      sp: "Il modello **medico** ha portato cure preziose, ma riduce la persona alla diagnosi. Il modello **sociale** nasce negli anni settanta dalle persone con disabilità stesse, stanche di essere descritte da altri: a disabilitare è la scala. Ha cambiato leggi e autobus, ma rischia di dimenticare che dolore e fatica esistono anche in una città perfetta. Il terzo tiene insieme i due, ed è quello usato oggi." },
 
-    { t: "points", kicker: "La storia", title: "Dalla riabilitazione alla gara", fig: { svg: "storia", cap: "Le tappe del movimento paralimpico" }, items: [
-      ["Dopoguerra:", "migliaia di reduci con lesioni spinali considerati «inermi»."],
-      ["1948 · Stoke Mandeville:", "Ludwig Guttmann usa lo sport per la riabilitazione; nascono i primi Giochi."],
-      ["1960 · Roma:", "prima Paralimpiade ufficiale, circa 400 atleti da oltre 20 nazioni, grazie anche all'italiano Antonio Maglio."],
-      ["1989 e 1992:", "nasce il Comitato Paralimpico Internazionale; a Barcellona Olimpiadi e Paralimpiadi negli stessi impianti."]
-    ] },
+    { h: "L'ICF: una mappa del funzionamento", fig: "dp-icf", g: 1, cap: "Classificazione dell'OMS, 2001",
+      l: [["Non chiede", "«che cosa non funziona?»"], ["Chiede", "«come funziona questa persona, in questo posto?»"], ["L'ambiente", "può essere barriera o **facilitatore**."]],
+      sp: "Guarda i nomi: funzioni, attività, partecipazione. Nella vecchia classificazione del 1980 le tre parole erano menomazione, disabilità, handicap, tutte in negativo. L'ICF vale per **chiunque**: puoi descrivere con le stesse caselle il tuo funzionamento con una caviglia rotta. È anche il linguaggio con cui oggi la scuola italiana scrive i piani educativi." },
 
-    { t: "cards", kicker: "Il valore dello sport", title: "Tre funzioni", bg: "blue", cards: [
-      { h: "Riabilitazione", p: "Attività fisiche adattate (APA): sviluppare le capacità residue, più autonomia, meno depressione." },
-      { h: "Inclusione sociale", p: "Non adattare la persona all'ambiente, ma cambiare insieme persona e ambiente." },
-      { h: "Autorealizzazione", p: "Scoprire risorse latenti, costruire identità, autostima e autoefficacia.", dark: true }
-    ] },
+    { t: "caso", h: "Chiara e il goalball", p: "Chiara, 17 anni, è ipovedente. Legge con un ingranditore, gioca a goalball, va in palestra con la sua classe. Nel corridoio ci sono sempre zaini per terra e le verifiche sono stampate in piccolo.", l: ["Metti ogni informazione in una casella dell'ICF.", "Che cosa si può cambiare domani mattina, gratis?", "Che cosa le chiederesti?"],
+      a: "**Funzioni:** vista ridotta. **Attività:** legge con l'ingranditore. **Partecipazione:** goalball, palestra con la classe. **Facilitatori:** ingranditore, palla sonora, insegnante preparato. **Barriere:** zaini, verifiche piccole. Domani mattina si possono togliere gli zaini e stampare in grande. E a lei si chiede la cosa più semplice: «che cosa ti serve?».",
+      sp: "Quasi tutto ciò che limita Chiara sta fuori da Chiara. Nota anche la terza domanda: la tentazione è decidere al posto suo, per gentilezza. L'esperta è lei. Il motto dei movimenti internazionali è «niente su di noi senza di noi». Provate a usare lo stesso schema su un caso inventato da voi, scambiandovi i fogli." },
 
-    { t: "key", kicker: "Autoefficacia", title: "«Posso»", lead: "L'autostima non nasce dagli incoraggiamenti a parole, ma dall'esperienza concreta di riuscire. Ogni gesto appreso e ogni tempo migliorato sono una prova: posso.", defs: [["Senso di controllo", "l'impegno produce risultati"], ["Trasferibilità", "la fiducia passa a scuola, lavoro, relazioni"]] },
+    { t: "tab", h: "Le parole fanno lavoro", th: ["Si sente dire", "Perché non va", "Meglio"], r: [["«handicappato», «invalido»", "riduce la persona a una mancanza", "persona con disabilità"], ["«costretto in carrozzina»", "la carrozzina **libera**, fa muovere", "usa la carrozzina"], ["«normodotato»", "e gli altri, che dote non hanno?", "persona senza disabilità"], ["«diversamente abile»", "gira intorno alla parola", "persona con disabilità"], ["«eroe», «esempio per tutti»", "nessuno chiede di esserlo", "atleta, campionessa"]],
+      sp: "In Italia dal 2024 anche le leggi hanno adottato «persona con disabilità». Alcune comunità preferiscono altre forme: molti sordi, per esempio, dicono «persona sorda» con orgoglio. La regola che non sbaglia mai è **chiedere**. E se scappa la parola sbagliata ci si corregge e si va avanti, senza farne un dramma: la paura di sbagliare tiene lontane le persone più della parola stessa." },
 
-    { t: "split", kicker: "La classificazione funzionale", title: "Gareggiare alla pari", left: { h: "Il principio", items: ["Raggruppare atleti in base all'impatto della disabilità sul gesto sportivo", "Non conta la causa, conta la funzione"] }, right: { h: "Perché", items: ["Garantisce equità", "Rende credibile la competizione", "Valorizza il gesto efficace per quel corpo"] }, note: "Il corpo paralimpico non si misura su ciò che manca, ma su ciò che si può usare, trasformare e allenare." },
+    { t: "conf", h: "Due trappole del racconto", c: [{ h: "Pietismo", l: ["«Poverino, che coraggio»", "Abbassa le aspettative", "Un applauso perché ha partecipato"] }, { h: "Eroismo", l: ["«Ce l'ha fatta nonostante tutto»", "Se lui può, tu che scuse hai?", "Un superuomo al posto di un atleta"] }],
+      sp: "Sembrano opposte e fanno lo stesso danno: sparisce la persona vera, e sparisce lo **sport**. Prova: prendi un titolo di giornale su un atleta paralimpico, togli ogni riferimento alla disabilità e guarda che cosa resta. Se resta la tecnica, il tempo, la tattica, è un buon articolo. Se non resta niente, non era un articolo di sport." },
 
-    { t: "table", kicker: "Quali sport", title: "Tre livelli di adattamento", head: ["Tipo", "Per chi", "Esempi"], rows: [
-      ["Sport invariati", "Disabilità lieve", "Atletica, nuoto con le stesse regole"],
-      ["Sport con regole adattate", "Disabilità media o grave", "Basket in carrozzina, sitting volley, goalball"],
-      ["Attività motorie adattate", "Disabilità grave", "Percorsi e giochi su misura"]
-    ] },
+    { t: "quiz", h: "Qual è il titolo migliore?",
+      o: ["«Costretto in carrozzina, eroico oro nei 100 metri»", "«Oro nei 100 metri in 13 secondi e 8: partenza perfetta e record personale»", "«Una lezione di vita dalla pista: lo sport vince sulla sfortuna»", "«Nonostante la malattia, ha realizzato il suo sogno»"], ok: 1,
+      pq: "Parla della **prestazione**, come si farebbe per chiunque. La disabilità si può citare quando serve a capire la gara, per esempio la classe.",
+      sp: "Le altre tre mettono la disabilità al centro e la gara sullo sfondo. Attenzione, non è un tabù: molti atleti raccontano volentieri la propria storia, e ascoltarla è giusto. La differenza è **chi** decide di raccontarla e se occupa tutto lo spazio. Riscrivete insieme gli altri tre titoli: è un esercizio che piace anche agli insegnanti di italiano." },
 
-    { t: "split", kicker: "Leggi e diritti", title: "Lo sport è un diritto", left: { h: "Le tappe", items: ["UNESCO 1978: educazione fisica e sport diritto di tutti", "Legge 104/1992: legge quadro sulla disabilità", "Legge 189/2003: nasce il Comitato Italiano Paralimpico (CIP)"] }, right: { h: "Convenzione ONU 2006", items: ["Art. 30: partecipazione alla vita culturale, al tempo libero e allo sport", "Dal modello assistenziale al modello dei diritti", "La disabilità come parte della diversità umana"] } },
+    { h: "Da un ospedale inglese all'Arena di Verona", fig: "dp-tappe", g: 1,
+      l: [["1948:", "Ludwig Guttmann usa lo sport per curare i reduci."], ["1960:", "a Roma, grazie anche ad **Antonio Maglio**."], ["2026:", "le Paralimpiadi invernali si aprono nella nostra città."]],
+      sp: "Guttmann era un neurologo tedesco, ebreo, fuggito dal nazismo. Nel 1944 gli affidarono i soldati con lesioni al midollo: allora si pensava che sarebbero morti in pochi mesi, e venivano tenuti a letto. Lui li fece sedere, muovere, giocare. Il 29 luglio 1948, giorno d'apertura delle Olimpiadi di Londra, organizzò una gara di tiro con l'arco: **sedici** partecipanti, due donne. La data non era un caso." },
 
-    { t: "cards", kicker: "Come raccontarla", title: "Pietismo, eroismo, normalità", grid: 3, cards: [
-      { h: "Pietismo", p: "Persona fragile da assistere: abbassa le aspettative." },
-      { h: "Eroismo", p: "Simbolo straordinario: modelli irraggiungibili e pressione." },
-      { h: "Normalità", p: "Un atleta è un atleta. La disabilità è una dimensione, non il centro del racconto.", dark: true }
-    ] },
+    { h: "Roma 1960: una storia italiana", l: [["Antonio Maglio,", "medico dell'INAIL, aveva portato quelle idee al centro di **Ostia**."], ["400 atleti", "da più di venti Paesi, una settimana dopo le Olimpiadi."], ["Problema:", "il villaggio aveva le scale. I soldati portarono gli atleti in braccio."], ["«Para»", "oggi si legge come **parallelo**, non come paraplegico."]],
+      sp: "L'episodio delle scale è un riassunto perfetto della lezione: atleti di livello internazionale resi «disabili» da un gradino. Maglio morì nel 1988 e per molto tempo è rimasto poco conosciuto anche in Italia. Un collegamento con storia: i primi atleti paralimpici sono in gran parte ex soldati e lavoratori infortunati, cioè figli della guerra e dell'industria." },
 
-    { t: "cards", kicker: "Il ruolo di tutti", title: "Famiglia, scuola, allenatore", bg: "blue", cards: [
-      { h: "Famiglia", p: "Né iperprotezione né iperprestazione: accompagnare senza sostituirsi." },
-      { h: "Scuola", p: "Trasformare la diversità in esperienza formativa per tutti." },
-      { h: "Allenatore", p: "Conoscere la persona, la disciplina e gli ausili; motivare, ascoltare, adattare.", dark: true }
-    ], note: "Equità non è uguaglianza formale: trattare tutti allo stesso modo non significa dare a tutti le stesse opportunità." },
+    { t: "graf", h: "Da sedici a quattromila", fig: "dp-crescita", g: 1,
+      l: [["Dal 1988", "stesse sedi e stessi impianti delle Olimpiadi."], ["Parigi 2024:", "circa 4400 atleti, 71 medaglie italiane."], ["Milano Cortina 2026:", "611 atleti da 55 Paesi, e per l'Italia **16 medaglie**, il suo record."]],
+      sp: "A Milano Cortina l'Italia ha chiuso quarta, con sette ori, sette argenti e due bronzi: il primato precedente, tredici, resisteva dal 1994. La cerimonia d'apertura si è svolta il 6 marzo all'**Arena**, a pochi chilometri da scuola. Andateci con il metro in mano, come nella prova di prima: quanto è facile entrare, oggi, per chi usa una carrozzina? È l'eredità dei Giochi che conta, più della festa." },
 
-    { t: "end", kicker: "In sintesi", title: "Le cinque cose da ricordare", items: [
-      "La disabilità nasce dall'interazione tra la persona e l'ambiente (ICF, OMS 2001).",
-      "Le Paralimpiadi nascono a Stoke Mandeville con Guttmann; la prima ufficiale è Roma 1960.",
-      "Lo sport è riabilitazione, inclusione e autorealizzazione.",
-      "La classificazione funzionale rende la competizione equa.",
-      "Dignità e partecipazione non dipendono dalla perfezione del corpo."
-    ] },
+    { h: "Gareggiare alla pari: la classificazione", fig: "dp-sigla", g: 1, cap: "Come si legge una sigla dell'atletica",
+      l: [["Non si guarda la diagnosi:", "si guarda **quanto incide su quel gesto**."], ["Cambia con lo sport:", "la stessa persona può avere classi diverse."], ["Non è perfetta:", "è l'argomento più discusso del movimento."]],
+      sp: "Funziona come le categorie di peso nella lotta: serve perché vinca chi è più bravo e non chi ha la disabilità più lieve. Nell'atletica le sigle da 11 a 13 indicano disabilità visive, le 20 intellettive, da 31 a 38 problemi di coordinazione, le 40 bassa statura e arti, da 51 a 57 chi gareggia seduto, da 61 a 64 chi usa protesi. Gli atleti **T11** corrono bendati, legati per la mano a una guida." },
 
-    { t: "fonti", kicker: "Fonti", title: "Per approfondire", items: [
-      "A. Bertelli, «Oltre i limiti. Paralimpiadi, disabilità e sport come strumento educativo e di inclusione».",
-      "G. Cenci, «Sport e disabilità».",
-      "OMS, ICF – Classificazione internazionale del funzionamento, della disabilità e della salute, 2001.",
-      "ONU, Convenzione sui diritti delle persone con disabilità, 2006; Comitato Italiano Paralimpico (comitatoparalimpico.it)."
-    ] }
+    { h: "Una squadra da 14 punti", fig: "dp-punti", g: 1, cap: "Basket in carrozzina",
+      l: [["Ogni giocatore", "vale da 1 a 4,5 punti."], ["In campo", "non si superano i **14**."], ["Risultato:", "tutti servono, anche chi ha la disabilità più grave."]],
+      sp: "È una regola geniale perché rende **conveniente** l'inclusione. Prova con questi giocatori: 4,5 - 4 - 3,5 - 3 - 2,5 - 1,5 - 1. I cinque migliori farebbero 17,5: non si può. Trova tre formazioni valide e spiega quale sceglieresti. Poi pensate a una regola simile per il torneo della vostra classe: quali punteggi, e chi li decide?" },
+
+    { t: "tab", h: "Sport uguali, adattati, inventati", th: ["Sport", "Che cosa cambia", "Curiosità"], r: [["Nuoto", "quasi niente: classi diverse", "niente protesi in acqua"], ["Sitting volley", "si gioca seduti, rete bassa", "il bacino resta a terra"], ["Basket in carrozzina", "stesso canestro, stesse misure", "due spinte, poi si palleggia"], ["Calcio per ciechi", "palla sonora, sponde laterali", "il portiere vede"], ["Boccia", "si lancia anche con una rampa", "precisione estrema"], ["**Goalball**", "nato apposta per chi non vede", "silenzio assoluto"]],
+      sp: "Il sitting volley è un ottimo gioco per **qualsiasi** classe: seduti a terra chi salta di più perde il vantaggio, e la rapidità conta più dell'altezza. Provatelo tutti, a lungo, non solo «per capire». È la differenza tra uno sport e una dimostrazione. Molti club paralimpici accettano atleti senza disabilità anche in allenamento e in alcuni campionati." },
+
+    { h: "Il goalball", fig: "dp-goalball", g: 1,
+      l: [["Tre contro tre,", "tutti con una mascherina scura."], ["La palla", "pesa 1,25 kg e ha dei sonagli."], ["Linee in rilievo", "da sentire con le mani e i piedi."]],
+      sp: "Fu inventato nel 1946 per la riabilitazione dei veterani ciechi. Si lancia rasoterra per far passare la palla nella porta avversaria, larga nove metri, e si difende stendendosi a terra. I lanci dei migliori superano i 60 chilometri orari. Il pubblico deve tacere durante l'azione: si applaude solo a gioco fermo. In palestra si può provare con una palla avvolta in un sacchetto di plastica." },
+
+    { t: "conf", h: "Le protesi danno un vantaggio?", c: [{ h: "Dicono di sì", l: ["Una lama restituisce molta energia e pesa poco", "Se è più lunga del naturale allunga la falcata", "Markus Rehm salta oltre l'oro olimpico"] }, { h: "Dicono di no", l: ["Si parte e si curva peggio", "Non c'è un polpaccio che spinge", "Dietro ci sono anni di allenamento, non una molla"] }],
+      sp: "La scienza non ha chiuso la questione, e gli studi si contraddicono anche sullo stesso atleta. Un punto condiviso è la **lunghezza**: per questo i regolamenti paralimpici fissano un massimo, calcolato sulle proporzioni del corpo. Nel salto in lungo Markus Rehm, amputato sotto il ginocchio, è arrivato a 8,72 metri, più della misura che ha vinto l'oro ai Giochi di Tokyo, ma non può gareggiare alle Olimpiadi. Giusto? Dividetevi e discutete." },
+
+    { h: "Quattro parole da non confondere", fig: "dp-inclusione", g: 1,
+      l: [["Integrare:", "entri, ma il sistema resta com'è."], ["Includere:", "il sistema **cambia** perché ci stiano tutti."], ["Equità:", "dare a ciascuno ciò che gli serve, non a tutti lo stesso."]],
+      sp: "Nell'ora di scienze motorie si vede bene. Esclusione: resta in classe. Separazione: fa altro con l'insegnante di sostegno in un angolo. Integrazione: è in palestra e tiene il punteggio. Inclusione: **gioca**, perché spazio, regole o attrezzi sono cambiati. L'Italia è stata tra i primi Paesi al mondo a chiudere le classi separate, con una legge del 1977: è un primato di cui si parla poco." },
+
+    { h: "Come si adatta un gioco: STEP", fig: "dp-step", g: 1,
+      l: [["Una cosa alla volta,", "poi si osserva."], ["Il gioco", "deve restare **vero** per tutti."], ["Chiedi", "a chi gioca se funziona."]],
+      sp: "Provate con un compagno in carrozzina e la pallavolo. Spazio: campo ridotto. Compito: un rimbalzo ammesso, per tutti. Attrezzo: palla più leggera. Persone: tre contro tre, e un set tutti seduti. Il segno che avete sbagliato è quando gli altri rallentano per gentilezza: vuol dire che la regola non basta e state recitando. Il segno che funziona è quando qualcuno protesta con l'arbitro." },
+
+    { h: "«Posso»: che cosa fa lo sport", l: [["Riabilita:", "forza, autonomia, salute."], ["Include:", "si è compagni di squadra prima che altro."], ["Costruisce **autoefficacia**:", "l'esperienza concreta di essere capaci."], ["Si trasferisce:", "a scuola, al lavoro, nelle relazioni."]],
+      sp: "Il termine è dello psicologo Albert Bandura. L'autoefficacia non nasce dagli incoraggiamenti ma da una prova riuscita, meglio se difficile: nessuno può regalartela. Ecco perché abbassare troppo l'asticella, per gentilezza, fa un torto. Vale per chiunque: famiglia e allenatori accompagnano senza sostituirsi. È lo stesso meccanismo studiato in psicologia dello sport con il bisogno di **competenza**." },
+
+    { t: "tab", h: "Un diritto, non un favore", th: ["Anno", "Testo", "Che cosa dice"], r: [["1948", "Costituzione, articolo 3", "la Repubblica **rimuove** gli ostacoli"], ["1977", "legge 517", "tutti nelle stesse classi"], ["1992", "legge 104", "assistenza, integrazione, diritti"], ["2003", "legge 189", "nasce il Comitato Italiano Paralimpico"], ["2006", "Convenzione ONU, articolo 30", "sport e tempo libero per tutti"], ["2023", "Costituzione, articolo 33", "valore educativo e sociale dello sport"]],
+      sp: "Leggi con attenzione il secondo comma dell'articolo 3: non dice che siamo tutti uguali, dice che è compito della Repubblica **rimuovere gli ostacoli** che impediscono di esserlo. È stato scritto nel 1947 e descrive l'inclusione meglio di molti testi moderni. All'esame, partire da lì per arrivare alla rampa della palestra è un percorso originale e molto solido." },
+
+    { t: "miti", h: "Vero o falso?", v: [["Paralimpiadi e Special Olympics sono la stessa cosa.", false, "I secondi sono per persone con disabilità intellettiva e mettono al centro la partecipazione. Esistono anche le Deaflympics, per atleti sordi."], ["A Rio 2016 quattro atleti ipovedenti corsero i 1500 più forte dell'oro olimpico.", true, "La gara olimpica fu molto tattica, ma i tempi furono quelli."], ["La classe dipende dalla diagnosi.", false, "Dipende da quanto la condizione incide sul gesto di quello sport."], ["Per giocare a goalball bisogna essere ciechi.", false, "Tutti indossano la mascherina. In molti campionati gioca anche chi vede."]],
+      sp: "Il secondo dato sorprende sempre. L'oro olimpico di Matthew Centrowitz fu vinto in 3 minuti e 50 secondi, in una gara lentissima fino all'ultimo giro. Pochi giorni dopo, nella finale paralimpica della categoria **T13**, il vincitore Abdellatif Baka chiuse in 3 e 48. Non significa che uno sia più forte dell'altro: significa che erano entrambi grandi mezzofondisti." },
+
+    { t: "chiudi", h: "Persona o ambiente?", fig: "dp-scala", p: ["Né l'una né l'altro: sta nell'**incontro** tra i due.", "Davanti alla scala la ragazza non può entrare, davanti alla rampa sì. Il suo corpo è identico.", "Significa che una parte della disabilità **la costruiamo noi**. E possiamo smontarla."],
+      sp: "Rileggi quello che avevi scritto all'inizio. Se avevi risposto «nell'ambiente» avevi buone ragioni, ma il modello dell'OMS ti chiede un passo in più: anche in una città perfetta restano dolore, fatica, scelte personali. E adesso la parte pratica: riprendete la mappa della scuola e scegliete **un** ostacolo da togliere entro la fine dell'anno." },
+
+    { t: "fine", h: "Sei cose da ricordare", l: ["Per l'**ICF** la disabilità nasce dall'incontro tra salute, persona e **ambiente**.", "Si dice **persona con disabilità**. Né pietismo né eroismo.", "**1948** Guttmann, **1960** Roma e Maglio, **2026** l'Arena di Verona.", "La **classificazione** guarda la funzione, non la diagnosi.", "**Inclusione**: cambia il sistema. Equità: a ciascuno ciò che gli serve. STEP per adattare.", "È un **diritto**: articolo 3 della Costituzione, Convenzione ONU, legge 104."],
+      sp: "Per il colloquio prepara un filo che attraversi cinque materie: i reduci della guerra (storia), l'articolo 3 (diritto), le leve di una protesi (fisica), *disability* e linguaggio (inglese), che cos'è un corpo «normale» (filosofia). Due minuti, un esempio per ogni passaggio. Se vuoi un inizio che resti in mente, parti dai tre gradini." },
+
+    { t: "fonti", h: "Fonti e approfondimenti", l: ["A. Bertelli, Oltre i limiti. Paralimpiadi, disabilità e sport come strumento educativo e di inclusione.", "G. Cenci, Sport e disabilità.", "Organizzazione mondiale della sanità, ICF, 2001; scheda Disability.", "Comitato Paralimpico Internazionale (paralympic.org); Comitato Italiano Paralimpico (comitatoparalimpico.it).", "Convenzione ONU sui diritti delle persone con disabilità, 2006.", "Legge 104 del 1992; decreto legislativo 62 del 2024; legge 517 del 1977; legge 189 del 2003.", "P. G. Weyand e altri, 2022, lunghezza delle protesi. doi 10.1098/rsos.220397", "Dati di Milano Cortina 2026: IPC, AGI, Avvenire, marzo 2026."] }
   ]
 };

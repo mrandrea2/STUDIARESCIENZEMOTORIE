@@ -1,108 +1,92 @@
-/* LEZIONE UNICA — Alimentazione e sport, integratori e doping
-   Fonti: «Attività fisica e pratica sportiva» (prof. Andrea Bertelli, dai LARN V revisione), conferenza della dott.ssa Rossana Robbi
-   sugli integratori, Linee guida CREA 2018 cap. 11, Codice e Lista WADA, legge 376/2000. */
+/* Alimentazione e sport, integratori, doping. Fonti: materiali del prof. Bertelli e opere citate nell'ultima slide. */
 window.LEZIONI = window.LEZIONI || {};
 LEZIONI["alimentazione-e-sport-integratori-e-doping"] = {
+  v: 2,
   titolo: "Il carburante dell'atleta",
-  sottotitolo: "Che cosa mangiare e bere per allenarsi, quando servono gli integratori e perché il doping è sempre una sconfitta",
+  sottotitolo: "Che cosa mangiare e bere per allenarsi, quando servono gli integratori, perché il doping è una sconfitta",
   slides: [
-    { t: "cover", kicker: "Scienze motorie · Liceo sportivo", title: "Il carburante dell'atleta", sub: "Che cosa mangiare e bere per allenarsi, quando servono gli integratori e perché il doping è sempre una sconfitta" },
+    { t: "cover", fig: "as-cover", alt: "Un piatto diviso in tre parti e una borraccia d'acqua" },
 
-    { t: "cards", kicker: "Per cominciare", title: "Vero o falso?", cards: [
-      { n: "1", h: "«Più proteine, più muscoli»", p: "Il muscolo è fatto al 70% di acqua: senza allenamento le proteine in più non diventano muscolo." },
-      { n: "2", h: "«Bevo solo quando ho sete»", p: "La sete arriva tardi: hai già perso acqua e prestazione." },
-      { n: "3", h: "«L'integratore fa la differenza»", p: "Nessun integratore sostituisce una dieta corretta.", dark: true }
-    ] },
+    { t: "apri", h: "Che cosa serve davvero a un atleta per rendere di più?", p: ["Hai 40 euro da spendere per migliorare in tre mesi.", "Polvere, barrette, bibite, scarpe, un'ora di sonno in più: dove li metti?"],
+      sp: "Scrivi la tua risposta e tienila. In questa lezione guardiamo le prove, e alla fine rifaremo l'acquisto. Il tema è delicato perché intorno ci sono molti soldi: chi vende un prodotto ha interesse a farti credere che ti manchi qualcosa. Il tuo vantaggio è saper fare le domande giuste. Valgono in palestra, in farmacia e quando scorri il telefono." },
 
-    { t: "list", kicker: "Chi fa sport", title: "Non tutti gli sportivi sono uguali", bg: "blue", items: [
-      ["Sportivi", "Oltre 2,5 ore a settimana, per salute e forma fisica."],
-      ["Atleti ricreativi", "Oltre 4 ore, con gare non ufficiali."],
-      ["Atleti competitivi", "Oltre 6 ore, per migliorare la prestazione."],
-      ["Atleti d'élite", "Oltre 10 ore, al livello più alto."]
-    ], note: "Più ore di allenamento significano più energia, acqua e nutrienti da reintegrare. La base resta la dieta mediterranea." },
+    { t: "prova", min: 10, h: "Leggi l'etichetta", l: ["A gruppi, prendete tre confezioni: una bevanda per sportivi, una barretta, un succo o un cracker.", "Per ognuna segnate zuccheri, sale, proteine per porzione e il **prezzo al chilo**.", "Cercate le frasi della confezione che promettono qualcosa."],
+      os: ["Molte barrette «sportive» hanno gli stessi zuccheri di un biscotto.", "A parità di carboidrati, pane e marmellata costa molto meno.", "Le promesse sono vaghe: «sostiene», «contribuisce», «per la tua energia»."],
+      sp: "Le frasi vaghe non sono un caso: la legge europea permette di scrivere sulle confezioni solo effetti dimostrati, quindi chi non ha prove usa parole che non dicono nulla. Attenti anche alla **porzione**: a volte la confezione ne contiene due e mezza. Se in classe qualcuno ha allergie, le confezioni si guardano chiuse." },
 
-    { t: "stats", kicker: "I nutrienti dell'atleta", title: "Quanto serve, in grammi per kg di peso", stats: [
-      { big: "3–12 g", h: "Carboidrati", p: "Al giorno: 3–5 per un'attività leggera, fino a 8–12 per carichi estremi. Il carburante principale.", blue: true },
-      { big: "1,2–1,5 g", h: "Proteine", p: "Al giorno per la maggior parte degli atleti (0,9 per un sedentario), divise nei pasti." },
-      { big: "20–35%", h: "Grassi", p: "Delle calorie totali. Carburante degli sforzi lunghi e poco intensi.", dark: true }
-    ] },
+    { h: "La piramide di quello che conta", fig: "as-piramide", g: 1,
+      l: [["Alla base:", "allenarsi bene, dormire, mangiare vario."], ["Poi:", "mangiare e bere **abbastanza**."], ["Poi:", "scegliere i momenti."], ["In cima:", "gli integratori, se servono."]],
+      sp: "Quasi tutta la pubblicità riguarda la punta. Ma una punta senza base cade: chi dorme sei ore e salta la colazione non risolve con una polvere. Ai massimi livelli, dove la base è perfetta e le medaglie si decidono per un centesimo, anche la cima può contare qualcosa. La domanda onesta è: la mia base è a posto? Per quasi tutti il guadagno più grande sta lì sotto." },
 
-    { t: "steps", kicker: "Mangiare intorno all'allenamento", title: "Prima, durante, dopo", steps: [
-      { h: "3 ore prima", p: "Pasto ricco di carboidrati complessi: pasta, riso, pane, patate. Pochi grassi e poche proteine." },
-      { h: "Durante", p: "Acqua. Se lo sforzo supera l'ora, anche carboidrati: 30–60 g all'ora." },
-      { h: "Subito dopo", p: "Liquidi, carboidrati e un po' di proteine: le prime 2 ore sono le migliori per ricaricare." },
-      { h: "Il pasto dopo", p: "Pasta o riso, proteine magre, verdura, frutta e olio EVO." }
-    ], lastDark: true },
+    { t: "graf", h: "Il carburante principale", fig: "as-carbo", g: 1, cap: "Documento congiunto ACSM, 2016",
+      l: [["Più ti alleni,", "più carboidrati servono."], ["Si calcola", "per chilo di peso."], ["Dove sono:", "pane, pasta, riso, patate, legumi, frutta."]],
+      sp: "Il motivo lo conoscete dai metabolismi energetici: il **glicogeno** è una scorta piccola e decide quanto a lungo puoi tenere un ritmo alto. Le fasce sono indicazioni per atleti adulti, non regole da pesare con la bilancia: la fame, quando dormi e mangi con regolarità, è una guida piuttosto buona. Nei giorni di riposo si mangia un po' meno, in quelli pesanti un po' di più." },
 
-    { t: "points", kicker: "L'acqua", title: "Il primo integratore è l'acqua", bg: "blue", fig: { svg: "disidratazione", cap: "Effetti della perdita di liquidi" }, items: [
-      ["Termoregolazione:", "oltre l'80% del calore si disperde con il sudore."],
-      ["Già al 2%:", "di peso perso calano prestazione e concentrazione."],
-      ["Segnali:", "urine scure e scarse, crampi, mal di testa, nausea, battito alto."],
-      ["Controllo pratico:", "pesati prima e dopo l'allenamento: ogni mezzo chilo perso è mezzo litro da bere."]
-    ] },
+    { t: "graf", h: "Proteine: c'è un limite", fig: "as-proteine", g: 1, cap: "Da R. W. Morton e altri, 2018: 49 studi, 1863 persone",
+      l: [["Per chi fa sport:", "1,2-1,5 g per chilo al giorno."], ["Oltre 1,6", "il muscolo non cresce di più."], ["Quello che avanza", "diventa energia, non muscolo."]],
+      sp: "In 49 esperimenti le proteine in più hanno aggiunto in media solo tre etti di massa magra a quella costruita con l'allenamento, che era il grosso del lavoro. È un effetto reale e piccolo. Il muscolo cresce perché lo carichi: le proteine sono i mattoni, e portare più mattoni di quanti il muratore riesca a posarne non alza il muro." },
 
-    { t: "points", kicker: "Come bere", title: "Una strategia in tre tempi", fig: { svg: "borraccia", cap: "Indicazioni dei LARN per l'idratazione" }, items: [
-      ["Prima:", "5–10 mL per kg nelle 2–4 ore precedenti. Urine giallo chiaro = tutto ok."],
-      ["Durante:", "0,4–0,8 litri all'ora, a piccoli sorsi, acqua fresca ma non gelata."],
-      ["Dopo:", "il 125–150% di quanto perso, nelle ore successive, con un po' di sale."],
-      ["Non esagerare:", "bere litri e litri in poco tempo è pericoloso: abbassa il sodio nel sangue."]
-    ] },
+    { t: "conto", h: "I conti di Davide", p: "Davide pesa 60 chili e si allena un'ora al giorno.", f: "grammi al giorno = grammi per chilo × chili", r: [["Carboidrati", "6 × 60 = 360 g"], ["Proteine", "1,4 × 60 = 84 g"], ["Latte, pasta e lenticchie, yogurt, pollo, pane", "8 + 25 + 6 + 30 + 20 = 89 g"]], e: "**Raggiunto**, senza nessuna polvere.",
+      sp: "Chi non mangia carne arriva allo stesso numero con legumi, uova, latticini, tofu, frutta secca. Rifai il conto con quello che hai mangiato ieri, a occhio: quasi tutti scoprono di arrivarci già. Un'avvertenza: i conti servono a capire, non a vivere con la calcolatrice. Se contare diventa un pensiero fisso, è il momento di smettere e di parlarne con qualcuno." },
 
-    { t: "key", kicker: "Gli integratori", title: "Non sono farmaci, non sono magici", lead: "Gli integratori sono prodotti che completano la dieta normale con nutrienti concentrati. Non curano, non sostituiscono il cibo.", defs: [["Servono", "solo in casi precisi, su consiglio di un esperto"], ["Non servono", "a chi mangia in modo vario ed equilibrato"]] },
+    { h: "Mangiare abbastanza", l: [["L'errore più comune", "negli atleti giovani non è mangiare male: è mangiare **troppo poco**."], ["Il corpo risparmia", "su ormoni, ossa, difese, crescita."], ["Segnali:", "stanchezza che non passa, infortuni ripetuti, umore basso, ciclo assente."], ["Che cosa fare:", "parlarne con il medico."]],
+      sp: "Si chiama **REDs**, carenza relativa di energia nello sport, e può capitare senza volerlo: due allenamenti, scuola, un panino al volo. La prestazione cala, e chi non lo sa si allena ancora di più. Nessun allenatore dovrebbe commentare il peso di un'atleta o di un atleta davanti agli altri. Se il cibo è diventato una preoccupazione, per te o per un amico, chiedere aiuto presto fa una grande differenza." },
 
-    { t: "table", kicker: "Integratori per lo sport", title: "Che cosa dicono gli studi", head: ["Prodotto", "A che cosa serve", "Attenzione"], rows: [
-      ["Bevande saline", "Reintegrare acqua e sali", "Utili solo oltre 1 ora di sforzo"],
-      ["Carboidrati (gel, barrette)", "Energia nelle gare lunghe", "Pane e marmellata funzionano uguale"],
-      ["Proteine e aminoacidi", "Recupero muscolare", "Di solito il cibo basta; l'eccesso non dà vantaggi"],
-      ["Creatina", "Sforzi brevi e ripetuti", "Effetti variabili; da minorenni solo con il parere del medico"],
-      ["Vitamine", "Solo in caso di carenza", "Troppe vitamine possono fare male"]
-    ], note: "Alcuni integratori comprati online sono contaminati da sostanze dopanti: l'atleta ne è comunque responsabile." },
+    { h: "Prima, durante, dopo", fig: "as-tempi", g: 1,
+      l: [["Prima:", "un pasto che conosci. Mai novità il giorno della gara."], ["Durante:", "sotto l'ora basta l'acqua."], ["Dopo:", "liquidi, carboidrati, un po' di proteine."]],
+      sp: "La famosa «finestra» di mezz'ora dopo l'allenamento è molto più larga di quanto si dica: conta l'intera giornata. C'è fretta solo se hai una seconda gara lo stesso giorno. Latte e cacao con un panino contiene tutto quello che serve. Negli sforzi continui oltre l'ora aiutano 30-60 grammi di carboidrati all'ora, da frutta, pane e marmellata o una bevanda, ma vanno **provati in allenamento**: anche l'intestino si allena." },
 
-    { t: "cards", kicker: "Gli integratori", title: "Perché si usano troppo", bg: "blue", grid: 2, cards: [
-      { n: "65–70%", h: "Degli atleti controllati", p: "Dichiara di prendere integratori, secondo la Commissione antidoping del Ministero della Salute." },
-      { h: "Le cause", p: "Pubblicità, consigli di amici, imitazione dei campioni, pressione dell'allenatore." },
-      { h: "Il rischio", p: "Danno un falso senso di sicurezza e allontanano da una dieta corretta." },
-      { h: "Il passo successivo", p: "Pensare che una pillola faccia vincere può essere il primo passo verso il doping.", dark: true }
-    ] },
+    { t: "quiz", h: "Allenamento di pallavolo, un'ora e un quarto, palestra fresca. Che cosa metti in borsa?",
+      o: ["Una bevanda energetica con caffeina", "Acqua, e una merenda per dopo", "Un gel ogni venti minuti", "Niente, bere appesantisce"], ok: 1,
+      pq: "Il glicogeno basta ampiamente e si perde poco sale. La merenda serve se la cena è lontana.",
+      sp: "Attenzione alla differenza tra bevanda **sportiva**, acqua con zuccheri e sali, e bevanda **energetica**, che contiene caffeina e altri stimolanti: la seconda non è fatta per lo sport e per gli adolescenti è sconsigliata. Può dare palpitazioni, ansia e soprattutto rovinare il sonno, cioè togliere dalla base della piramide per mettere in cima." },
 
-    { t: "key", kicker: "Il doping", title: "Barare con il proprio corpo", lead: "Doping è usare sostanze o metodi proibiti per migliorare artificialmente la prestazione. È vietato perché fa male alla salute e falsa la gara.", defs: [["WADA", "Agenzia mondiale antidoping, pubblica la Lista"], ["NADO Italia", "l'organizzazione antidoping italiana"]] },
+    { h: "Quanto hai sudato?", fig: "as-sudore", g: 1,
+      l: [["Un esperimento da fare", "una volta, non un'abitudine."], ["Se perdi oltre il 2 per cento", "rendimento e attenzione calano."], ["Dopo:", "bevi circa una volta e mezza quello che manca, un po' alla volta."]],
+      sp: "Qui la perdita è di 0,8 chili su 60, cioè l'1,3 per cento: Davide ha bevuto a sufficienza. Un chilo in meno è un litro d'acqua, **non** un chilo di grasso, e deve tornare. Se pesarti non ti va, usa il colore dell'urina, nella prossima slide: funziona quasi altrettanto bene. Ognuno suda in modo diverso: c'è chi perde mezzo litro all'ora e chi due." },
 
-    { t: "points", kicker: "La Lista proibita", title: "Che cosa è vietato", fig: { svg: "wada", cap: "La Lista WADA si aggiorna ogni 1° gennaio" }, items: [
-      ["Sempre vietati:", "anabolizzanti, EPO e ormoni della crescita, beta-2 agonisti senza autorizzazione, modulatori ormonali, diuretici e agenti mascheranti."],
-      ["Vietati in gara:", "stimolanti, narcotici, cannabinoidi, cortisonici."],
-      ["Metodi vietati:", "trasfusioni e manipolazione del sangue, manomissione dei campioni, doping genetico."],
-      ["Farmaci per curarsi:", "si possono usare solo con un'esenzione a fini terapeutici (TUE)."]
-    ] },
+    { h: "Il cruscotto più semplice", fig: "as-urina", g: 1, cap: "Il colore dell'urina: un'indicazione, non un esame",
+      l: [["Chiara:", "sei a posto."], ["Scura:", "bevi, e controlla dopo un paio d'ore."], ["Trasparente come acqua, tutto il giorno:", "forse stai bevendo troppo."]],
+      sp: "Alcune vitamine e la barbabietola cambiano il colore, quindi non farti prendere dal panico. E attenzione all'eccesso: litri d'acqua in poco tempo diluiscono il **sodio** nel sangue. Succede soprattutto nelle gare molto lunghe a chi si impone di bere sempre. Nella vita di tutti i giorni la sete funziona bene; in gara, con il caldo, conviene avere un piano." },
 
-    { t: "table", kicker: "I danni del doping", title: "Il prezzo da pagare", head: ["Sostanza", "Perché la usano", "Che cosa rischi"], rows: [
-      ["Anabolizzanti", "Più massa e forza", "Danni a fegato e cuore, squilibri ormonali, acne, aggressività"],
-      ["EPO, trasfusioni", "Più globuli rossi, più resistenza", "Sangue denso: trombosi, ictus, infarto"],
-      ["Stimolanti", "Meno fatica, più aggressività", "Aritmie, colpo di calore, dipendenza"],
-      ["Diuretici", "Perdere peso, nascondere altre sostanze", "Disidratazione, crampi, squilibri dei sali"]
-    ] },
+    { t: "tab", h: "Integratori: che cosa dicono le prove", th: ["Prodotto", "A che cosa serve", "Per te"], r: [["Bevande con sali e zuccheri", "sforzi continui oltre l'ora", "utili in quei casi"], ["Proteine in polvere", "comodità", "di solito basta il cibo"], ["Creatina", "sforzi brevi e ripetuti", "da minorenni solo con il medico"], ["Caffeina", "resistenza, circa il 2 per cento", "sconsigliata: sonno, cuore"], ["Ferro, vitamina D", "correggere una carenza", "solo dopo un esame"], ["Bruciagrassi, «booster»", "niente di dimostrato", "da evitare"]],
+      sp: "Un **integratore** completa la dieta, non la sostituisce e non è un farmaco. Creatina e caffeina hanno prove solide negli adulti, ed è giusto dirlo: non sono doping e non sono magia. Ma l'effetto è piccolo, le persone rispondono in modo diverso, e su chi sta crescendo gli studi sono pochi. Assumere ferro senza bisogno può fare male: per questo serve prima un prelievo." },
 
-    { t: "split", kicker: "Le regole", title: "Il doping è anche un reato", left: { h: "Nello sport", items: ["Squalifica fino a 4 anni, anche alla prima violazione", "Perdita di medaglie e risultati", "Responsabilità oggettiva: rispondi di ciò che trovi nel tuo corpo"] }, right: { h: "In Italia", items: ["Legge 376 del 2000: il doping è un reato penale", "Punisce anche chi procura o vende le sostanze", "Controlli in gara e fuori gara"] }, note: "Prima di prendere qualsiasi farmaco o integratore, chiedi al medico e controlla la Lista." },
+    { h: "Quello che non c'è scritto", fig: "as-contaminati", g: 1, cap: "H. Geyer e altri, 2004: 634 integratori di 13 Paesi",
+      l: [["Non erano prodotti ormonali.", "Eppure 94 contenevano **anabolizzanti** non dichiarati."], ["Il controllo", "sugli integratori è più leggero che sui farmaci."], ["Se risulti positivo,", "rispondi tu."]],
+      sp: "Lo studio ha vent'anni e da allora i controlli sono migliorati, ma il problema continua a ripresentarsi, soprattutto con ciò che si compra online. Spesso è sporcizia di fabbrica: la stessa macchina ha lavorato un altro prodotto. Quattro domande prima di comprare: ho un bisogno **dimostrato**? Posso risolverlo con il cibo? Chi me lo consiglia ci guadagna? Il prodotto è controllato da un ente indipendente?" },
 
-    { t: "cards", kicker: "Le scelte giuste", title: "Il vero vantaggio è pulito", bg: "blue", cards: [
-      { h: "Allenamento", p: "Progressivo e costante, con il recupero giusto." },
-      { h: "Alimentazione", p: "Varia, mediterranea, adeguata al carico. Acqua prima della sete." },
-      { h: "Sonno e testa", p: "Dormire bene, gestire lo stress, divertirsi.", dark: true }
-    ] },
+    { h: "Che cos'è il doping", fig: "as-criteri", g: 1, cap: "I tre criteri della WADA",
+      l: [["WADA:", "l'agenzia mondiale. In Italia, **NADO Italia**."], ["La Lista", "cambia ogni **1° gennaio**."], ["Sostanze e metodi:", "anche trasfusioni e manipolazioni del sangue."]],
+      sp: "Una sostanza entra nella Lista se soddisfa almeno due criteri su tre. Un esempio attuale: i nuovi farmaci per il diabete e per dimagrire, come la semaglutide, nella Lista **2027** non sono vietati ma sono sorvegliati, perché secondo gli esperti le prove non bastano ancora. Dal 2026 è invece vietato respirare monossido di carbonio per imitare l'alta quota. Le regole seguono la scienza, con un po' di ritardo." },
 
-    { t: "end", kicker: "In sintesi", title: "Le cinque cose da ricordare", items: [
-      "L'atleta ha bisogno soprattutto di carboidrati; le proteine servono, ma 1,2–1,5 g per kg bastano.",
-      "Pasto completo 3 ore prima; dopo lo sforzo liquidi, carboidrati e un po' di proteine.",
-      "Bevi prima, durante e dopo: già il 2% di peso perso con il sudore riduce la prestazione.",
-      "Gli integratori servono solo in casi precisi; non sostituiscono mai una dieta corretta.",
-      "Il doping fa male alla salute, falsa la gara ed è un reato: il vero vantaggio è pulito."
-    ] },
+    { t: "tab", h: "Il prezzo da pagare", th: ["Sostanza", "Perché la usano", "Che cosa rischiano"], r: [["Anabolizzanti", "massa e forza", "cuore, fegato, sterilità; **stop alla crescita**"], ["EPO, trasfusioni", "più globuli rossi", "trombosi, infarto, ictus"], ["Stimolanti", "coprire la fatica", "aritmie, colpo di calore"], ["Diuretici", "nascondere altro, calare di peso", "disidratazione, crampi, cuore"], ["Ormone della crescita", "massa, recupero", "cuore, diabete, deformazioni"]],
+      sp: "Nota la terza riga: la fatica è un segnale di protezione, e gli **stimolanti** lo spengono. Nel 1967 il ciclista Tom Simpson morì sul Mont Ventoux con anfetamine nel sangue, in un giorno di caldo feroce. Da quella morte nacquero i primi controlli sistematici. Tutto ciò che si compra in palestra o in rete aggiunge un rischio: non sai che cosa c'è davvero dentro." },
 
-    { t: "fonti", kicker: "Fonti", title: "Per approfondire", items: [
-      "A. Bertelli, «Attività fisica e pratica sportiva», dai LARN – SINU, V revisione.",
-      "R. Robbi, «Gli integratori alimentari nella corsa: cosa devo controllare?», conferenza.",
-      "CREA, Linee guida per una sana alimentazione 2018, cap. 11 «Attenti alle diete e all'uso degli integratori».",
-      "WADA, Codice mondiale antidoping e Lista delle sostanze e dei metodi proibiti 2027, in vigore dal 1° gennaio 2027 (wada-ama.org); NADO Italia (nadoitalia.it).",
-      "Legge 14 dicembre 2000, n. 376, «Disciplina della tutela sanitaria delle attività sportive e della lotta contro il doping»."
-    ] }
+    { h: "Il sangue che non scorre", fig: "as-sangue", g: 1, cap: "L'ematocrito: la parte di sangue occupata dai globuli rossi",
+      l: [["In quota", "il corpo aumenta di poco, e si regola."], ["Con l'EPO", "il freno non c'è più."], ["Più denso", "significa più lavoro per il cuore e più **coaguli**."]],
+      sp: "È lo stesso ormone che il rene produce in montagna, ma da fuori e senza feedback. Il **passaporto biologico** segue i valori di ogni atleta per anni: non cerca la sostanza, cerca il salto innaturale. Così è possibile accorgersi del doping anche quando la molecola è già sparita dal corpo, e i campioni si conservano dieci anni per rianalizzarli con metodi nuovi." },
+
+    { t: "graf", h: "I controlli ne trovano pochi", fig: "as-doping", g: 1, cap: "WADA, dati 2022; R. Ulrich e altri, 2018",
+      l: [["Positivi ai controlli:", "meno di uno su cento."], ["In un questionario anonimo,", "a due grandi eventi del 2011: circa **uno su due**."], ["Mentire non conveniva:", "nessuno poteva risalire alla risposta."]],
+      sp: "Il trucco del questionario: l'atleta riceveva a caso una di due domande, quella sul doping o una innocua sulla data di nascita di un parente, e solo lui sapeva quale. Dal totale si ricava la percentuale, senza poter accusare nessuno. I dati riguardano due eventi di quindici anni fa e sono discussi, ma il messaggio è serio: un controllo negativo non prova che un atleta sia pulito, e chi è pulito davvero merita controlli migliori." },
+
+    { t: "conf", h: "Sportivo e penale", c: [{ h: "La giustizia sportiva", l: ["**Responsabilità oggettiva**: rispondi di ciò che c'è nel tuo corpo", "Fino a 4 anni di squalifica, risultati cancellati", "Per curarsi c'è l'esenzione terapeutica (TUE)"] }, { h: "La legge italiana", l: ["Reato dalla legge 376 del 2000", "Oggi articolo 586-bis del Codice penale", "Punito anche chi procura o vende"] }],
+      sp: "Un'atleta prende uno sciroppo per la tosse con efedrina e risulta positiva: per lo sport è responsabile, anche se non lo sapeva. Prima di qualsiasi farmaco si controlla con il medico o con la federazione. All'esame questo è un ottimo collegamento con diritto ed educazione civica, anche perché dal 2023 l'articolo 33 della **Costituzione** riconosce il valore educativo e sociale dello sport." },
+
+    { t: "caso", h: "La proposta in spogliatoio", p: "Riccardo, 17 anni, va in palestra da un anno e i progressi rallentano. Un ragazzo più grande gli dice: «È normale, sei arrivato al limite naturale. Io ho qualcosa di leggero, lo prendono tutti».", l: ["Quali trucchi usa la frase?", "Che cosa è vero e che cosa no?", "Che cosa potrebbe fare Riccardo?"],
+      a: "Trucchi: «è normale», «leggero», «lo prendono tutti». È vero che dopo un anno si migliora più piano. È falso che a 17 anni sia il limite: ha davanti anni di crescita, che gli anabolizzanti potrebbero **bloccare**. Che cosa fare: dire no, rivedere sonno, cibo e programma con un tecnico serio, parlarne con un adulto. Chi gli propone la sostanza sta commettendo un reato.",
+      sp: "Raramente si comincia con una siringa. Si comincia con l'idea che serva **qualcosa in più**, magari per piacersi allo specchio e non per vincere. In palestra il fenomeno riguarda soprattutto chi non gareggia. Se qualcuno ha già preso qualcosa e sta male, deve dirlo subito a un medico, senza paura: è tenuto al segreto professionale e il suo compito è curare." },
+
+    { t: "miti", h: "Vero o falso?", v: [["Più proteine mangio, più muscoli faccio.", false, "Oltre una certa quantità non cambia nulla. Il muscolo cresce con l'allenamento."], ["Se si vende liberamente è sicuro.", false, "Può essere inutile, inadatto a te o contaminato."], ["Il doping riguarda solo i professionisti.", false, "C'è anche tra dilettanti e in palestra."], ["Dopo una partita, latte e cacao con un panino va benissimo.", true, "Contiene liquidi, carboidrati, proteine e sali."]],
+      sp: "Quando un personaggio famoso consiglia un prodotto con un codice sconto, sta facendo pubblicità: non è per forza una bugia, ma non è un consiglio neutrale. La domanda «chi ci guadagna?» funziona quasi sempre. L'altra è «rispetto a che cosa?»: un integratore che fa meglio del digiuno non è detto che faccia meglio di una merenda." },
+
+    { t: "chiudi", h: "Rifacciamo l'acquisto", fig: "as-piramide", p: ["Con 40 euro: **frutta secca, pane, legumi, una borraccia**. E il telefono fuori dalla camera, gratis.", "Allenamento, sonno, cibo sufficiente e acqua spiegano quasi tutto.", "Gli integratori aggiungono poco, a pochi, in casi precisi. Il doping toglie: salute, senso, libertà."],
+      sp: "Confronta con quello che avevi scritto. Il ragionamento è più importante della lista: prima la base, poi i dettagli, e per ogni promessa una prova. C'è anche una ragione che non riguarda la salute. Se il senso dello sport è scoprire dove puoi arrivare **tu**, un risultato ottenuto barando non racconta più niente di te." },
+
+    { t: "fine", h: "Sei cose da ricordare", l: ["Prima la base: allenamento, **sonno**, cibo vario e **sufficiente**, acqua.", "**Carboidrati** in base al carico. **Proteine** 1,2-1,5 g per chilo, oltre 1,6 non serve.", "Pasto completo tre ore prima. Sotto l'ora, solo acqua. Dopo, liquidi, carboidrati, proteine.", "Un **integratore** serve a un bisogno dimostrato, e può essere contaminato.", "**Doping**: due criteri su tre, Lista WADA aggiornata ogni 1° gennaio, responsabilità oggettiva.", "In Italia è anche un **reato**, per chi lo usa e per chi lo procura."],
+      sp: "Per ripassare prova a rispondere come se te lo chiedesse un amico più piccolo: «Devo prendere le proteine?», «Che cosa mangio prima della partita?», «Ma se lo usano tutti?». Tre risposte brevi, con una prova per ciascuna. Se le sai dare con calma, senza fare la predica, hai capito l'argomento." },
+
+    { t: "fonti", h: "Fonti e approfondimenti", l: ["A. Bertelli, Attività fisica e pratica sportiva, dai LARN della SINU, V revisione.", "D. T. Thomas, K. A. Erdman, L. M. Burke, 2016, Nutrition and Athletic Performance, ACSM.", "R. W. Morton e altri, 2018, proteine. doi 10.1136/bjsports-2017-097608", "M. Mountjoy e altri, 2023, REDs. doi 10.1136/bjsports-2023-106994", "R. B. Kreider e altri, 2017, creatina. doi 10.1186/s12970-017-0173-z", "K. Southward e altri, 2018, caffeina. doi 10.1007/s40279-018-0939-8", "H. Geyer e altri, 2004, integratori contaminati. doi 10.1055/s-2004-819955", "R. Ulrich e altri, 2018, quanto è diffuso il doping. doi 10.1007/s40279-017-0765-4", "WADA, Lista 2027 (wada-ama.org) e dati dei controlli 2022; NADO Italia.", "Legge 14 dicembre 2000, n. 376; Codice penale, articolo 586-bis."] }
   ]
 };
