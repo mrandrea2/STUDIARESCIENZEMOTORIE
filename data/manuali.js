@@ -166,10 +166,16 @@ window.MANUALI = {
    "Stabilità o movimento: una scelta continua",
    "Dentro un'articolazione mobile",
    "La forma decide il movimento",
-   "Spalla, anca, ginocchio, caviglia",
+   "Le parole del movimento",
+   "Spalla e anca, due sfere molto diverse",
+   "Ginocchio e caviglia, i più esposti",
    "Proteggere le articolazioni"
   ],
-  "w": 1222
+  "w": 2619,
+  "v": 2,
+  "f": [
+   "le-articolazioni"
+  ]
  },
  "le-capacita-condizionali":{"q": "Si può diventare insieme forti, veloci e resistenti?",
   "c": [
@@ -254,13 +260,20 @@ window.MANUALI = {
  },
  "sistema-scheletrico":{"q": "Perché le ossa del braccio con cui un tennista gioca sono più robuste di quelle dell'altro braccio?",
   "c": [
-   "Molto più di un'impalcatura",
+   "Un solo tessuto, cinque lavori",
    "Duro ma non fragile",
+   "Dentro un osso lungo",
    "Un cantiere sempre aperto",
+   "Lo sport che costruisce osso",
+   "Il capitale da mettere da parte",
    "La colonna vertebrale",
-   "Ossa che crescono, ossa che guariscono"
+   "Quando l'osso si rompe"
   ],
-  "w": 1270
+  "w": 3037,
+  "v": 2,
+  "f": [
+   "sistema-scheletrico"
+  ]
  },
  "teoria-dellallenamento":{"q": "Perché si dice che si migliora mentre si riposa?",
   "c": [
