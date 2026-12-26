@@ -3,13 +3,18 @@ window.MANUALI = {
  "adattamenti-fisiologici-allallenamento":{"q": "Due gemelle identiche si allenano un anno, una con la maratona e l'altra con i pesi. In che cosa diventano diverse?",
   "c": [
    "Il principio: il corpo risponde al segnale",
-   "Allenarsi per durare",
+   "La catena dell'ossigeno",
+   "Non tutti rispondono allo stesso modo",
    "Allenarsi per essere forti",
    "Lavoro intenso e a intervalli",
    "Insieme, e all'indietro",
    "Dalla pista alla vita"
   ],
-  "w": 1317
+  "w": 2180,
+  "v": 2,
+  "f": [
+   "adattamenti-fisiologici-allallenamento"
+  ]
  },
  "adattamenti-in-quota-e-in-profondita":{"q": "Perché un fondista va a dormire in montagna, se lassù corre più piano?",
   "c": [
@@ -330,9 +335,14 @@ window.MANUALI = {
    "L'attivazione: né troppo, né troppo poco",
    "Dove mettere l'attenzione",
    "Gli attrezzi della mente",
+   "Le emozioni",
    "Flow ed errore"
   ],
-  "w": 1418
+  "w": 2131,
+  "v": 2,
+  "f": [
+   "psicologia-dello-sport"
+  ]
  },
  "sistema-muscolare":{"q": "Perché il giorno dopo una lunga discesa in montagna le cosce fanno più male che dopo una salita?",
   "c": [

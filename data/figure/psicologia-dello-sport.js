@@ -1,0 +1,42 @@
+/* Disegni originali: psicologia dello sport */
+(function () {
+  const { fig, S, T, fr, box, bt, linee, barre, oriz, omo, C, curva } = LEZ;
+  const r = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join(""), N = C.n, RO = C.c, BU = C.b, AR = "#DCE6F7", PO = "#F3B9A6", GI = "#E0A32E", GR = "#9AA4BD", LB = "#A9BDE0", LR = "#E9A48F", VE = "#2E7D5B", CV = "#CFE3D8", GC = "#F6E3BC";
+  const ln = (d, c, w, x) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${x || ""}/>`;
+  const pt = (d, f, w, x) => `<path d="${d}" fill="${f}" stroke="${N}" stroke-width="${w == null ? 2 : w}" stroke-linejoin="round"${x || ""}/>`;
+  const ce = (x, y, q, f, w) => `<circle cx="${x}" cy="${y}" r="${q}" fill="${f}" stroke="${N}" stroke-width="${w == null ? 2 : w}"/>`;
+  const testa = "M96 244C98 214 96 202 88 190C62 164 62 96 100 62C140 24 222 26 252 72C268 98 266 122 276 142C284 156 296 164 292 172C288 180 276 178 276 186C276 196 280 200 274 208C268 218 246 214 232 216C222 220 222 232 222 244Z";
+
+  fig("pf-cover", S(`<circle cx="180" cy="128" r="118" fill="${AR}"/>` + pt(testa, "#fff", 3) + [[52, RO], [38, "#fff"], [24, RO], [10, "#fff"]].map(([q, f]) => ce(172, 118, q, f, 2.500)).join("") + ln("M300 26L182 112", N, 4) + pt("M300 26L322 6L326 26L346 30L326 48Z", GI, 2.500), 360, 252));
+
+  fig("pf-sdt", S(pt("M20 54L180 6L340 54Z", RO, 2.500) + T(180, 42, "motivazione", { a: "m", s: 17, w: 900, c: "#fff" }) + [["autonomia", "poter", "scegliere", LB], ["competenza", "sentirsi", "capaci", GC], ["relazione", "sentirsi", "parte", CV]].map(([a, b, c, f], i) => { const x = 20 + i * 109; return `<rect x="${x}" y="60" width="102" height="112" fill="${f}" stroke="${N}" stroke-width="2.500"/>` + T(x + 51, 88, a, { a: "m", s: 14, w: 900 }) + T(x + 51, 120, b, { a: "m", s: 14.500 }) + T(x + 51, 138, c, { a: "m", s: 14.500 }); }).join("") + `<rect x="14" y="174" width="332" height="16" fill="${N}"/>`, 360, 194));
+
+  fig("pf-obiettivi", S([["risultato", "vincere la partita", 30, RO, "poco"], ["prestazione", "8 servizi in campo su 10", 66, GI, "abbastanza"], ["processo", "scelgo il bersaglio, poi servo", 100, BU, "tutto"]].map(([a, b, v, c, t], i) => { const y = 30 + i * 62; return T(4, y + 14, a, { s: 16, w: 900 }) + T(4, y + 32, b, { w: 500 }) + `<rect x="238" y="${y}" width="118" height="22" rx="5" fill="${C.s}"/><rect x="238" y="${y}" width="${118 * v / 100}" height="22" rx="5" fill="${c}"/>` + T(238, y + 40, t, { s: 14, w: 800 }); }).join("") + T(356, 16, "quanto dipende da te", { a: "e", w: 700 }), 360, 214));
+
+  /* U rovesciata, due compiti */
+  const cam = (m, s, h) => Array.from({ length: 31 }, (_, i) => { const x = i / 3; return [x, h * Math.exp(-((x - m) ** 2) / (2 * s * s))]; });
+  fig("pf-arousal", linee({ x: { a: 0, b: 10, t: [[1, "sonno"], [5, "attivo"], [9, "panico"]], n: "attivazione" }, y: { a: 0, b: 122, t: [], n: "prestazione (schema)" }, ml: 14, s: [{ d: cam(3.3, 1.5, 100), c: BU, n: "tiro a segno", p: [2.900, 107], a: "m" }, { d: cam(7, 1.6, 100), c: RO, n: "stacco pesante", p: [7.400, 107], a: "m" }] }).replace("</svg>", ln("M14 244H348", N, 2) + "</svg>"));
+
+  const DI = [[2, 4.500], [2.800, 5.600], [3.500, 6], [4.300, 7.200], [5, 8], [5.600, 8.600], [6, 9], [6.300, 8.300], [7, 7], [7.800, 5.600], [8.600, 4.200], [9.200, 3.600]];
+  fig("pf-diario", linee({ x: { a: 1, b: 10, t: [1, 4, 7, 10], n: "voto all'attivazione prima della gara" }, y: { a: 0, b: 11, t: [0, 5, 10], n: "voto alla prestazione" }, z: [[4.8, 6.8, GC, "la tua zona"]], s: [], m: [] }).replace("</svg>", DI.map(([x, y]) => `<circle cx="${(52 + (x - 1) / 9 * 296).toFixed(1)}" cy="${(244 - y / 11 * 214).toFixed(1)}" r="6" fill="${BU}" stroke="${N}" stroke-width="1.800"/>`).join("") + "</svg>"));
+
+  /* Nideffer */
+  fig("pf-nideffer", S([["ampia", "esterna", "leggo il muro", "avversario", LB, 0, 0], ["ampia", "interna", "scelgo", "lo schema", GC, 1, 0], ["stretta", "esterna", "guardo", "la palla", CV, 0, 1], ["stretta", "interna", "sento i piedi", "a terra", LR, 1, 1]].map(([a, b, c, d, f, i, j]) => { const x = 4 + i * 180, y = 4 + j * 102; return `<rect x="${x}" y="${y}" width="172" height="94" rx="12" fill="${f}"/>` + T(x + 86, y + 28, a + " " + b, { a: "m", s: 16, w: 900 }) + T(x + 86, y + 56, c, { a: "m", s: 15 }) + T(x + 86, y + 75, d, { a: "m", s: 15 }); }).join(""), 360, 204));
+
+  /* attenzione che si rompe */
+  const barra = (y, t, p) => T(4, y, t, { s: 15.500, w: 900 }) + p.map(([x, w, f, s, c]) => `<rect x="${4 + x}" y="${y + 8}" width="${w}" height="36" fill="${f}" stroke="${N}" stroke-width="1.800"/>` + T(4 + x + w / 2, y + 31, s, { a: "m", s: 14, w: 700, c: c || N })).join("");
+  fig("pf-choking", S(barra(16, "In allenamento", [[0, 352, BU, "il bersaglio", "#fff"]]) + barra(84, "Distrazione", [[0, 110, BU, "il bersaglio", "#fff"], [110, 122, PO, "se sbaglio…"], [232, 120, GC, "il pubblico"]]) + barra(152, "Troppo controllo", [[0, 82, PO, "gomito"], [82, 80, GC, "polso"], [162, 80, PO, "piedi"], [242, 110, BU, "il bersaglio", "#fff"]]), 360, 200));
+
+  fig("pf-aiuti", oriz({ n: "effetto medio sulla prestazione", d: [["dialogo interno (32 studi)", .48, BU, "0,48"], ["musica (139 studi)", .31, GI, "0,31"]], b: .60, ri: 58, mr: 34 }));
+
+  fig("pf-routine", S(ln("M30 60H330", N, 5) + [["corpo", "un respiro", "lento", RO, 60], ["sguardo", "un punto", "preciso", BU, 180], ["parola", "«adesso»", "", "#3E8455", 300]].map(([a, b, c, f, x], i) => ce(x, 60, 27, f, 2.500) + T(x, 67, i + 1, { a: "m", s: 20, w: 900, c: "#fff" }) + T(x, 112, a, { a: "m", s: 16, w: 900 }) + T(x, 132, b, { a: "m", s: 14.500 }) + (c ? T(x, 150, c, { a: "m", s: 14.500 }) : "")).join("") + T(180, 20, "sempre uguale, 5-8 secondi", { a: "m", s: 15, w: 700, c: C.g }), 360, 158));
+
+  fig("pf-gross", S([["prima", "scelgo la situazione", "parto davanti al gruppo", LB], ["", "sposto l'attenzione", "guardo il bersaglio", LB], ["", "cambio significato", "«è una sfida»", CV], ["dopo", "modifico la risposta", "respiro lento", GC], ["", "sopprimo", "faccio finta di niente", LR]].map(([p, a, b, f], i) => { const y = 4 + i * 46; return `<rect x="66" y="${y}" width="290" height="40" rx="8" fill="${f}"/>` + T(78, y + 18, a, { s: 15, w: 900 }) + T(78, y + 34, b, { s: 14, w: 500 }) + (p ? T(4, y + 25, p, { s: 15, w: 800 }) : ""); }).join("") + fr(26, 44, 26, 128, { c: GR, w: 4, p: 11 }), 360, 234));
+
+  fig("pf-flow", S(`<path d="M44 208L300 14H352V54L112 208Z" fill="${CV}"/>` + T(100, 62, "ansia", { a: "m", s: 18, w: 900, c: RO }) + T(100, 82, "troppo difficile", { a: "m", w: 500 }) + T(284, 160, "noia", { a: "m", s: 18, w: 900, c: BU }) + T(284, 180, "troppo facile", { a: "m", w: 500 }) + `<g transform="rotate(-36 204 112)">` + T(204, 120, "flow", { a: "m", s: 24, w: 900, c: VE }) + `</g>` + ln("M44 10V210H352", N, 3) + T(198, 232, "abilità", { a: "m", s: 15, w: 800 }) + `<g transform="rotate(-90 22 110)">` + T(22, 114, "sfida", { a: "m", s: 15, w: 800 }) + `</g>`, 360, 238));
+
+  fig("pf-errore", S([["riconosco", "«lunga»", RO], ["lascio", "apro il pugno", GI], ["torno", "al compito", BU]].map(([a, b, c], i) => { const x = 4 + i * 122; return `<rect x="${x}" y="22" width="108" height="86" rx="12" fill="${c}"/>` + T(x + 54, 58, a, { a: "m", s: 16, w: 900, c: i === 1 ? N : "#fff" }) + T(x + 54, 82, b, { a: "m", s: 14, w: 600, c: i === 1 ? N : "#fff" }) + (i < 2 ? fr(x + 108, 65, x + 121, 65, { w: 4, p: 10 }) : ""); }).join("") + T(180, 140, "in gara: dieci secondi", { a: "m", s: 15.500, w: 800 }) + T(180, 160, "l'analisi si fa dopo, con calma", { a: "m", s: 14.500 }), 360, 168));
+
+  /* podio */
+  fig("pf-podio", S([[124, 60, 112, GI, "1"], [8, 92, 112, "#C2C8D3", "2"], [240, 112, 112, "#D9905F", "3"]].map(([x, y, w, f, t]) => `<rect x="${x}" y="${y}" width="${w}" height="${180 - y}" fill="${f}" stroke="${N}" stroke-width="2.500"/>` + T(x + w / 2, y + 38, t, { a: "m", s: 28, w: 900 })).join("") + [[64, 62, 0], [180, 30, 1], [296, 82, 1]].map(([x, y, s]) => ce(x, y, 22, "#F1D4B8", 2.500) + `<circle cx="${x - 8}" cy="${y - 5}" r="2.800" fill="${N}"/><circle cx="${x + 8}" cy="${y - 5}" r="2.800" fill="${N}"/>` + ln(s ? `M${x - 9} ${y + 6}Q${x} ${y + 15} ${x + 9} ${y + 6}` : `M${x - 8} ${y + 11}Q${x} ${y + 4} ${x + 8} ${y + 11}`, N, 2.800)).join("") + T(64, 204, "«quasi primo»", { a: "m", s: 14.500, w: 800 }) + T(296, 204, "«quasi quarto»", { a: "m", s: 14.500, w: 800 }), 360, 212));
+})();
