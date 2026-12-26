@@ -35,13 +35,11 @@ https://studiarescienzemotorie.vercel.app. Claude è autorizzato a fare commit e
 
 ## Struttura tecnica
 - Sito statico in JavaScript puro, nessuna build. Router con hash (`#/classe/3`, `#/argomento/<id>/<scheda>`).
-- `index.html` carica in ordine: dati (`data/*.js`, globali `window.TOPICS`, `CLASSI`, `GAMES`, `SCHEMI`, `LAB`,
-  `LEZIONI`, `DOMANDE`, `CONSIGLI`, `ORALE`, `FITNESS`), `assets/illustrazioni.js` (`ILL`), `assets/fitness.js`,
-  `assets/lab.js`, le lezioni `data/lezioni/<id>.js`, infine `assets/app.js`.
+- `index.html` carica subito i dati leggeri (`data/*.js`: `TOPICS`, `CLASSI`, `GAMES`, `SCHEMI`, `LAB`, `DOMANDE`, `CONSIGLI`, `ORALE`, `FITNESS`, più gli indici
+  `data/lezioni/indice.js` e `data/manuali.js`) e infine `assets/app.js`. **Lezioni, manuali, disegni e sport si caricano solo quando servono** con `carica(...)`.
 - Un argomento completo ha: voce in `TOPICS` (+ id in `CLASSI`), lezione `data/lezioni/<id>.js`, giochi in `GAMES`
   (quiz, vf, flash, abbina, completa, ordina, gruppi), `SCHEMI`, `LAB`, 4 domande in `domande.js`, 3 consigli in
   `consigli.js`. Modello recente da copiare: `l-apprendimento-motorio` (in `data/nuovi-argomenti.js`).
-- Tipi di slide: cover, cards, steps, points (con `fig: {svg}` da `ILL`), split, list, end, fonti.
 - Approfondimenti (laboratori esterni del prof.): `data/approfondimenti.js` (`window.APPROF`). Sono **riquadri
   cliccabili, mai link visibili**; compaiono (non in home) nelle pagine di classe indicate in `classi` e, tramite `temi`,
   in Lezione e Laboratorio dell'argomento. Metabolismo 3D: classi **seconde**; Cellule in equilibrio: classi **quarte e quinte**.
@@ -58,17 +56,31 @@ https://studiarescienzemotorie.vercel.app. Claude è autorizzato a fare commit e
   e `VERSIONE` in `sw.js`. Così il telefono riusa i file che non sono cambiati (seconda visita quasi immediata, anche offline) e scarica subito quelli nuovi.
   Un file nuovo da caricare quando serve va aggiunto alla lista in quello strumento e aperto con `carica(...)` di `app.js`. `README.md` descrive le funzioni: aggiornarlo se cambiano.
 
-## Mini manuali di studio (dicembre 2026)
-- Un manuale breve per ogni argomento, più «Metodo di studio»: testi in `data/manuali/<id>.md`, scheda **Manuale** di ogni argomento
+## Lezioni a slide (riscritte tutte il 26 dicembre 2026)
+- 25 lezioni in `data/lezioni/<id>.js`, circa 27 slide l'una: `LEZIONI["<id>"] = { v: 2, titolo, sottotitolo, slides: [...] }`. Motore in `assets/lezioni.js` (`window.LEZ`), stile in `assets/lezioni.css`.
+- Filo di ogni lezione: domanda di partenza (`apri`), una prova da fare in palestra o in classe (`prova`), spiegazioni con disegni e grafici, un conto svolto, quiz, un caso, vero o falso,
+  ritorno alla domanda (`chiudi`), «Sei cose da ricordare» (`fine`), `fonti` con doi.
+- Tipi: `cover` (fig, alt) · `apri` (h, p, sp) · testo senza `t` (h, l: [["Parola:", "testo"]], p, fig, g: 1, cap) · `graf` · `passi` (v: [[titolo, testo]]) · `conf` (c: [{ h, l }]) · `tab` (th, r)
+  · `conto` (p, f, r, e) · `prova` (min, l, os) · `quiz` (o, ok, pq) · `caso` (p, l, a) · `miti` (v: [[frase, vero, perché]]) · `chiudi` · `fine` · `fonti`.
+  `sp` è la spiegazione sotto la slide, 40-90 parole. Titoli senza due punti finali: li aggiunge il motore.
+- **Disegni** in `data/figure/<id>.js`, tutti originali e in codice, con le etichette in italiano: funzioni di `LEZ` (`S` foglio, `T` testo, `fr` freccia, `bt` riquadro, `linee`, `barre`, `oriz` grafici, `omo` omino). Larghezza 360, testo almeno 12, meglio 14.
+  Ogni argomento ha il suo prefisso (`sn-`, `en-`, `im-`…). Un grafico con dati veri cita lo studio in `cap`; se è un andamento indicativo scrivere **(schema)**.
+- Controllo: `node strumenti/indice-lezioni.mjs [-v]` (riscrive `data/lezioni/indice.js`, segnala spazi, chiavi mancanti, disegni inesistenti).
+- I numeri vengono da studi controllati uno per uno (PubMed, OMS, WADA, IPC): non cambiarli a memoria. Dove la scienza è incerta va detto. Mai obiettivi di peso, calorie o diete; per disagio e cibo rimandare a medico, adulto di fiducia, sportello di ascolto.
+
+## Mini manuali di studio (riscritti il 26 dicembre 2026)
+- 26 manuali, uno per argomento più «Metodo di studio»: testi in `data/manuali/<id>.md` (circa 2500 parole, 7-8 capitoli), scheda **Manuale** di ogni argomento
   (`#/argomento/<id>/manuale[/c<n>]`), scaffale `#/manuali[/<classe>]`, stampa `#/stampa/<id>/manuale` e `#/stampa/classe-<n>`.
-- Struttura fissa: `domanda` guida, `risposta`, `perche`, `prima` (argomenti utili); capitoli `# Titolo` con testo discorsivo, `[fig <chiave ILL>]`,
-  `[esempio]`, `[sport]`, `[attenzione]`, `[formula]` (titolo | testo) e **una** domanda finale `? domanda || risposta`;
-  poi `## errori` (falso => vero), `## collega`, `## voce` (esempio di esposizione), `## fonti`.
-- Dopo ogni modifica ai testi: `node strumenti/indice-manuali.mjs` (controlla e riscrive `data/manuali.js`), poi con il server locale acceso
-  `python3 strumenti/pdf-manuali.py` (rifà i cinque `docs/mini-manuali-<classe>.pdf`). I testi si caricano solo quando servono.
+- Testata: `versione: 2`, `domanda`, `risposta`, `perche`, `prima` (argomenti utili). Capitoli `# Titolo` con testo discorsivo e **una** domanda finale `? domanda || risposta`.
+  Blocchi: `[fig <chiave>] didascalia @ fonte`, `[tab] titolo` con righe `| a | b`, `[esempio]`, `[sport]`, `[attenzione]`, `[formula]`, `[appr]` (per chi vuole saperne di più), `[palestra]` (prova pratica),
+  `[storia]`: titolo | testo // altro paragrafo; `[caso] titolo | testo || soluzione`.
+  In fondo: `## breve`, `## parole` (termine = definizione, 12), `## errori` (falso => vero), `## collega`, `## voce` (esempio di esposizione), `## fonti`.
+- Dopo ogni modifica ai testi: `node strumenti/indice-manuali.mjs [-v]` (controlla e riscrive `data/manuali.js`), poi con il server locale acceso
+  `python3 strumenti/pdf-manuali.py [3 4]` (rifà i `docs/mini-manuali-<classe>.pdf`; senza numeri tutti e cinque).
 - Lo studente scrive la prima idea e quella finale, segna i capitoli «La sapevo / Da rivedere» (`mem._man`) e gli obiettivi (`mem._ob`): tutto solo nel browser.
 - Quiz: le opzioni sbagliate devono essere **errori plausibili** e lunghe più o meno come quella giusta.
-- Fonti aggiornate: OMS (scheda malattie croniche dicembre 2026), linee guida ERC 2025 per il primo soccorso, Lista WADA 2027 (cambia ogni 1° gennaio).
+- Il manuale del prof. «Metodologia dell'allenamento» alimenta teoria dell'allenamento, capacità condizionali, apprendimento motorio, adattamenti fisiologici (Fick) e psicologia dello sport (obiettivi di processo, routine, fatica o pressione).
+- Fonti da ricontrollare: Lista WADA (cambia ogni 1° gennaio; ora 2027), linee guida ERC 2025 per il primo soccorso, scheda OMS malattie croniche, numeri delle Paralimpiadi.
 
 ## Unità di apprendimento, Laboratorio pratico, Sport (dicembre 2026)
 - Tre sezioni separate dagli argomenti, volute dal prof. Codice in `assets/pratica.js` (`window.PRA`, riceve gli strumenti di `app.js` in `HP`),

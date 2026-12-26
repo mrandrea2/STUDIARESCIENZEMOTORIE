@@ -31,7 +31,7 @@ window.PRA = (function () {
   const TIPO = { i: "Sport individuali", s: "Sport di squadra" };
   const strumenti = () => ({ band, topicLinks, tinta, timer, mappa, tempoCircuito, bindJump });
   function pageSport(app, h, b, c, d) { H = h; const qui = location.hash; if (window.SPO) return SPO.pagina(app, h, strumenti(), b, c, d); app.innerHTML = `<section class="wrap section"><p class="mn-wait" role="status">Apro gli sport…</p></section>`; return h.carica("assets/sport.js").then(() => { if (location.hash === qui) return SPO.pagina(app, h, strumenti(), b, c, d); }).catch(() => { app.innerHTML = `<section class="wrap section"><div class="empty">Non riesco ad aprire la pagina. Controlla la connessione e riprova.</div></section>`; }); }
-  function pageLavagna(app, h, b, c, d) { H = h; const qui = location.hash; app.innerHTML = `<section class="wrap section"><p class="mn-wait" role="status">Apro la lavagna…</p></section>`; return Promise.all(["assets/tattica.js", "assets/lavagna.js"].map(h.carica)).then(() => { if (location.hash === qui) LAVAGNA.pagina(app, h, strumenti(), b, c, d); }); }
+  function pageLavagna(app, h, b, c, d) { H = h; const qui = location.hash; app.innerHTML = `<section class="wrap section"><p class="mn-wait" role="status">Apro la lavagna…</p></section>`; return h.carica("assets/tattica.js").then(() => h.carica("assets/lavagna.js")).then(() => { if (location.hash === qui) LAVAGNA.pagina(app, h, strumenti(), b, c, d); }); }
   const tempoCircuito = t => {
     let m = /(\d+) secondi di lavoro, (\d+) di recupero, (\d+) giri/.exec(t); if (m) return { l: +m[1], r: +m[2], g: +m[3] };
     m = /(\d+) minuti per (?:stazione|corsia)(?:, (\d+) giri)?/.exec(t); return m ? { l: m[1] * 60, r: 20, g: +(m[2] || 1) } : null;

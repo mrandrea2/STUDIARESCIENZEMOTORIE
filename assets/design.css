@@ -296,7 +296,7 @@ mark { background: var(--gold); color: #0C1130; border-radius: 3px; padding: 0 2
 .fitban .ecg { height: 26px; }
 .hl::before { opacity: .5; }
 .path-s li.cur a small, .path-s li.nx a small { color: #fff; }
-.spts li::marker, .tnote { color: inherit; }
+ .tnote { color: inherit; }
 @media (prefers-reduced-motion: reduce) { .lane-in { transition: none; } }
 @media print { .near, .lab-jump { display: none; } }
 
@@ -474,9 +474,7 @@ html.dsa .mn-sheet { letter-spacing: .02em; }
 /* ---------- leggibilità: contrasto almeno 4,5 a 1 per tutti i testi (controllo axe, dicembre 2026) ---------- */
 .cmp-c header { color: var(--ct, #fff); } .cmp-c header small { opacity: 1; }
 .cmp-c li, .hub-i span, .lab-tag em, .st-schemi > .stile-tx > span, .bar-l span, .pr-meta { color: #fff; } .bar-l span { filter: none; } .st-schemi > .stile-tx > span { opacity: 1; } .tout > span, .tf > span, .lz-b i > span { color: #fff !important; }
-.apf-ch i { background: rgba(0, 0, 0, .32); }
-.b-ivory .sk, .b-blue .sk, .b-white .sk { color: #B5421A; } .b-ivory .sf, .b-blue .sf, .b-white .sf { color: #5C6377; }
-.sstack .bar span.vc, .sstack .bar span.dk { color: #14213F; }
+.apf-ch i { background: rgba(0, 0, 0, .32); }  .b-white .sf { color: #5C6377; }
 .m3d-cr a { color: #fff; } .lab-safe { color: #FFE6D6 !important; }
 .vh { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 /* telefoni stretti: il nome del sito non deve toccare i pulsanti */

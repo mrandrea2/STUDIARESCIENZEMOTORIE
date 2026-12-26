@@ -104,7 +104,7 @@ window.CONSIGLI = {
   "il-sistema-immunitario": [
     ["Due linee di difesa", "Dividi tutto in innata e acquisita: ogni concetto va in una delle due colonne."],
     ["Una storia", "Racconta che cosa succede quando entra un virus, dalla pelle agli anticorpi."],
-    ["La curva a J", "Ricorda il grafico: poco sport, giusto sport, troppo sport. Spiega ogni tratto."]
+    ["La curva a J", "Disegna il grafico e spiega ogni tratto: poco, giusto, troppo. Poi aggiungi perché oggi è discusso."]
   ],
   "pnei-lifestyle-e-salute": [
     ["Disegna la rete", "Mente, nervi, ormoni, difese: disegna le frecce che li collegano."],

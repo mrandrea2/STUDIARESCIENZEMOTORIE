@@ -83,7 +83,8 @@
 .dk-sp:empty { display: none; }
 .deck:not(.read) .dia-sp { display: none; } .deck.read .dk-sp { display: none; }
 .deck:fullscreen .dk-sp, .deck.fake-fs .dk-sp { display: none; }
-.deck.read .dia { min-height: 0; } .deck.read .dia-pie { opacity: .6; }
+.deck.read .dia { min-height: 0; } .deck.read .dia-pie { opacity: .75; }
+.dia-prova > .dia-pie { opacity: 1; }
 .dia-wait { padding: 60px 0; text-align: center; font-weight: 700; }
 @media (max-width: 759px) { .deck .deck-nav { order: 3; } .deck .dk-sp { order: 2; } }
 

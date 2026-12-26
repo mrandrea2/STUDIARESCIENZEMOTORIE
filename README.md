@@ -21,7 +21,8 @@ data/lezioni/       LEZIONI UNICHE (slide integrate), un file per argomento
 data/approfondimenti.js  APPROFONDIMENTI: i laboratori esterni del prof. mostrati come riquadri cliccabili
 data/laboratori.js  LABORATORIO di ogni argomento: esperienze, strumenti, modelli 3D, link
 assets/lab.js       il funzionamento degli strumenti interattivi del laboratorio
-assets/illustrazioni.js  i disegni delle slide (SVG con etichette in italiano)
+assets/lezioni.js    motore delle slide e dei grafici
+data/figure/        i disegni, un file per argomento (SVG con etichette in italiano)
 data/uda.js         UNITÀ DI APPRENDIMENTO: due per classe, una per quadrimestre
 data/pratica.js     LABORATORIO PRATICO: test, esercitazioni con raccolta dati, circuiti pronti
 data/esercizi.js    gli esercizi con la figura, l'errore da evitare e le varianti
@@ -105,11 +106,9 @@ Ogni argomento ha la scheda **Schemi**. Li trovi in `data/schemi.js`: ogni schem
 
 ## Lezioni (slide integrate)
 
-Gli argomenti con un file in `data/lezioni/` mostrano la scheda **Lezione** con le slide sfogliabili (frecce, swipe, indice, schermo intero; la slide raggiunta viene ricordata). Ci sono le lezioni di tutti i 22 argomenti, dalla prima alla quinta. Il pulsante «Leggi tutto» mostra tutte le slide una sotto l'altra, come un testo da studiare. Sotto le slide ci sono i video (YouTube e Drive) e le dispense del prof.
+Gli argomenti con un file in `data/lezioni/` mostrano la scheda **Lezione** con le slide sfogliabili (frecce, swipe, indice, schermo intero; la slide raggiunta viene ricordata). Sono 25 lezioni, riscritte a dicembre 2026: ognuna parte da una domanda, propone una prova pratica, spiega con disegni e dati veri, fa ragionare con quiz, casi e vero o falso, e torna alla domanda. Sotto ogni slide c'è la spiegazione. «Leggi tutto» mostra tutte le slide una sotto l'altra. Il formato delle slide, dei disegni e dei manuali è descritto in `CLAUDE.md`.
 
-Per aggiungere una lezione: copia un file di `data/lezioni/`, cambia il nome dell'argomento tra parentesi quadre e aggiungi la riga `<script src="data/lezioni/NOME.js"></script>` in `index.html`. Tipi di slide: cover, cards, steps, list, split, key, stack, stats, formula, table, points, end, fonti.
-
-Per mettere un'immagine accanto al testo aggiungi a una slide `fig: { svg: "cuore", cap: "Didascalia" }` (i nomi dei disegni sono in `assets/illustrazioni.js`) oppure `fig: { src: "indirizzo dell'immagine", svg: "disegno di riserva", cap: "...", credit: "autore e licenza" }`.
+Dopo una modifica: `node strumenti/indice-lezioni.mjs`, `node strumenti/indice-manuali.mjs`, `node strumenti/versioni.mjs`.
 
 ## Laboratorio
 
@@ -194,7 +193,7 @@ Tutto resta salvato **solo sul dispositivo dello studente**, nel browser. Il sit
 
 ## Mini manuali di studio (dicembre 2026)
 
-- 26 manuali brevi (uno per argomento, più «Metodo di studio») in `data/manuali/`: spiegazione, esempi svolti, applicazioni nello sport, domanda di controllo in ogni capitolo, errori comuni, esempio di esposizione.
+- 26 manuali (uno per argomento, più «Metodo di studio») in `data/manuali/`, circa 2500 parole l'uno: spiegazione, disegni, tabelle, studi raccontati, prove da fare in palestra, casi da risolvere, domanda di controllo in ogni capitolo, sintesi, parole chiave, errori comuni, esempio di esposizione.
 - Nuova scheda «Manuale» in ogni argomento, scaffale `#/manuali` e cinque PDF per classe in `docs/`.
 - «Lo so spiegare?»: gli obiettivi di ogni lezione sono diventati un'autovalutazione.
 - Riscritte le opzioni di 221 domande dei quiz; aggiornati i dati OMS, il primo soccorso (ERC 2025) e l'antidoping (Lista 2027).

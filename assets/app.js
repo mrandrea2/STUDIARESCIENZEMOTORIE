@@ -525,8 +525,7 @@
   }
 
   let SIDX = null;
-  const flat = x => x == null ? "" : typeof x === "string" ? x : Array.isArray(x) ? x.map(flat).join(" ") : typeof x === "object" ? Object.entries(x).filter(([k]) => !["t", "svg", "bg", "src", "fig", "credit"].includes(k)).map(([, v]) => flat(v)).join(" ") : "";
-  const slideIndex = () => SIDX || (SIDX = carica("assets/lezioni.js").then(() => Promise.all(T.filter(t => LX[t.id]).map(t => (L[t.id] ? Promise.resolve() : carica(`data/lezioni/${t.id}.js`)).then(() => t).catch(() => null)))).then(l => l.filter(t => t && L[t.id]).flatMap(t => L[t.id].slides.map((s, i) => ({ t, i, s })).filter(x => !["cover", "fonti"].includes(x.s.t)).map(x => { const tx = (L[t.id].v === 2 ? LEZ.piatto(x.s).join(" ") : flat([x.s.lead, x.s.big, x.s.cards, x.s.items, x.s.left, x.s.right, x.s.steps, x.s.stats, x.s.rows, x.s.defs, x.s.cols, x.s.note])).replace(/\s+/g, " ").trim(), h = sTit(L[t.id], x.s); return { t: x.t, i: x.i, h, tx, n: norm(tx), nh: norm(h) }; }))));
+  const slideIndex = () => SIDX || (SIDX = carica("assets/lezioni.js").then(() => Promise.all(T.filter(t => LX[t.id]).map(t => (L[t.id] ? Promise.resolve() : carica(`data/lezioni/${t.id}.js`)).then(() => t).catch(() => null)))).then(l => l.filter(t => t && L[t.id]).flatMap(t => L[t.id].slides.map((s, i) => ({ t, i, s })).filter(x => !["cover", "fonti"].includes(x.s.t)).map(x => { const tx = LEZ.piatto(x.s).join(" ").replace(/\s+/g, " ").trim(), h = sTit(L[t.id], x.s); return { t: x.t, i: x.i, h, tx, n: norm(tx), nh: norm(h) }; }))));
   const cut = (tx, at, len) => { const a = Math.max(0, at - 45), b = Math.min(tx.length, at + len + 75); return (a ? "…" : "") + esc(tx.slice(a, at)) + "<mark>" + esc(tx.slice(at, at + len)) + "</mark>" + esc(tx.slice(at + len, b)) + (b < tx.length ? "…" : ""); };
   let PIDX = null;
   const praIndex = () => PIDX || (PIDX = window.PRA.indice().map(x => { const tx = x.tx.replace(/\s+/g, " ").trim(); return { ...x, tx, n: norm(tx), nh: norm(x.h) }; }));
@@ -944,60 +943,9 @@
   /* ================= Lezione a slide ================= */
   const L = window.LEZIONI = window.LEZIONI || {}; /* si riempie quando si apre una lezione */
   const LAB = window.LAB || {};
-  const apriFig = f => carica("assets/illustrazioni.js").then(() => carica("assets/lezioni.js")).then(() => Promise.all((f || []).map(x => carica(`data/figure/${x}.js`))));
+  const apriFig = f => carica("assets/lezioni.js").then(() => Promise.all((f || []).map(x => carica(`data/figure/${x}.js`))));
   const apriLez = id => apriFig(LX[id].f).then(() => L[id] || carica(`data/lezioni/${id}.js`)).then(() => L[id]);
-  const sTit = (D, s) => s.t === "cover" ? D.titolo : String(s.h || s.title || "").replace(/\*+/g, "");
-  const rich = s => esc(s).replace(/&lt;em&gt;/g, "<em>").replace(/&lt;\/em&gt;/g, "</em>");
-  function slideHtml(s, i, n, deckTitle) {
-    const bg = s.t === "key" || s.dark ? "dark" : s.bg || (i % 3 === 2 ? "blue" : "ivory");
-    const head = s.t === "cover" ? "" : `<p class="sk">${esc(s.kicker || "")}</p><h3 class="st">${rich(s.title)}</h3>`;
-    const foot = s.t === "cover" ? "" : `<span class="sf">${esc(deckTitle)} · ${i + 1}</span>`;
-    const note = s.note ? `<p class="sn">${esc(s.note)}</p>` : "";
-    let body = "";
-    switch (s.t) {
-      case "cover":
-        return `<div class="sl s-cover"><div class="cv-l"><p class="sk">${esc(s.kicker)}</p><h2 class="st">${esc(s.title)}</h2><p class="cv-sub">${esc(s.sub)}</p><p class="cv-by">Prof. Andrea Bertelli · Liceo Galilei, Verona</p></div><div class="cv-r"><img src="assets/logo-galilei.jpg" alt="Liceo Galilei Verona"></div></div>`;
-      case "cards":
-        body = `${s.lead ? `<p class="sl-lead">${esc(s.lead)}</p>` : ""}<div class="sgrid g${s.grid || s.cards.length}${s.line ? " line" : ""}">${s.cards.map((c, k) => `<div class="sc${c.dark ? " d" : ""}${c.accent ? " a" : ""}" style="--k:${k}">${c.n ? `<b class="sbig">${esc(c.n)}</b>` : ""}<b class="sh">${esc(c.h)}</b><span>${esc(c.p)}</span></div>`).join("")}</div>`; break;
-      case "key":
-        body = `<p class="sl-lead">${esc(s.lead)}</p><div class="defs">${s.defs.map(([a, b]) => `<p><b>${esc(a)}</b> = ${esc(b)}</p>`).join("")}</div>`; break;
-      case "list":
-        body = `<ol class="slist">${s.items.map(([a, b], k) => `<li style="--k:${k}"><span class="ln">${k + 1}</span><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join("")}</ol>`; break;
-      case "split":
-        body = `${s.lead ? `<p class="sl-lead">${esc(s.lead)}</p>` : ""}<div class="ssplit${s.arrow ? " arr" : ""}">${[s.left, s.right].map((c, k) => `<div class="sc" style="--k:${k}"><b class="sh">${esc(c.h)}</b><ul>${c.items.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>`).join(s.arrow ? '<span class="sarrow">→</span>' : "")}</div>`; break;
-      case "stack": {
-        const tot = s.rows.reduce((a, r) => a + r.size, 0);
-        body = `<div class="sstack"><div class="bar">${s.rows.map(r => `<span class="${r.hl ? "vc" : ""}${r.dark ? " dk" : ""}" style="flex:${r.size / tot}">${esc(r.abbr)}</span>`).join("")}</div>
-          <div class="rows">${s.rows.map(r => `<div class="${r.hl ? "vc" : ""}"><b>${esc(r.h)}</b><span>${esc(r.v)} · ${esc(r.p)}</span></div>`).join("")}</div></div>`; break;
-      }
-      case "stats":
-        body = `<div class="sgrid g${s.grid || s.stats.length}">${s.stats.map((c, k) => `<div class="sc${c.dark ? " d" : ""}" style="--k:${k}"><b class="sbig${c.blue ? " bl" : ""}">${esc(c.big)}</b>${c.h ? `<b class="sh">${esc(c.h)}</b>` : ""}<span>${esc(c.p)}</span></div>`).join("")}</div>`; break;
-      case "formula":
-        body = `<div class="sform"><b>${rich(s.big)}</b><span>${esc(s.caption)}</span></div><div class="sgrid g2 line">${s.cols.map((c, k) => `<div class="sc plain" style="--k:${k}"><b class="sh">${esc(c.h)}</b><span>${esc(c.p)}</span></div>`).join("")}</div>`; break;
-      case "table":
-        body = `<div class="stable"><table><thead><tr>${s.head.map((h, k) => `<th${k === s.head.length - 1 ? ' class="hot"' : ""}>${esc(h)}</th>`).join("")}</tr></thead><tbody>${s.rows.map(r => `<tr>${r.map((c, k) => k ? `<td>${esc(c)}</td>` : `<th>${esc(c)}</th>`).join("")}</tr>`).join("")}</tbody></table></div>`; break;
-      case "steps":
-        body = `<div class="sgrid g${s.steps.length} steps">${s.steps.map((c, k) => `<div class="sc${s.lastDark && k === s.steps.length - 1 ? " d" : ""}" style="--k:${k}"><b class="sbig">${k + 1}</b><b class="sh">${esc(c.h)}</b><span>${esc(c.p)}</span></div>`).join("")}</div>`; break;
-      case "points":
-        body = `${s.lead ? `<p class="sl-lead">${esc(s.lead)}</p>` : ""}<ul class="spts">${s.items.map((x, k) => Array.isArray(x) ? `<li style="--k:${k}"><b>${esc(x[0])}</b> ${esc(x[1])}</li>` : `<li style="--k:${k}">${esc(x)}</li>`).join("")}</ul>`; break;
-      case "fonti":
-        return `<div class="sl s-fonti b-ivory">${head}<ul class="sfonti">${s.items.map(x => `<li>${esc(x)}</li>`).join("")}</ul>${note}${foot}</div>`;
-      case "end":
-        return `<div class="sl s-end b-dark"><p class="sk">${esc(s.kicker)}</p><h3 class="st">${esc(s.title)}</h3><ol class="send">${s.items.map((x, k) => `<li style="--k:${k}">${esc(x)}</li>`).join("")}</ol><span class="sf">${esc(deckTitle)} · ${i + 1}</span></div>`;
-    }
-    if (s.fig) return `<div class="sl s-${s.t} b-${bg} has-fig">${head}<div class="sxw"><div class="sxt">${body}${note}</div>${figHtml(s.fig)}</div>${foot}</div>`;
-    return `<div class="sl s-${s.t} b-${bg}">${head}${body}${note}${foot}</div>`;
-  }
-
-  /* immagine di una slide: disegno nostro (svg) oppure immagine esterna (src) con disegno di riserva */
-  function figHtml(f) {
-    const ILL = window.ILL || {};
-    const svg = f.svg && ILL[f.svg] ? ILL[f.svg] : "";
-    const cap = f.cap || f.credit ? `<figcaption>${f.cap ? esc(f.cap) : ""}${f.credit ? `<small class="cr">${esc(f.credit)}</small>` : ""}</figcaption>` : "";
-    if (f.src) return `<figure class="sfig${svg ? "" : " nofb"}"><div class="im"><img src="${esc(f.src)}" alt="${esc(f.alt || f.cap || "")}" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').classList.add('nf')">${svg ? `<div class="fb">${svg}</div>` : ""}</div>${cap}</figure>`;
-    return `<figure class="sfig"><div class="im" role="img" aria-label="${esc(f.alt || f.cap || "")}">${svg}</div>${cap}</figure>`;
-  }
-
+  const sTit = (D, s) => s.t === "cover" ? D.titolo : String(s.h || "").replace(/\*+/g, "");
   function deckHtml(t) {
     const D = L[t.id], n = D.slides.length;
     return `<div class="deck" id="deck" tabindex="0" aria-roledescription="presentazione" aria-label="${esc(D.titolo)}">
@@ -1005,12 +953,12 @@
         <button class="dbtn tts" id="dkTts" aria-label="Ascolta la slide" aria-pressed="false">${I.ear}<span>Ascolta</span></button>
         <button class="dbtn tx" id="dkIdx" aria-expanded="false" aria-controls="dkList">${sv('<path d="M4 6h16M4 12h16M4 18h10"/>')}<span>Indice</span></button>
         <button class="dbtn" id="dkFs" aria-label="Schermo intero">${sv('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>')}</button></div>
-      <div class="deck-stage" id="dkS">${D.slides.map((s, i) => `<section class="slide${i ? "" : " on"}" data-i="${i}" aria-hidden="${i ? "true" : "false"}">${D.v === 2 ? LEZ.slide(s, i, D) + LEZ.spiega(s) : slideHtml(s, i, n, D.titolo)}</section>`).join("")}</div>
+      <div class="deck-stage" id="dkS">${D.slides.map((s, i) => `<section class="slide${i ? "" : " on"}" data-i="${i}" aria-hidden="${i ? "true" : "false"}">${LEZ.slide(s, i, D) + LEZ.spiega(s)}</section>`).join("")}</div>
       <div class="deck-nav"><button class="dnav" id="dkPrev" aria-label="Slide precedente">${I.back}</button>
         <div class="deck-mid"><p id="dkT"></p><div class="deck-dots" aria-hidden="true">${D.slides.map((_, i) => `<i data-i="${i}"${i ? "" : ' class="on"'}></i>`).join("")}</div></div>
         <button class="dnav nx" id="dkNext" aria-label="Slide successiva">${I.arr}</button></div>
       <div class="deck-index" id="dkList" hidden><ol>${D.slides.map((s, i) => `<li><button data-go="${i}"><span>${i + 1}</span>${esc(sTit(D, s))}</button></li>`).join("")}</ol></div>
-      ${D.v === 2 ? '<div class="dk-sp" id="dkSp" aria-live="polite"></div>' : ""}
+      <div class="dk-sp" id="dkSp" aria-live="polite"></div>
     </div>`;
   }
 
@@ -1020,7 +968,7 @@
     let cur = 0;
     const key = "lez-" + t.id;
     let pronto = false;
-    if (D.v === 2) $("#dkS", deck).addEventListener("click", e => LEZ.clic(e, sfx));
+    $("#dkS", deck).addEventListener("click", e => LEZ.clic(e, sfx));
     const label = () => {
       dots.forEach((d, j) => { d.classList.toggle("on", j === cur); d.classList.toggle("ok", j < cur); });
       $("#dkT", deck).innerHTML = cur < n - 1 ? `<span>Dopo:</span> ${esc(sTit(D, D.slides[cur + 1]))}` : "Lezione finita: passa agli schemi";
@@ -1298,13 +1246,6 @@
   }
 
   /* ---------- Ascolta la slide (sintesi vocale del browser) ---------- */
-  function slideParts(el) {
-    const c = el.cloneNode(true);
-    $$(".sf, .im, svg, .ln", c).forEach(x => x.remove());
-    $$("h2, h3, p, li, th, td, figcaption, .sh, .sc span, .sbig, .send li", c).forEach(x => x.append("\n"));
-    return c.textContent.replace(/→/g, ", ").replace(/·/g, ",").replace(/≈/g, "circa ").replace(/×/g, " per ").replace(/–/g, " - ")
-      .split(/\n+/).map(x => x.replace(/\s+/g, " ").trim()).filter(x => x && x !== ",");
-  }
   function bindTts(deck, t) {
     const btn = $("#dkTts", deck); if (!btn) return;
     if (!("speechSynthesis" in window) || !window.SpeechSynthesisUtterance) { btn.hidden = true; return; }
@@ -1316,7 +1257,7 @@
     const speak = k => {
       const my = ++tok; try { synth.cancel(); } catch (e) { /* niente */ }
       slides.forEach((s, j) => s.classList.toggle("speaking", j === k && deck.classList.contains("read")));
-      const D = L[t.id], parts = D.v === 2 ? [sTit(D, D.slides[k])].concat(k ? LEZ.piatto(D.slides[k]) : [D.sottotitolo]).map(x => x.replace(/→/g, ", ").replace(/≈/g, "circa ").replace(/×/g, " per ").replace(/–/g, " - ")) : slideParts(slides[k]); let i = 0;
+      const D = L[t.id], parts = [sTit(D, D.slides[k])].concat(k ? LEZ.piatto(D.slides[k]) : [D.sottotitolo]).map(x => x.replace(/→/g, ", ").replace(/≈/g, "circa ").replace(/×/g, " per ").replace(/–/g, " - ")); let i = 0;
       const next = () => {
         if (!on || my !== tok) return;
         if (i >= parts.length) {
@@ -1346,28 +1287,6 @@
   }
 
   /* ---------- Sintesi stampabile ---------- */
-  function slidePrint(s) {
-    const ILL = window.ILL || {};
-    const ul = a => `<ul>${a.map(x => `<li>${x}</li>`).join("")}</ul>`;
-    const ol = a => `<ol>${a.map(x => `<li>${x}</li>`).join("")}</ol>`;
-    let b = "";
-    switch (s.t) {
-      case "cards": b = (s.lead ? `<p>${esc(s.lead)}</p>` : "") + ul(s.cards.map(c => `<b>${esc(c.h)}${c.n && !/^\d+$/.test(c.n) ? ` (${esc(c.n)})` : ""}:</b> ${esc(c.p)}`)); break;
-      case "steps": b = ol(s.steps.map(c => `<b>${esc(c.h)}:</b> ${esc(c.p)}`)); break;
-      case "list": b = ol(s.items.map(([a, c]) => `<b>${esc(a)}:</b> ${esc(c)}`)); break;
-      case "points": b = (s.lead ? `<p>${esc(s.lead)}</p>` : "") + ul(s.items.map(x => Array.isArray(x) ? `<b>${esc(x[0])}</b> ${esc(x[1])}` : esc(x))); break;
-      case "split": b = (s.lead ? `<p>${esc(s.lead)}</p>` : "") + `<div class="sh-2">${[s.left, s.right].map(c => `<div><b>${esc(c.h)}</b>${ul(c.items.map(esc))}</div>`).join("")}</div>`; break;
-      case "key": b = `<p>${esc(s.lead)}</p>` + ul(s.defs.map(([a, c]) => `<b>${esc(a)}</b> = ${esc(c)}`)); break;
-      case "stats": b = ul(s.stats.map(c => `<b>${esc(c.big)}</b>${c.h ? ` ${esc(c.h)}` : ""}: ${esc(c.p)}`)); break;
-      case "formula": b = `<p class="sh-f">${rich(s.big)}</p><p>${esc(s.caption)}</p>` + ul(s.cols.map(c => `<b>${esc(c.h)}:</b> ${esc(c.p)}`)); break;
-      case "stack": b = ul(s.rows.map(r => `<b>${esc(r.h)}:</b> ${esc(r.v)} · ${esc(r.p)}`)); break;
-      case "table": b = `<table><thead><tr>${s.head.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${s.rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`; break;
-      case "end": return `<section class="sh-box sh-end"><h2>${esc(s.title)}</h2>${ol(s.items.map(esc))}</section>`;
-      default: return "";
-    }
-    const fig = s.fig && s.fig.svg && ILL[s.fig.svg] ? `<figure class="sh-fig">${ILL[s.fig.svg]}${s.fig.cap ? `<figcaption>${esc(s.fig.cap)}</figcaption>` : ""}</figure>` : "";
-    return `<section class="sh-s${fig ? " has-fig" : ""}"><p class="sh-k">${esc(s.kicker || "")}</p><h2>${rich(s.title)}</h2>${fig}${b}${s.note ? `<p class="sh-note">${esc(s.note)}</p>` : ""}</section>`;
-  }
   function pageStampa(id) {
     const t = byId[id];
     if (!t || !LX[t.id]) return pageHome();
@@ -1383,9 +1302,9 @@
       </section>
       <article class="sheet">
         <header class="sh-h"><p>Scienze motorie e sportive · ${esc(classLabel(t.classi))} · Prof. Andrea Bertelli · Liceo Galilei Verona</p>
-          <h1>${esc(t.titolo)}</h1><p class="sh-sub">${esc(Z.titolo)}${Z.v === 2 ? "." : ":"} ${esc(Z.sottotitolo)}</p></header>
+          <h1>${esc(t.titolo)}</h1><p class="sh-sub">${esc(Z.titolo)}. ${esc(Z.sottotitolo)}</p></header>
         ${(t.obiettivi || []).length ? `<section class="sh-box"><h2>Che cosa devi sapere</h2><ol>${t.obiettivi.map(o => `<li>${esc(o)}</li>`).join("")}</ol></section>` : ""}
-        ${Z.v === 2 ? LEZ.stampa(Z) : Z.slides.map(slidePrint).join("")}
+        ${LEZ.stampa(Z)}
         ${(t.sintesi || []).length ? `<section class="sh-s"><h2>Parole chiave</h2><dl class="sh-dl">${t.sintesi.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}</dl></section>` : ""}
         ${Q.length ? `<section class="sh-s sh-q"><h2>Domande per il ripasso</h2>${Q.map(([q, r], i) => `<div class="sh-qa"><p><b>${i + 1}. ${esc(q)}</b></p><p>${esc(r)}</p></div>`).join("")}</section>` : ""}
         ${fonti ? `<section class="sh-s sh-fonti"><h2>Fonti</h2><ul>${(fonti.l || fonti.items).map(x => `<li>${esc(x)}</li>`).join("")}</ul></section>` : ""}
