@@ -26,6 +26,7 @@
 /* un disegno chiaro resta leggibile anche sulle slide scure */
 .fo-blu .dia-f > div, .fo-cor .dia-f > div { background: #F5F2EA; border-radius: 14px; padding: 14px; color: #14213F; }
 .dia-pie { position: absolute; left: 20px; right: 20px; bottom: 14px; display: flex; justify-content: space-between; font-family: var(--sans); font-size: .82rem; font-weight: 600; color: var(--ink); opacity: .72; }
+.dia-pie { gap: 14px; } .dia-pie span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* copertina */
 .dia.dia-cover { padding: 0; background: #14213F; }
@@ -72,7 +73,7 @@
 .dia-mt button > b { display: block; font-family: var(--sans); font-weight: 700; font-size: 1.12rem; line-height: 1.32; }
 .dia-mt button::after { content: "?"; position: absolute; right: 2px; top: 12px; width: 26px; height: 26px; border-radius: 50%; background: #2B3A63; color: #fff; display: grid; place-items: center; font: 800 1rem/1 var(--sans); } .dia-mt [aria-expanded=true]::after { content: "–"; }
 .dia-mt span { display: block; margin-top: 7px; font-size: 1.07rem; line-height: 1.42; } .dia-mt span[hidden] { display: none; } .dia-mt strong { font-family: var(--sans); } .dia-mt .ve { color: #7CE3BD; } .dia-mt .fa { color: #FFB199; }
-.dia-ft { padding-left: 1.1em; display: grid; gap: 8px; } .dia-ft li { font-size: 1.02rem; line-height: 1.4; } .dia-ft li::marker { color: var(--ac); }
+.dia-ft { padding-left: 1.1em; display: grid; gap: 8px; overflow-wrap: anywhere; } .dia-ft li { font-size: 1.02rem; line-height: 1.4; } .dia-ft li::marker { color: var(--ac); }
 .dia button:focus-visible, .dk-sp button:focus-visible { outline: 3px solid #F6C453; outline-offset: 2px; }
 
 /* spiegazione: sotto la slide in modalità slide, dentro la lezione in «Leggi tutto», nascosta a schermo intero */
@@ -145,3 +146,4 @@ html.big .dia-x > p, html.big .dia-l li, html.big .dk-sp p, html.big .dia-sp p {
 .sh-fig .fgl { width: 100%; height: auto; } .sh-fig small { display: block; } .sh-abc { list-style: upper-alpha; } .sh-r { color: #46506B; }
 .sheet .dia-tb table { font-size: .92rem; line-height: 1.35; } .sheet .dia-fo { color: #14213F; font-size: 1.15rem !important; } .sheet .dia-k div { display: flex; justify-content: space-between; gap: 14px; padding: 4px 0; border-top: 1px solid #D5D9E4; } .sheet .dia-l { list-style: disc; padding-left: 22px; display: block; } .sheet .dia-l li { padding: 0; font-size: inherit; line-height: inherit; margin: 2px 0; } .sheet .dia-l li::before { display: none; } .sheet .dia-n li, .sheet .dia-ft li { font-size: inherit; line-height: inherit; }
 .mp-s .bx-appr, .mp-s .bx-palestra, .mp-s .bx-caso { background: #F1F3F8; } .mp-s .bx-palestra { background: #FBE7DB; } .mp-s .bx-storia { background: #fff; border-left: 3px solid #14213F; } .mp-s .mn-box b, .mp-s .mn-box p, .mp-s .mn-box i { color: #172038 !important; } .mp-s .mn-tb table { font-size: .92em; } .mp-s .mn-tb thead th { background: transparent; } .mp-c .mn-fig.larga { width: 46%; }
+.mn-fon li { overflow-wrap: anywhere; }

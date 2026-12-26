@@ -154,12 +154,18 @@ window.MANUALI = {
   "c": [
    "La salute si costruisce",
    "Attivo o sedentario?",
+   "Misurare lo sforzo con i MET",
    "Quanto e quanto forte",
+   "I primi minuti valgono di più",
    "Muoversi per non ammalarsi",
    "Le cinque componenti della forma fisica",
    "Il sonno è parte dell'allenamento"
   ],
-  "w": 1412
+  "w": 2972,
+  "v": 2,
+  "f": [
+   "la-salute-dinamica"
+  ]
  },
  "le-articolazioni":{"q": "Perché la spalla si lussa molto più spesso dell'anca?",
   "c": [
