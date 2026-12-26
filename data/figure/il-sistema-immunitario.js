@@ -1,0 +1,51 @@
+/* Disegni originali: il sistema immunitario */
+(function () {
+  const { fig, S, T, fr, box, bt, linee, barre, oriz, omo, C, curva } = LEZ;
+  const r = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join(""), N = C.n, RO = C.c, BU = C.b, AR = "#DCE6F7", PO = "#F3B9A6", GI = "#E0A32E", GR = "#9AA4BD", LB = "#A9BDE0", LR = "#E9A48F", VE = "#2E7D5B", CV = "#CFE3D8", GC = "#F6E3BC", VI = "#7A4E9E";
+  const ln = (d, c, w, x) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${x || ""}/>`;
+  const pt = (d, f, w, x) => `<path d="${d}" fill="${f}" stroke="${N}" stroke-width="${w == null ? 2 : w}" stroke-linejoin="round"${x || ""}/>`;
+  const ce = (x, y, q, f, w) => `<circle cx="${x}" cy="${y}" r="${q}" fill="${f}" stroke="${N}" stroke-width="${w == null ? 2 : w}"/>`;
+  /* virus: cerchio con punte triangolari; f = colore, k = scala */
+  const vir = (x, y, k, f) => `<g transform="translate(${x} ${y}) scale(${k})">` + r(8, i => `<g transform="rotate(${i * 45})"><path d="M0 -13V-20" stroke="${N}" stroke-width="2.500"/><path d="M-5 -20H5L0 -27Z" fill="${f}" stroke="${N}" stroke-width="1.500"/></g>`) + `<circle r="14" fill="${f}" stroke="${N}" stroke-width="2"/></g>`;
+  const ypsilon = (x, y, k, c, g) => `<g transform="translate(${x} ${y}) rotate(${g || 0}) scale(${k})"><path d="M0 34V4L-17 -17M0 4L17 -17" fill="none" stroke="${N}" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 34V4L-17 -17M0 4L17 -17" fill="none" stroke="${c}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+  const batt = (x, y, g, f) => `<g transform="translate(${x} ${y}) rotate(${g})"><rect x="-13" y="-6" width="26" height="12" rx="6" fill="${f}" stroke="${N}" stroke-width="1.800"/></g>`;
+
+  fig("im-cover", S(`<circle cx="180" cy="126" r="118" fill="${AR}"/>` + vir(180, 126, 2.1, RO) + ypsilon(180, 42, 1, BU, 180) + ypsilon(262, 126, 1, BU, 270) + ypsilon(98, 126, 1, GI, 90) + ypsilon(180, 210, 1, GI, 0) + ypsilon(300, 40, .8, VE, 30) + ypsilon(56, 216, .8, VE, -20), 360, 254));
+
+  /* tre linee come mura */
+  fig("im-linee", S([["Barriere", "pelle, muco, acido", "subito, per tutti", LR], ["Innata", "neutrofili, macrofagi, NK", "ore, per tutti", GC], ["Acquisita", "linfociti e anticorpi", "giorni, su misura", LB]].map(([a, b, c, f], i) => `<rect x="${58 + i * 8}" y="${4 + i * 66}" width="${298 - i * 8}" height="58" rx="10" fill="${f}"/>` + T(72 + i * 8, 24 + i * 66, a, { s: 16.500, w: 900 }) + T(72 + i * 8, 42 + i * 66, b, { s: 14.500, w: 600 }) + T(348, 24 + i * 66, c, { a: "e", s: 14.500, w: 700, c: C.g }) + vir(26 + i * 6, 33 + i * 66, .75, RO)).join("") + fr(26, 58, 30, 76, { c: RO, w: 3.500, p: 10 }) + fr(33, 124, 37, 142, { c: RO, w: 3.500, p: 10 }), 360, 198));
+
+  /* fagocitosi in tre tempi */
+  const fago = (x, k) => (k === 0 ? pt(`M${x - 34} 78C${x - 40} 48 ${x - 18} 34 ${x} 40C${x + 18} 30 ${x + 38} 42 ${x + 24} 60C${x + 14} 68 ${x + 20} 82 ${x + 32} 84C${x + 34} 104 ${x - 4} 116 ${x - 18} 106C${x - 34} 104 ${x - 38} 92 ${x - 34} 78Z`, GC) : pt(`M${x - 38} 78C${x - 42} 50 ${x - 20} 36 ${x} 38C${x + 28} 34 ${x + 44} 54 ${x + 40} 76C${x + 42} 98 ${x + 22} 112 ${x} 110C${x - 24} 114 ${x - 40} 98 ${x - 38} 78Z`, GC)) + pt(`M${x - 26} 80C${x - 30} 66 ${x - 14} 58 ${x - 8} 66C${x - 2} 74 ${x - 14} 90 ${x - 26} 80Z`, VI, 1.600);
+  fig("im-fagocitosi", S(fago(56, 0) + batt(94, 72, 20, RO) + fago(180, 1) + `<circle cx="198" cy="74" r="19" fill="#fff" stroke="${N}" stroke-width="1.800"/>` + batt(198, 74, 20, RO) + fago(304, 1) + r(6, i => `<circle cx="${[312, 324, 318, 330, 312, 322][i]}" cy="${[64, 60, 74, 78, 86, 92][i]}" r="2.800" fill="${RO}"/>`) + [["1. riconosce", 56], ["2. ingloba", 180], ["3. digerisce", 304]].map(([t, x]) => T(x, 144, t, { a: "m", s: 15, w: 800 })).join("") + fr(108, 100, 132, 100, { w: 3, p: 10 }) + fr(230, 100, 256, 100, { w: 3, p: 10 }), 360, 152));
+
+  /* infiammazione: quattro segni */
+  fig("im-infiammazione", S(`<rect x="4" y="50" width="352" height="22" fill="#F1D4B8"/><rect x="4" y="72" width="352" height="62" fill="${PO}"/>` + pt("M170 48L182 84L194 48Z", "#fff", 2) + ln("M10 112C90 112 120 98 182 98S290 112 350 112", RO, 22) + ln("M10 112C90 112 120 98 182 98S290 112 350 112", "#E58A7A", 14) + [[60, 112], [130, 102], [230, 102], [310, 111]].map(([x, y]) => ce(x, y, 6, "#fff", 1.600)).join("") + [[166, 80], [198, 78], [182, 70]].map(([x, y]) => batt(x, y, 30, VE)).join("") + T(182, 22, "un graffio", { a: "m", s: 15.500, w: 800 }) + fr(182, 28, 182, 44, { w: 3, p: 9 }) + [["rossore", "calore"], ["gonfiore", "dolore"]].map((g, k) => g.map((t, i) => bt(4 + (k * 2 + i) * 89, 146, 85, 32, t, { f: [RO, "#B65A12", BU, VI][k * 2 + i], c: "#fff", s: 15 })).join("")).join(""), 360, 182));
+
+  /* chiave e serratura */
+  fig("im-anticorpo", S(ypsilon(110, 96, 2.300, BU, 0) + pt("M58 34L70 18L88 34L74 48Z", GI) + pt("M132 34L150 18L162 34L146 48Z", GI) + T(110, 14, "antigene", { a: "m", s: 15, w: 800, c: "#7A4B00" }) + T(178, 60, "La punta", { s: 16, w: 900 }) + T(178, 79, "cambia: riconosce", { s: 14.500 }) + T(178, 96, "un solo antigene", { s: 14.500 }) + T(178, 134, "Il gambo", { s: 16, w: 900 }) + T(178, 153, "è uguale: chiama", { s: 14.500 }) + T(178, 170, "i fagociti", { s: 14.500 }), 360, 188));
+
+  fig("im-memoria", linee({ x: { a: 0, b: 60, t: [0, 10, 20, 30, 40, 50, 60], n: "giorni" }, y: { a: 0, b: 112, t: [], n: "anticorpi (schema)" }, ml: 14, z: [], s: [{ d: [[0, 0], [5, 1], [8, 8], [11, 22], [14, 28], [18, 22], [24, 13], [30, 9], [32, 9], [34, 26], [37, 78], [40, 100], [44, 90], [50, 74], [60, 62]], c: BU, ar: 1 }], m: [[0, 0, "primo", 6, -30, ""], [30, 9, "secondo incontro", -34, -44, "m"]] }).replace("</svg>", ln("M14 244H348", N, 2) + "</svg>"));
+
+  /* immunità di gregge: tre griglie */
+  const gre = (x, imm, cont, tit) => r(25, i => { const cx = x + (i % 5) * 20, cy = 34 + Math.floor(i / 5) * 20; return ce(cx, cy, 7.500, cont.includes(i) ? RO : imm.includes(i) ? BU : "#fff", 1.600); }) + T(x + 40, 16, tit, { a: "m", s: 14.500, w: 900 });
+  const SO = Array.from({ length: 25 }, (_, i) => i);
+  fig("im-gregge", S(gre(16, [], SO.filter(i => ![4, 20].includes(i)), "nessuno") + gre(140, [1, 5, 8, 11, 14, 17, 21, 24, 3, 19], [12, 7, 13, 2, 6, 0, 18, 16, 22, 23, 10], "alcuni") + gre(264, SO.filter(i => ![12, 4, 20].includes(i)), [12], "quasi tutti") + ce(16, 150, 7, RO, 1.600) + T(30, 155, "malato") + ce(116, 150, 7, BU, 1.600) + T(130, 155, "immune") + ce(224, 150, 7, "#fff", 1.600) + T(238, 155, "né l'uno né l'altro"), 360, 164));
+
+  fig("im-soglia", oriz({ n: "quante persone devono essere immuni", d: [["morbillo, R₀ 15", 93, RO, "93%"], ["varicella, R₀ 10", 90, RO, "90%"], ["polio, R₀ 6", 83, BU, "83%"], ["influenza, R₀ 1,5", 33, BU, "33%"]], b: 112, ri: 50, mr: 34 }));
+
+  fig("im-raffreddore", barre({ d: [["più\ndi 7 ore", 1, BU, "1"], ["da 5\na 6 ore", 4.24, RO, "4,2"], ["meno\ndi 5 ore", 4.5, RO, "4,5"]], y: { b: 5.4, t: [0, 2, 4], n: "possibilità di ammalarsi (odds)" }, lw: .55 }));
+
+  fig("im-attivi", barre({ d: [["un giorno\no meno", 100, RO, "100"], ["cinque giorni\no più", 57, BU, "57"]], y: { b: 122, t: [0, 50, 100], n: "giorni di raffreddore (sedentari = 100)" }, lw: .5 }));
+
+  /* curva a J e S */
+  fig("im-curvaj", linee({ x: { a: 0, b: 10, t: [[1, "nulla"], [4.6, "regolare"], [8.8, "estrema"]], n: "quantità di allenamento" }, y: { a: 0, b: 10, t: [], n: "rischio di infezioni (schema)" }, ml: 14, s: [{ d: [[.4, 5.200], [2, 3.900], [4.4, 2.800], [6, 3.300], [7.6, 5.800], [9.4, 9.200]], c: RO, tr: 1, n: "curva a J", p: [6.7, 7.700], a: "e" }, { d: [[.4, 5.200], [2, 3.900], [4.4, 2.800], [6.4, 2.700], [8, 2.700], [9.4, 2.500]], c: BU, n: "chi recupera bene", p: [9.700, 1.300], a: "e" }] }).replace("</svg>", ln("M14 244H348", N, 2) + "</svg>"));
+
+  /* errori del sistema */
+  fig("im-errori", S([["troppo", "allergia", "polline", GI, "f"], ["troppo poco", "difese deboli", "infezioni", RO, "v"], ["contro di sé", "autoimmunità", "proprie cellule", BU, "c"]].map(([a, b, c, f, k], i) => { const x = 4 + i * 119; return `<rect x="${x}" y="4" width="114" height="178" rx="12" fill="${C.s}" opacity=".7"/>` + T(x + 57, 28, a, { a: "m", s: 15.500, w: 900 }) + (k === "f" ? r(5, j => `<g transform="translate(${x + 57} 78) rotate(${j * 72})"><ellipse cx="0" cy="-14" rx="8" ry="12" fill="#fff" stroke="${N}" stroke-width="1.800"/></g>`) + ce(x + 57, 78, 8, GI, 1.800) + ypsilon(x + 24, 104, .5, BU, 40) + ypsilon(x + 92, 104, .5, BU, -40) + ypsilon(x + 24, 56, .5, BU, 130) + ypsilon(x + 92, 56, .5, BU, 230) : k === "v" ? vir(x + 36, 64, .8, RO) + vir(x + 78, 72, .8, RO) + vir(x + 52, 104, .8, RO) + ypsilon(x + 92, 108, .5, BU, 0) : ce(x + 57, 72, 24, "#F1D4B8") + ce(x + 57, 72, 9, VI, 1.600) + ypsilon(x + 57, 116, .5, BU, 0) + ypsilon(x + 20, 66, .5, BU, 95) + ypsilon(x + 94, 66, .5, BU, -95)) + T(x + 57, 150, b, { a: "m", s: 14, w: 800 }) + T(x + 57, 169, c, { a: "m", w: 500 }); }).join(""), 360, 186));
+
+  /* sopra o sotto il collo */
+  fig("im-collo", S(`<g transform="translate(70 0)"><circle cx="0" cy="46" r="34" fill="${CV}" stroke="${N}" stroke-width="2.500"/><path d="M-14 80H14V94C20 106 58 104 62 128V196H-62V128C-58 104 -20 106 -14 94Z" fill="${PO}" stroke="${N}" stroke-width="2.500" stroke-linejoin="round"/></g>` + ln("M4 90H356", RO, 3, ' stroke-dasharray="7 6"') + T(154, 24, "Solo sopra il collo", { s: 16, w: 900, c: VE }) + T(154, 45, "naso chiuso, starnuti:", { w: 600 }) + T(154, 62, "attività leggera, se stai bene", { w: 600 }) + T(154, 118, "Sotto, o febbre", { s: 16, w: 900, c: RO }) + T(154, 139, "tosse profonda, dolori,", { w: 600 }) + T(154, 156, "stanchezza forte:", { w: 600 }) + T(154, 173, "riposo, poi si riprende piano", { w: 600 }), 360, 200));
+
+  fig("im-vaccini", S([["pezzo di microbo", "una proteina"], ["microbo indebolito", "o ucciso"], ["istruzioni", "in forma di mRNA"]].map(([a, b], i) => bt(4, 6 + i * 58, 176, 48, a + "\n" + b, { f: [LB, GC, CV][i], s: 14.500 }) + fr(184, 30 + i * 58, 216, [70, 88, 106][i], { w: 3.500, p: 11 })).join("") + `<circle cx="284" cy="70" r="46" fill="${AR}"/>` + ypsilon(266, 62, .8, BU, -14) + ypsilon(302, 62, .8, BU, 14) + T(284, 138, "memoria,", { a: "m", s: 16, w: 900 }) + T(284, 157, "senza la malattia", { a: "m", s: 14.500, w: 700 }), 360, 178));
+})();

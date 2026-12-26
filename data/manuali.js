@@ -18,9 +18,14 @@ window.MANUALI = {
    "Allenarsi in altura",
    "Il mal di montagna",
    "Sott'acqua: la pressione e la legge di Boyle",
-   "Riflesso d'immersione e pericoli"
+   "Il riflesso d'immersione",
+   "I pericoli dell'acqua"
   ],
-  "w": 1422
+  "w": 2309,
+  "v": 2,
+  "f": [
+   "adattamenti-in-quota-e-in-profondita"
+  ]
  },
  "alimentazione-e-sport-integratori-e-doping":{"q": "Che cosa serve davvero a un atleta per rendere di più?",
   "c": [
@@ -166,10 +171,15 @@ window.MANUALI = {
    "La risposta rapida",
    "La risposta su misura",
    "La memoria e i vaccini",
+   "Proteggersi insieme",
    "Quando le difese sbagliano",
-   "Sport e difese"
+   "Sport, sonno e difese"
   ],
-  "w": 1255
+  "w": 2039,
+  "v": 2,
+  "f": [
+   "il-sistema-immunitario"
+  ]
  },
  "il-sistema-nervoso":{"q": "Come fai a togliere la mano da una pentola che scotta prima ancora di sentire il dolore?",
   "c": [
@@ -286,10 +296,15 @@ window.MANUALI = {
    "L'asse dello stress",
    "Buono se breve, dannoso se cronico",
    "Il movimento come messaggio",
-   "Sonno, cibo, relazioni, respiro",
+   "Il respiro, una leva sempre a portata di mano",
+   "Sonno, cibo, relazioni",
    "Quando chiedere aiuto"
   ],
-  "w": 1296
+  "w": 2057,
+  "v": 2,
+  "f": [
+   "pnei-lifestyle-e-salute"
+  ]
  },
  "principi-per-una-sana-alimentazione":{"q": "Esistono cibi buoni e cibi cattivi?",
   "c": [
