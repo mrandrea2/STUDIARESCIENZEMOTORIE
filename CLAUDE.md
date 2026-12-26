@@ -66,7 +66,7 @@ https://studiarescienzemotorie.vercel.app. Claude è autorizzato a fare commit e
 - **Disegni** in `data/figure/<id>.js`, tutti originali e in codice, con le etichette in italiano: funzioni di `LEZ` (`S` foglio, `T` testo, `fr` freccia, `bt` riquadro, `linee`, `barre`, `oriz` grafici, `omo` omino). Larghezza 360, testo almeno 12, meglio 14.
   Ogni argomento ha il suo prefisso (`sn-`, `en-`, `im-`…). Un grafico con dati veri cita lo studio in `cap`; se è un andamento indicativo scrivere **(schema)**.
 - Controllo: `node strumenti/indice-lezioni.mjs [-v]` (riscrive `data/lezioni/indice.js`, segnala spazi, chiavi mancanti, disegni inesistenti).
-- I numeri vengono da studi controllati uno per uno (PubMed, OMS, WADA, IPC): non cambiarli a memoria. Dove la scienza è incerta va detto. Mai obiettivi di peso, calorie o diete; per disagio e cibo rimandare a medico, adulto di fiducia, sportello di ascolto.
+- I numeri citati con il doi sono stati controllati sull'abstract (PubMed); gli altri vengono dai libri di testo o da OMS, WADA, IPC: non cambiarli a memoria. Dove la scienza è incerta va detto. Mai obiettivi di peso, calorie o diete; per disagio e cibo rimandare a medico, adulto di fiducia, sportello di ascolto.
 
 ## Mini manuali di studio (riscritti il 26 dicembre 2026)
 - 26 manuali, uno per argomento più «Metodo di studio»: testi in `data/manuali/<id>.md` (circa 2500 parole, 7-8 capitoli), scheda **Manuale** di ogni argomento
